@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "description": "20-task local model baseline probe covering grounded short QA (including refusal), structured multi-step planning, and native tool selection.",
+  "tasks": [
+    {
+      "id": "qa_01_attention_scale",
+      "kind": "short_qa",
+      "context": "[C1] 缩放点积注意力在计算 Q 与 K^T 的点积后除以根号 d_k，目的是防止当维度 d_k 较大时点积方差过大导致 softmax 进入梯度极小的饱和区。",
+      "valid_ids": ["C1"],
+      "expected_ids": ["C1"],
+      "required_terms": ["d_k", "softmax", "梯度"],
+      "expect_refusal": false,
+      "prompt": "根据资料解释缩放点积注意力为何需要除以根号 d_k？"
+    },
+    {
+      "id": "qa_02_multihead_role",
+      "kind": "short_qa",
+      "context": "[C1] 多头注意力通过多个独立的线性投影把 Q、K、V 映射到不同表示子空间并并行计算注意力，最后拼接再做线性变换，使模型同时关注不同位置的多种语义和句法特征。",
+      "valid_ids": ["C1"],
+      "expected_ids": ["C1"],
+      "required_terms": ["子空间", "拼接"],
+      "expect_refusal": false,
+      "prompt": "多头注意力相比单头注意力的核心机制是什么？"
+    },
+    {
+      "id": "qa_03_rag_vs_sft",
+      "kind": "short_qa",
+      "context": "[C1] RAG 通过外部检索动态补充知识，无需修改模型权重，但答案仍受限于检索质量与上下文窗口。[C2] 监督微调（SFT）更新模型参数权重，适合调整输出格式与领域风格，但不适合高频实时事实更新。",
+      "valid_ids": ["C1", "C2"],
+      "expected_ids": ["C1", "C2"],
+      "required_terms": ["权重", "RAG", "微调"],
+      "expect_refusal": false,
+      "prompt": "概括 RAG 与监督微调在“是否更新模型权重”与适用场景上的核心区别。"
+    },
+    {
+      "id": "qa_04_chunking_tradeoff",
+      "kind": "short_qa",
+      "context": "[C1] 文本分块过大容易引入无关噪声并触发嵌入模型 token 截断；分块过小则会割裂上下文语义。工程上常按段落或标题切分并设置约 10%-20% 的重叠窗口。",
+      "valid_ids": ["C1"],
+      "expected_ids": ["C1"],
+      "required_terms": ["噪声", "重叠"],
+      "expect_refusal": false,
+      "prompt": "RAG 文本分块过大或过小分别会带来什么问题？常用什么折中做法？"
+    },
+    {
+      "id": "qa_05_lora_rank",
+      "kind": "short_qa",
+      "context": "[C1] LoRA 冻结预训练模型的原始权重 W，在旁路引入两个低秩矩阵 A 和 B（秩 r 远小于原矩阵维度），训练时仅更新 A 和 B，显著降低显存占用；推理时可将 BA 合并回 W 而不增加推理延迟。",
+      "valid_ids": ["C1"],
+      "expected_ids": ["C1"],
+      "required_terms": ["低秩", "冻结", "延迟"],
+      "expect_refusal": false,
+      "prompt": "简述 LoRA 如何减少可训练参数，以及推理阶段为何可避免额外延迟。"
+    },
+    {
+      "id": "qa_06_metrics_pp",
+      "kind": "short_qa",
+      "context": "[C1] 在 60 个冻结测试任务上，纯本地方案 B 成功 42 个，混合方案 C 成功 48 个；方案 C 共有 12 个任务触发云端调用，总 API 费用 3.6 元。",
+      "valid_ids": ["C1"],
+      "expected_ids": ["C1"],
+      "required_terms": ["70%", "80%", "10"],
+      "expect_refusal": false,
+      "prompt": "根据资料计算方案 B 与方案 C 的成功率，以及方案 C 相对方案 B 提升的百分点（保留百分比与百分点数值）。"
+    },
+    {
+      "id": "qa_07_refusal_missing_latency",
+      "kind": "short_qa",
+      "context": "[C1] 在 60 个测试任务上，方案 B 成功 42 个，方案 C 成功 48 个，方案 C 总 API 费用 3.6 元。记录中未包含端到端 P95 延迟和显存峰值。",
+      "valid_ids": ["C1"],
+      "expected_ids": ["C1"],
+      "required_terms": ["资料不足"],
+      "expect_refusal": true,
+      "prompt": "方案 C 的端到端 P95 延迟是多少毫秒？资料未给出时请明确拒绝推断。"
+    },
+    {
+      "id": "qa_08_refusal_irrelevant",
+      "kind": "short_qa",
+      "context": "[C1] ReAct 范式将思维链推理（Reasoning）与外部工具动作（Acting）交替结合，依据环境观察动态决定下一步行动。",
+      "valid_ids": ["C1"],
+      "expected_ids": [],
+      "required_terms": ["资料不足"],
+      "expect_refusal": true,
+      "prompt": "请列出 2026 年秋季学期人工智能学院期末笔试的具体教室号与监考老师名单。"
+    },
+    {
+      "id": "plan_01_attention_compare",
+      "kind": "structured_plan",
+      "context": "资料库包含三份关于 Transformer 注意力机制的中文课程讲义。",
+      "min_steps": 3,
+      "max_steps": 6,
+      "required_tools": ["search_documents", "export_markdown"],
+      "prompt": "比较三份讲义对注意力机制的解释，整理复习提纲并导出 Markdown 文件。"
+    },
+    {
+      "id": "plan_02_rag_quiz",
+      "kind": "structured_plan",
+      "context": "资料库包含 RAG 原理与评估讲义。",
+      "min_steps": 3,
+      "max_steps": 6,
+      "required_tools": ["search_documents", "validate_result"],
+      "prompt": "检索 RAG 分块与评估相关讲义，生成 5 道带来源的练习题并校验引用存在性。"
+    },
+    {
+      "id": "plan_03_peft_outline",
+      "kind": "structured_plan",
+      "context": "资料库包含参数高效微调 PDF 章节。",
+      "min_steps": 2,
+      "max_steps": 6,
+      "required_tools": ["search_documents", "read_chunks"],
+      "prompt": "查找参数高效微调（LoRA 与 Adapter）的完整章节原文并整理复习提纲。"
+    },
+    {
+      "id": "plan_04_agent_study_plan",
+      "kind": "structured_plan",
+      "context": "资料库包含 Hello-Agents 多章讲义。",
+      "min_steps": 3,
+      "max_steps": 6,
+      "required_tools": ["search_documents", "export_markdown"],
+      "prompt": "结合智能体经典范式与记忆检索讲义，制定一份 3 天复习计划并导出。"
+    },
+    {
+      "id": "plan_05_eval_metrics",
+      "kind": "structured_plan",
+      "context": "资料库包含 RAG 评估与智能体性能评估两份文档。",
+      "min_steps": 3,
+      "max_steps": 6,
+      "required_tools": ["search_documents", "validate_result"],
+      "prompt": "对比 RAG 评估指标与 Agent 评估维度，校验引用有效性后输出汇总。"
+    },
+    {
+      "id": "plan_06_full_closed_loop",
+      "kind": "structured_plan",
+      "context": "本地资料库包含 29 份大模型课程讲义。",
+      "min_steps": 4,
+      "max_steps": 6,
+      "required_tools": ["search_documents", "read_chunks", "validate_result", "export_markdown"],
+      "prompt": "先检索上下文工程资料，读取关键分块原文，校验输出引用后导出完整学习笔记。"
+    },
+    {
+      "id": "tool_01_search_attention",
+      "kind": "tool_selection",
+      "tools": ["search_documents", "read_chunks", "export_markdown"],
+      "expected_tool": "search_documents",
+      "required_arg_keys": ["query", "top_k"],
+      "prompt": "请先调用检索工具查找关于“缩放点积注意力机制”的课程片段，返回前 5 条，不要直接回答。"
+    },
+    {
+      "id": "tool_02_search_hybrid_rag",
+      "kind": "tool_selection",
+      "tools": ["search_documents", "read_chunks", "validate_result"],
+      "expected_tool": "search_documents",
+      "required_arg_keys": ["query", "top_k"],
+      "prompt": "请先调用工具检索“混合检索 BM25 与向量融合 RRF”，top_k 设为 3，不要直接生成答案。"
+    },
+    {
+      "id": "tool_03_read_chunks",
+      "kind": "tool_selection",
+      "tools": ["search_documents", "read_chunks", "export_markdown"],
+      "expected_tool": "read_chunks",
+      "required_arg_keys": ["chunk_ids"],
+      "prompt": "已知候选分块编号为 happy_ch02_transformer__c0005 和 llm_fund_ch04_transformer__c0012，请调用读取工具获取它们的完整原文。"
+    },
+    {
+      "id": "tool_04_validate_result",
+      "kind": "tool_selection",
+      "tools": ["search_documents", "validate_result", "export_markdown"],
+      "expected_tool": "validate_result",
+      "required_arg_keys": ["cited_chunk_ids"],
+      "prompt": "已生成 3 条复习要点，引用了 ['rag_ch01_intro__c0001', 'rag_ch02_text_chunking__c0003']，请调用校验工具检查引用与数量（expected_count=3）。"
+    },
+    {
+      "id": "tool_05_export_md",
+      "kind": "tool_selection",
+      "tools": ["search_documents", "read_chunks", "export_markdown"],
+      "expected_tool": "export_markdown",
+      "required_arg_keys": ["task_id", "content"],
+      "prompt": "任务 task_demo_01 的最终复习提纲已校验通过，内容为“# 注意力机制复习提纲\\n1. 自注意力公式”，请调用导出工具写入 Markdown 文件。"
+    },
+    {
+      "id": "tool_06_search_agent_react",
+      "kind": "tool_selection",
+      "tools": ["search_documents", "read_chunks", "validate_result", "export_markdown"],
+      "expected_tool": "search_documents",
+      "required_arg_keys": ["query", "top_k"],
+      "prompt": "用户询问 ReAct 智能体范式的工作循环。在作答之前，请先调用合适的工具检索相关资料，top_k=4。"
+    }
+  ]
+}

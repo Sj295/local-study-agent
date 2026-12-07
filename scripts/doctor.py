@@ -1,0 +1,121 @@
+"""Environment, hardware, Ollama digest, and config diagnostic script."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import platform
+import subprocess
+import sys
+from pathlib import Path
+
+from local_study_agent.config import load_config
+from local_study_agent.models.ollama import OllamaAdapter
+from local_study_agent.retrieval.index import VectorIndex
+from local_study_agent.storage.sqlite_store import SQLiteStore
+
+
+def _cmd_out(cmd: list[str]) -> str:
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=False, timeout=5)
+        return proc.stdout.strip()
+    except Exception:
+        return ""
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Diagnose LocalStudyAgent runtime environment.")
+    parser.add_argument("--config", type=str, default=None, help="Path to YAML config file.")
+    parser.add_argument("--json", action="store_true", help="Output raw JSON report.")
+    args = parser.parse_args()
+
+    project_root = Path(__file__).resolve().parent.parent
+    cfg = load_config(args.config, project_root=project_root)
+
+    # Hardware info (best effort on macOS/Linux)
+    mem_bytes_raw = _cmd_out(["sysctl", "-n", "hw.memsize"])
+    mem_gib = round(int(mem_bytes_raw) / (1024**3), 2) if mem_bytes_raw.isdigit() else None
+    cpu_brand = _cmd_out(["sysctl", "-n", "machdep.cpu.brand_string"]) or platform.processor()
+
+    # Check Ollama
+    ollama_info: dict
+    try:
+        adapter = OllamaAdapter(cfg.local_model)
+        ollama_info = adapter.health_check()
+    except Exception as exc:
+        ollama_info = {
+            "reachable": False,
+            "base_url": cfg.local_model.base_url,
+            "model_name": cfg.local_model.model_name,
+            "error": str(exc),
+            "hint": "请先运行 ./scripts/start_local_model.sh 启动本地 Ollama 服务。",
+        }
+
+    # Check local storage & vector index
+    db_path = cfg.resolve_path(cfg.paths.db_path)
+    idx_dir = cfg.resolve_path(cfg.paths.index_dir)
+    doc_count = 0
+    chunk_count = 0
+    index_count = 0
+    if db_path.exists():
+        store = SQLiteStore(db_path)
+        doc_count = len(store.list_documents())
+        chunk_count = store.count_chunks()
+    if (idx_dir / "vectors.npy").exists():
+        index = VectorIndex(idx_dir)
+        index_count = len(index)
+
+    # Check sample & corpus files
+    sample_dir = cfg.resolve_path(cfg.paths.sample_dir)
+    corpus_dir = cfg.resolve_path(cfg.paths.corpus_dir)
+    sample_files = len([p for p in sample_dir.glob("*") if p.is_file()]) if sample_dir.exists() else 0
+    corpus_files = len([p for p in corpus_dir.glob("*") if p.is_file()]) if corpus_dir.exists() else 0
+
+    report = {
+        "status": "ok" if ollama_info.get("reachable") and ollama_info.get("model_installed") else "warn",
+        "python_version": sys.version.split()[0],
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "cpu": cpu_brand,
+        "memory_gib": mem_gib,
+        "profile": cfg.profile,
+        "config": cfg.safe_dict(),
+        "ollama": ollama_info,
+        "storage": {
+            "db_path": str(db_path),
+            "documents": doc_count,
+            "chunks": chunk_count,
+            "vector_index_entries": index_count,
+            "index_synced": chunk_count == index_count,
+        },
+        "datasets": {
+            "sample_files": sample_files,
+            "corpus_files": corpus_files,
+        },
+    }
+
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return
+
+    print("=== LocalStudyAgent Doctor (PR1 / v0.1) ===")
+    print(f"Python     : {report['python_version']} ({report['platform']})")
+    print(f"Hardware   : {cpu_brand or report['machine']} | RAM: {mem_gib} GiB")
+    print(f"Profile    : {cfg.profile} | Offline-first (cloud_enabled={cfg.cloud_model.enabled})")
+    print(f"Ollama URL : {cfg.local_model.base_url} | reachable={ollama_info.get('reachable')}")
+    if ollama_info.get("reachable"):
+        print(
+            f"Main Model : {cfg.local_model.model_name} | installed={ollama_info.get('model_installed')} "
+            f"| digest_match={ollama_info.get('digest_matches')}"
+        )
+        print(f"Digest     : {ollama_info.get('actual_digest')}")
+    else:
+        print(f"Ollama Err : {ollama_info.get('error')}")
+        print(f"Hint       : {ollama_info.get('hint')}")
+    print(f"Embedding  : {cfg.embedding.backend} ({cfg.embedding.model_name}, max_tokens={cfg.embedding.max_tokens})")
+    print(f"Library DB : {doc_count} docs, {chunk_count} chunks, {index_count} indexed vectors")
+    print(f"Data files : sample={sample_files}, corpus={corpus_files}")
+
+
+if __name__ == "__main__":
+    main()

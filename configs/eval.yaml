@@ -1,0 +1,29 @@
+# Evaluation configuration for PR1 (Retrieval comparison + Group A Plain RAG dev set)
+base_config: "configs/default.yaml"
+
+corpus_dir: "data/corpus"
+dev_benchmark_path: "benchmarks/dev_tasks_30.json"
+output_path: "reports/eval_dev_group_a.json"
+
+# Small bounded retrieval parameter sweep on dev set (no unbounded search)
+retrieval_sweep:
+  chunk_configs:
+    - name: "c360_o60"
+      chunk_size_chars: 360
+      chunk_overlap_chars: 60
+    - name: "c450_o60"
+      chunk_size_chars: 450
+      chunk_overlap_chars: 60
+    - name: "c600_o80"
+      chunk_size_chars: 600
+      chunk_overlap_chars: 80
+  top_k_values: [3, 5, 8]
+
+# Selected setting for Group A Plain RAG dev evaluation (updated after sweep if needed)
+group_a:
+  chunk_size_chars: 450
+  chunk_overlap_chars: 60
+  top_k: 5
+  model_name: "qwen3:8b"
+  run_generation: true
+  max_tasks: 30

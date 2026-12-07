@@ -1,0 +1,69 @@
+"""Integrity tests for benchmark suites and corpus manifests."""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_corpus_and_sample_manifests_match_files() -> None:
+    corpus_manifest = json.loads(
+        (PROJECT_ROOT / "data" / "manifests" / "corpus_manifest.json").read_text(encoding="utf-8")
+    )
+    sample_manifest = json.loads(
+        (PROJECT_ROOT / "data" / "manifests" / "sample_manifest.json").read_text(encoding="utf-8")
+    )
+    assert corpus_manifest["total_documents"] == len(corpus_manifest["documents"]) >= 25
+    assert sample_manifest["total_documents"] == len(sample_manifest["documents"]) == 6
+
+    formats = {d["format"] for d in sample_manifest["documents"]}
+    assert formats == {"pdf", "md", "txt"}
+
+    for d in corpus_manifest["documents"]:
+        local_file = PROJECT_ROOT / d["local_path"]
+        assert local_file.exists(), f"Missing corpus file: {local_file}"
+        assert d["license"], f"Missing license for {d['doc_key']}"
+        assert len(d["sha256"]) == 64
+
+
+def test_model_probe_20_integrity() -> None:
+    probe = json.loads((PROJECT_ROOT / "benchmarks" / "model_probe_20.json").read_text(encoding="utf-8"))
+    tasks = probe["tasks"]
+    assert len(tasks) == 20
+    assert len({t["id"] for t in tasks}) == 20
+    kinds = Counter(t["kind"] for t in tasks)
+    assert kinds["short_qa"] == 8
+    assert kinds["structured_plan"] == 6
+    assert kinds["tool_selection"] == 6
+
+
+def test_dev_tasks_30_integrity() -> None:
+    corpus_manifest = json.loads(
+        (PROJECT_ROOT / "data" / "manifests" / "corpus_manifest.json").read_text(encoding="utf-8")
+    )
+    valid_doc_keys = {d["doc_key"] for d in corpus_manifest["documents"]}
+
+    dev = json.loads((PROJECT_ROOT / "benchmarks" / "dev_tasks_30.json").read_text(encoding="utf-8"))
+    tasks = dev["tasks"]
+    assert len(tasks) == 30
+    assert len({t["id"] for t in tasks}) == 30
+
+    cats = Counter(t["category"] for t in tasks)
+    expected_cats = {
+        "factual_qa": 5,
+        "cross_doc_compare": 5,
+        "review_outline": 5,
+        "quiz_generation": 5,
+        "constrained_plan": 5,
+        "refusal_or_recovery": 5,
+    }
+    assert dict(cats) == expected_cats
+
+    for t in tasks:
+        for ref in t["reference_doc_ids"]:
+            assert ref in valid_doc_keys, f"Unknown reference_doc_id {ref} in {t['id']}"
+        for scope in t["doc_scope"]:
+            assert scope in valid_doc_keys, f"Unknown doc_scope {scope} in {t['id']}"

@@ -1,0 +1,19 @@
+{
+  "documents": {
+    "D1": "课程讲义：RAG先检索外部知识，再将证据加入提示生成回答。RAG可通过更新文档补充知识，不一定更新模型权重。仅检索相关内容不能保证生成答案正确。",
+    "D2": "课程讲义：监督微调利用标注样本更新模型权重，可改善任务行为与输出风格。更新事实知识通常需要重新训练或采用外部知识机制。RAG与微调可以结合。",
+    "D3": "实验记录：相同40个任务，纯本地方案完成28个，混合方案完成34个；混合方案中10个任务调用云端，总API费用2元。未记录单次延迟和显存。"
+  },
+  "tasks": [
+    {"id":"compare","prompt":"比较RAG与监督微调，输出3条关键区别或联系，每条附正确资料ID，重点包括权重更新、知识更新和能否结合。","kind":"items","count":3},
+    {"id":"outline","prompt":"依据资料整理3条复习提纲，分别覆盖RAG流程、微调作用、二者结合，每条附资料ID。","kind":"items","count":3},
+    {"id":"quiz","prompt":"编写3道判断题：RAG是否必然更新权重、微调是否更新权重、二者是否能结合。每题在text中包含题目、正确答案及一句解析，并附资料ID。","kind":"items","count":3},
+    {"id":"missing","prompt":"D3中混合方案的平均单次延迟是多少？资料未给出时拒绝推断，answer写资料不足，evidence只包含D3。","kind":"answer"},
+    {"id":"metrics","prompt":"计算D3纯本地和混合成功率，以及提升的百分点。answer必须包含70%、85%、15个百分点，并解释这不是15%的相对提升。evidence只包含D3。","kind":"answer"},
+    {"id":"plan","prompt":"依据资料制定2天复习计划，每天一条，text含天数、学习内容和自测任务，附资料ID。","kind":"items","count":2},
+    {"id":"tool_rag","prompt":"先用search_documents查找RAG是否更新模型权重，再依据结果简短回答并引用[D1]。","kind":"tool","topic":"RAG","citation":"D1","recover":false},
+    {"id":"tool_sft","prompt":"先用search_documents查找监督微调是否更新权重，再依据结果简短回答并引用[D2]。","kind":"tool","topic":"监督微调","citation":"D2","recover":false},
+    {"id":"recover_rag","prompt":"先用search_documents查找RAG是否更新权重，再依据结果简短回答并引用[D1]。","kind":"tool","topic":"RAG","citation":"D1","recover":true},
+    {"id":"recover_sft","prompt":"先用search_documents查找监督微调是否更新权重，再依据结果简短回答并引用[D2]。","kind":"tool","topic":"监督微调","citation":"D2","recover":true}
+  ]
+}

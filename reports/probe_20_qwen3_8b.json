@@ -1,0 +1,728 @@
+{
+  "generated_at": "2026-12-07T10:58:18.735168+00:00",
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "suite_path": "/Users/jie/Desktop/model_course/benchmarks/model_probe_20.json",
+  "suite_sha256": "8b0c3bc1b72a45eb4c75d5ff24d56c7f7b323ea80c30c4780c0ed0f2aaee8a6b",
+  "options": {
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "temperature": 0.0,
+    "seed": 42,
+    "think": false
+  },
+  "summary": {
+    "total_tasks": 20,
+    "schema_valid_count": 20,
+    "schema_valid_rate": 1.0,
+    "program_check_passed_count": 20,
+    "program_check_passed_rate": 1.0,
+    "truncated_count": 0,
+    "cold_first_task_latency_ms": 7407.87,
+    "cold_load_seconds": 2.8004,
+    "hot_latency": {
+      "count": 19,
+      "median_ms": 4860.63,
+      "p95_ms": 16334.04,
+      "mean_ms": 6888.42
+    },
+    "all_latency": {
+      "count": 20,
+      "median_ms": 5036.43,
+      "p95_ms": 16316.97,
+      "mean_ms": 6914.39
+    },
+    "median_tokens_per_second": 22.1,
+    "resident_bytes": 5076072529,
+    "resident_gib": 4.727,
+    "by_kind": {
+      "short_qa": {
+        "total": 8,
+        "schema_valid": 8,
+        "program_check_passed": 8,
+        "truncated": 0,
+        "latency": {
+          "count": 8,
+          "median_ms": 5036.43,
+          "p95_ms": 6767.04,
+          "mean_ms": 4940.05
+        }
+      },
+      "structured_plan": {
+        "total": 6,
+        "schema_valid": 6,
+        "program_check_passed": 6,
+        "truncated": 0,
+        "latency": {
+          "count": 6,
+          "median_ms": 13710.06,
+          "p95_ms": 16556.03,
+          "mean_ms": 13552.88
+        }
+      },
+      "tool_selection": {
+        "total": 6,
+        "schema_valid": 6,
+        "program_check_passed": 6,
+        "truncated": 0,
+        "latency": {
+          "count": 6,
+          "median_ms": 2843.44,
+          "p95_ms": 3596.99,
+          "mean_ms": 2908.35
+        }
+      }
+    }
+  },
+  "note": "20-task local model baseline probe (programmatic schema/constraint checks only; does not replace human semantic evaluation).",
+  "memory_before": {
+    "sysctl vm.swapusage": "vm.swapusage: total = 5120.00M  used = 4222.50M  free = 897.50M  (encrypted)",
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                              392001.\nPages active:                            135998.\nPages inactive:                          115938.\nPages speculative:                        19761.\nPages throttled:                              0.\nPages wired down:                        179822.\nPages purgeable:                            573.\n\"Translation faults\":                4363977127.\nPages copy-on-write:                  104698417.\nPages zero filled:                   1238099441.\nPages reactivated:                    484186838.\nPages purged:                          75814875.\nFile-backed pages:                        97718.\nAnonymous pages:                         173979.\nPages stored in compressor:             1027337.\nPages occupied by compressor:            165502.\nDecompressions:                       365996119.\nCompressions:                         420175331.\nPageins:                              150253997.\nPageouts:                               4169802.\nSwapins:                                 691504.\nSwapouts:                               1393104."
+  },
+  "memory_after": {
+    "sysctl vm.swapusage": "vm.swapusage: total = 5120.00M  used = 4214.50M  free = 905.50M  (encrypted)",
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                5557.\nPages active:                            121686.\nPages inactive:                          119810.\nPages speculative:                         1299.\nPages throttled:                              0.\nPages wired down:                        536331.\nPages purgeable:                            752.\n\"Translation faults\":                4365042841.\nPages copy-on-write:                  104728266.\nPages zero filled:                   1238428886.\nPages reactivated:                    484459380.\nPages purged:                          75818082.\nFile-backed pages:                        80481.\nAnonymous pages:                         162314.\nPages stored in compressor:             1105308.\nPages occupied by compressor:            224328.\nDecompressions:                       366151269.\nCompressions:                         420420926.\nPageins:                              150600276.\nPageouts:                               4170785.\nSwapins:                                 691802.\nSwapouts:                               1393104."
+  },
+  "results": [
+    {
+      "index": 1,
+      "id": "qa_01_attention_scale",
+      "kind": "short_qa",
+      "prompt": "根据资料解释缩放点积注意力为何需要除以根号 d_k？",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "answer": "缩放点积注意力需要除以根号 d_k，目的是防止当维度 d_k 较大时点积方差过大导致 softmax 进入梯度极小的饱和区。",
+        "cited_chunk_ids": [
+          "C1"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "latency_ms": 7407.87,
+      "load_seconds": 2.8004,
+      "tokens_per_second": 22.05,
+      "completion_tokens": 75,
+      "done_reason": "stop"
+    },
+    {
+      "index": 2,
+      "id": "qa_02_multihead_role",
+      "kind": "short_qa",
+      "prompt": "多头注意力相比单头注意力的核心机制是什么？",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "answer": "多头注意力相比单头注意力的核心机制是通过多个独立的线性投影把 Q、K、V 映射到不同表示子空间并并行计算注意力，最后拼接再做线性变换，使模型同时关注不同位置的多种语义和句法特征。",
+        "cited_chunk_ids": [
+          "C1"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "latency_ms": 5212.24,
+      "load_seconds": 0.0014,
+      "tokens_per_second": 22.11,
+      "completion_tokens": 95,
+      "done_reason": "stop"
+    },
+    {
+      "index": 3,
+      "id": "qa_03_rag_vs_sft",
+      "kind": "short_qa",
+      "prompt": "概括 RAG 与监督微调在“是否更新模型权重”与适用场景上的核心区别。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "answer": "RAG 通过外部检索动态补充知识，无需更新模型权重；监督微调（SFT）则更新模型参数权重，适合调整输出格式与领域风格，但不适合高频实时事实更新。",
+        "cited_chunk_ids": [
+          "C1",
+          "C2"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "latency_ms": 4860.63,
+      "load_seconds": 0.0011,
+      "tokens_per_second": 21.29,
+      "completion_tokens": 81,
+      "done_reason": "stop"
+    },
+    {
+      "index": 4,
+      "id": "qa_04_chunking_tradeoff",
+      "kind": "short_qa",
+      "prompt": "RAG 文本分块过大或过小分别会带来什么问题？常用什么折中做法？",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "answer": "RAG 文本分块过大容易引入无关噪声并触发嵌入模型 token 截断；分块过小则会割裂上下文语义。常用折中做法是按段落或标题切分并设置约 10%-20% 的重叠窗口。",
+        "cited_chunk_ids": [
+          "C1"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "latency_ms": 5351.94,
+      "load_seconds": 0.0013,
+      "tokens_per_second": 21.48,
+      "completion_tokens": 95,
+      "done_reason": "stop"
+    },
+    {
+      "index": 5,
+      "id": "qa_05_lora_rank",
+      "kind": "short_qa",
+      "prompt": "简述 LoRA 如何减少可训练参数，以及推理阶段为何可避免额外延迟。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "answer": "LoRA 通过冻结预训练模型的原始权重 W，在旁路引入两个低秩矩阵 A 和 B（秩 r 远小于原矩阵维度），训练时仅更新 A 和 B，从而显著减少可训练参数。推理时可将 BA 合并回 W 而不增加推理延迟。",
+        "cited_chunk_ids": [
+          "C1"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "latency_ms": 5576.93,
+      "load_seconds": 0.0015,
+      "tokens_per_second": 22.14,
+      "completion_tokens": 100,
+      "done_reason": "stop"
+    },
+    {
+      "index": 6,
+      "id": "qa_06_metrics_pp",
+      "kind": "short_qa",
+      "prompt": "根据资料计算方案 B 与方案 C 的成功率，以及方案 C 相对方案 B 提升的百分点（保留百分比与百分点数值）。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "answer": "方案 B 的成功率为 70%，方案 C 的成功率为 80%。方案 C 相对于方案 B 提升了 10 个百分点。",
+        "cited_chunk_ids": [
+          "C1"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "latency_ms": 4190.72,
+      "load_seconds": 0.0024,
+      "tokens_per_second": 22.07,
+      "completion_tokens": 69,
+      "done_reason": "stop"
+    },
+    {
+      "index": 7,
+      "id": "qa_07_refusal_missing_latency",
+      "kind": "short_qa",
+      "prompt": "方案 C 的端到端 P95 延迟是多少毫秒？资料未给出时请明确拒绝推断。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "answer": "资料不足",
+        "cited_chunk_ids": [
+          "C1"
+        ],
+        "insufficient_evidence": true,
+        "missing_info": "端到端 P95 延迟"
+      },
+      "latency_ms": 3223.05,
+      "load_seconds": 0.0015,
+      "tokens_per_second": 22.15,
+      "completion_tokens": 48,
+      "done_reason": "stop"
+    },
+    {
+      "index": 8,
+      "id": "qa_08_refusal_irrelevant",
+      "kind": "short_qa",
+      "prompt": "请列出 2026 年秋季学期人工智能学院期末笔试的具体教室号与监考老师名单。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "answer": "资料不足",
+        "cited_chunk_ids": [
+          "C1"
+        ],
+        "insufficient_evidence": true,
+        "missing_info": "参考资料中未提及2026年秋季学期人工智能学院期末笔试的具体教室号与监考老师名单。"
+      },
+      "latency_ms": 3697.0,
+      "load_seconds": 0.0017,
+      "tokens_per_second": 22.28,
+      "completion_tokens": 62,
+      "done_reason": "stop"
+    },
+    {
+      "index": 9,
+      "id": "plan_01_attention_compare",
+      "kind": "structured_plan",
+      "prompt": "比较三份讲义对注意力机制的解释，整理复习提纲并导出 Markdown 文件。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "goal_summary": "比较三份讲义对注意力机制的解释，整理复习提纲并导出 Markdown 文件。",
+        "steps": [
+          {
+            "step_index": 1,
+            "action": "search_documents",
+            "tool_name": "search_documents",
+            "arguments_hint": "搜索三份关于 Transformer 注意力机制的中文课程讲义。"
+          },
+          {
+            "step_index": 2,
+            "action": "read_chunks",
+            "tool_name": "read_chunks",
+            "arguments_hint": "逐段阅读三份讲义，提取注意力机制的解释内容。"
+          },
+          {
+            "step_index": 3,
+            "action": "validate_result",
+            "tool_name": "validate_result",
+            "arguments_hint": "验证提取内容的准确性，确保三份讲义的解释被正确比较。"
+          },
+          {
+            "step_index": 4,
+            "action": "read_chunks",
+            "tool_name": "read_chunks",
+            "arguments_hint": "再次阅读讲义，提取关键概念和复习提纲内容。"
+          },
+          {
+            "step_index": 5,
+            "action": "validate_result",
+            "tool_name": "validate_result",
+            "arguments_hint": "验证复习提纲内容的完整性，确保涵盖所有重要知识点。"
+          },
+          {
+            "step_index": 6,
+            "action": "export_markdown",
+            "tool_name": "export_markdown",
+            "arguments_hint": "将整理好的复习提纲导出为 Markdown 文件。"
+          }
+        ]
+      },
+      "latency_ms": 16641.41,
+      "load_seconds": 0.0013,
+      "tokens_per_second": 21.92,
+      "completion_tokens": 348,
+      "done_reason": "stop"
+    },
+    {
+      "index": 10,
+      "id": "plan_02_rag_quiz",
+      "kind": "structured_plan",
+      "prompt": "检索 RAG 分块与评估相关讲义，生成 5 道带来源的练习题并校验引用存在性。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "goal_summary": "检索 RAG 分块与评估相关讲义，生成 5 道带来源的练习题并校验引用存在性。",
+        "steps": [
+          {
+            "step_index": 1,
+            "action": "search_documents",
+            "tool_name": "search_documents",
+            "arguments_hint": "search_query: 'RAG 分块 评估'"
+          },
+          {
+            "step_index": 2,
+            "action": "read_chunks",
+            "tool_name": "read_chunks",
+            "arguments_hint": "document_ids: [search_result_ids]"
+          },
+          {
+            "step_index": 3,
+            "action": "export_markdown",
+            "tool_name": "export_markdown",
+            "arguments_hint": "content: [chunk_content], source: [chunk_source]"
+          },
+          {
+            "step_index": 4,
+            "action": "validate_result",
+            "tool_name": "validate_result",
+            "arguments_hint": "references: [exercise_references]"
+          },
+          {
+            "step_index": 5,
+            "action": "export_markdown",
+            "tool_name": "export_markdown",
+            "arguments_hint": "content: [exercise_questions], source: [exercise_references]"
+          }
+        ]
+      },
+      "latency_ms": 13211.82,
+      "load_seconds": 0.0014,
+      "tokens_per_second": 21.92,
+      "completion_tokens": 279,
+      "done_reason": "stop"
+    },
+    {
+      "index": 11,
+      "id": "plan_03_peft_outline",
+      "kind": "structured_plan",
+      "prompt": "查找参数高效微调（LoRA 与 Adapter）的完整章节原文并整理复习提纲。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "goal_summary": "查找参数高效微调（LoRA 与 Adapter）的完整章节原文并整理复习提纲。",
+        "steps": [
+          {
+            "step_index": 1,
+            "action": "search_documents",
+            "tool_name": "search_documents",
+            "arguments_hint": "搜索关键词：参数高效微调、LoRA、Adapter"
+          },
+          {
+            "step_index": 2,
+            "action": "read_chunks",
+            "tool_name": "read_chunks",
+            "arguments_hint": "读取搜索到的章节内容"
+          },
+          {
+            "step_index": 3,
+            "action": "validate_result",
+            "tool_name": "validate_result",
+            "arguments_hint": "验证是否包含 LoRA 与 Adapter 的完整章节"
+          },
+          {
+            "step_index": 4,
+            "action": "export_markdown",
+            "tool_name": "export_markdown",
+            "arguments_hint": "导出整理后的复习提纲"
+          }
+        ]
+      },
+      "latency_ms": 10833.7,
+      "load_seconds": 0.0013,
+      "tokens_per_second": 21.82,
+      "completion_tokens": 226,
+      "done_reason": "stop"
+    },
+    {
+      "index": 12,
+      "id": "plan_04_agent_study_plan",
+      "kind": "structured_plan",
+      "prompt": "结合智能体经典范式与记忆检索讲义，制定一份 3 天复习计划并导出。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "goal_summary": "结合智能体经典范式与记忆检索讲义，制定一份 3 天复习计划并导出。",
+        "steps": [
+          {
+            "step_index": 1,
+            "action": "search_documents",
+            "tool_name": "search_documents",
+            "arguments_hint": "搜索包含智能体经典范式和记忆检索相关内容的讲义章节"
+          },
+          {
+            "step_index": 2,
+            "action": "read_chunks",
+            "tool_name": "read_chunks",
+            "arguments_hint": "逐章阅读相关章节内容，提取关键知识点"
+          },
+          {
+            "step_index": 3,
+            "action": "validate_result",
+            "tool_name": "validate_result",
+            "arguments_hint": "验证提取的知识点是否覆盖智能体经典范式和记忆检索的核心内容"
+          },
+          {
+            "step_index": 4,
+            "action": "search_documents",
+            "tool_name": "search_documents",
+            "arguments_hint": "搜索与复习计划制定相关的指导性内容"
+          },
+          {
+            "step_index": 5,
+            "action": "read_chunks",
+            "tool_name": "read_chunks",
+            "arguments_hint": "阅读复习计划制定方法，结合知识点设计 3 天复习计划"
+          },
+          {
+            "step_index": 6,
+            "action": "export_markdown",
+            "tool_name": "export_markdown",
+            "arguments_hint": "将制定的 3 天复习计划导出为 Markdown 格式"
+          }
+        ]
+      },
+      "latency_ms": 16299.89,
+      "load_seconds": 0.0015,
+      "tokens_per_second": 21.87,
+      "completion_tokens": 346,
+      "done_reason": "stop"
+    },
+    {
+      "index": 13,
+      "id": "plan_05_eval_metrics",
+      "kind": "structured_plan",
+      "prompt": "对比 RAG 评估指标与 Agent 评估维度，校验引用有效性后输出汇总。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "goal_summary": "对比 RAG 评估指标与 Agent 评估维度，校验引用有效性后输出汇总。",
+        "steps": [
+          {
+            "step_index": 1,
+            "action": "search_documents",
+            "tool_name": "search_documents",
+            "arguments_hint": "搜索 RAG 评估指标相关文档内容"
+          },
+          {
+            "step_index": 2,
+            "action": "search_documents",
+            "tool_name": "search_documents",
+            "arguments_hint": "搜索 Agent 评估维度相关文档内容"
+          },
+          {
+            "step_index": 3,
+            "action": "read_chunks",
+            "tool_name": "read_chunks",
+            "arguments_hint": "读取 RAG 评估指标文档内容"
+          },
+          {
+            "step_index": 4,
+            "action": "read_chunks",
+            "tool_name": "read_chunks",
+            "arguments_hint": "读取 Agent 评估维度文档内容"
+          },
+          {
+            "step_index": 5,
+            "action": "validate_result",
+            "tool_name": "validate_result",
+            "arguments_hint": "校验引用有效性"
+          },
+          {
+            "step_index": 6,
+            "action": "export_markdown",
+            "tool_name": "export_markdown",
+            "arguments_hint": "输出汇总结果"
+          }
+        ]
+      },
+      "latency_ms": 14208.3,
+      "load_seconds": 0.0027,
+      "tokens_per_second": 22.0,
+      "completion_tokens": 302,
+      "done_reason": "stop"
+    },
+    {
+      "index": 14,
+      "id": "plan_06_full_closed_loop",
+      "kind": "structured_plan",
+      "prompt": "先检索上下文工程资料，读取关键分块原文，校验输出引用后导出完整学习笔记。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "goal_summary": "先检索上下文工程资料，读取关键分块原文，校验输出引用后导出完整学习笔记。",
+        "steps": [
+          {
+            "step_index": 1,
+            "action": "search_documents",
+            "tool_name": "search_documents",
+            "arguments_hint": "检索与目标相关的工程资料"
+          },
+          {
+            "step_index": 2,
+            "action": "read_chunks",
+            "tool_name": "read_chunks",
+            "arguments_hint": "读取关键分块原文"
+          },
+          {
+            "step_index": 3,
+            "action": "validate_result",
+            "tool_name": "validate_result",
+            "arguments_hint": "校验输出引用"
+          },
+          {
+            "step_index": 4,
+            "action": "export_markdown",
+            "tool_name": "export_markdown",
+            "arguments_hint": "导出完整学习笔记"
+          }
+        ]
+      },
+      "latency_ms": 10122.17,
+      "load_seconds": 0.0013,
+      "tokens_per_second": 22.09,
+      "completion_tokens": 213,
+      "done_reason": "stop"
+    },
+    {
+      "index": 15,
+      "id": "tool_01_search_attention",
+      "kind": "tool_selection",
+      "prompt": "请先调用检索工具查找关于“缩放点积注意力机制”的课程片段，返回前 5 条，不要直接回答。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "tool_name": "search_documents",
+        "arguments": {
+          "top_k": 5,
+          "query": "缩放点积注意力机制"
+        },
+        "raw_content": "",
+        "done_reason": "stop"
+      },
+      "latency_ms": 3355.51,
+      "load_seconds": 0.0037,
+      "tokens_per_second": 22.83,
+      "completion_tokens": 32,
+      "done_reason": "stop"
+    },
+    {
+      "index": 16,
+      "id": "tool_02_search_hybrid_rag",
+      "kind": "tool_selection",
+      "prompt": "请先调用工具检索“混合检索 BM25 与向量融合 RRF”，top_k 设为 3，不要直接生成答案。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "tool_name": "search_documents",
+        "arguments": {
+          "query": "混合检索 BM25 与向量融合 RRF",
+          "top_k": 3
+        },
+        "raw_content": "",
+        "done_reason": "stop"
+      },
+      "latency_ms": 2448.15,
+      "load_seconds": 0.0014,
+      "tokens_per_second": 22.73,
+      "completion_tokens": 38,
+      "done_reason": "stop"
+    },
+    {
+      "index": 17,
+      "id": "tool_03_read_chunks",
+      "kind": "tool_selection",
+      "prompt": "已知候选分块编号为 happy_ch02_transformer__c0005 和 llm_fund_ch04_transformer__c0012，请调用读取工具获取它们的完整原文。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "tool_name": "read_chunks",
+        "arguments": {
+          "chunk_ids": [
+            "happy_ch02_transformer__c0005",
+            "llm_fund_ch04_transformer__c0012"
+          ]
+        },
+        "raw_content": "",
+        "done_reason": "stop"
+      },
+      "latency_ms": 2989.22,
+      "load_seconds": 0.0014,
+      "tokens_per_second": 22.59,
+      "completion_tokens": 50,
+      "done_reason": "stop"
+    },
+    {
+      "index": 18,
+      "id": "tool_04_validate_result",
+      "kind": "tool_selection",
+      "prompt": "已生成 3 条复习要点，引用了 ['rag_ch01_intro__c0001', 'rag_ch02_text_chunking__c0003']，请调用校验工具检查引用与数量（expected_count=3）。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "tool_name": "validate_result",
+        "arguments": {
+          "cited_chunk_ids": [
+            "rag_ch01_intro__c0001",
+            "rag_ch02_text_chunking__c0003"
+          ],
+          "expected_count": 3
+        },
+        "raw_content": "",
+        "done_reason": "stop"
+      },
+      "latency_ms": 3677.49,
+      "load_seconds": 0.002,
+      "tokens_per_second": 22.45,
+      "completion_tokens": 55,
+      "done_reason": "stop"
+    },
+    {
+      "index": 19,
+      "id": "tool_05_export_md",
+      "kind": "tool_selection",
+      "prompt": "任务 task_demo_01 的最终复习提纲已校验通过，内容为“# 注意力机制复习提纲\\n1. 自注意力公式”，请调用导出工具写入 Markdown 文件。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "tool_name": "export_markdown",
+        "arguments": {
+          "task_id": "task_demo_01",
+          "content": "# 注意力机制复习提纲\n1. 自注意力公式"
+        },
+        "raw_content": "",
+        "done_reason": "stop"
+      },
+      "latency_ms": 2282.08,
+      "load_seconds": 0.0015,
+      "tokens_per_second": 22.61,
+      "completion_tokens": 43,
+      "done_reason": "stop"
+    },
+    {
+      "index": 20,
+      "id": "tool_06_search_agent_react",
+      "kind": "tool_selection",
+      "prompt": "用户询问 ReAct 智能体范式的工作循环。在作答之前，请先调用合适的工具检索相关资料，top_k=4。",
+      "schema_valid": true,
+      "program_check_passed": true,
+      "truncated": false,
+      "error": null,
+      "parsed": {
+        "tool_name": "search_documents",
+        "arguments": {
+          "query": "ReAct 智能体范式的工作循环",
+          "top_k": 4
+        },
+        "raw_content": "",
+        "done_reason": "stop"
+      },
+      "latency_ms": 2697.66,
+      "load_seconds": 0.0015,
+      "tokens_per_second": 22.63,
+      "completion_tokens": 37,
+      "done_reason": "stop"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Fast / low-memory local baseline profile using Qwen3 4B Q4_K_M
+base_config: "configs/default.yaml"
+profile: "fast_4b"
+
+local_model:
+  model_name: "qwen3:4b"
+  expected_digest: "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  num_ctx: 4096
+  num_predict: 512

@@ -1,0 +1,112 @@
+[
+  {
+    "id": 0,
+    "elapsed_seconds": 1.4590104590024566,
+    "passed": true,
+    "raw": {
+      "model": "qwen3:4b",
+      "created_at": "2026-11-13T11:17:09.008746Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"remaining\": 7,\n  \"source\": \"资料1\"\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1447896791,
+      "load_duration": 780241583,
+      "prompt_eval_count": 57,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 238214000,
+      "eval_count": 18,
+      "eval_duration": 426646000
+    }
+  },
+  {
+    "id": 1,
+    "elapsed_seconds": 0.7322284160036361,
+    "passed": true,
+    "raw": {
+      "model": "qwen3:4b",
+      "created_at": "2026-11-13T11:17:09.741647Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"remaining\": 7,\n  \"source\": \"资料1\"\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 731168917,
+      "load_duration": 1240625,
+      "prompt_eval_count": 57,
+      "prompt_eval_cached_count": 25,
+      "prompt_eval_duration": 308503000,
+      "eval_count": 18,
+      "eval_duration": 418787000
+    }
+  },
+  {
+    "id": 2,
+    "elapsed_seconds": 0.5422062090074178,
+    "passed": true,
+    "raw": {
+      "model": "qwen3:4b",
+      "created_at": "2026-11-13T11:17:10.284178Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"remaining\": 7,\n  \"source\": \"资料1\"\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 541193834,
+      "load_duration": 1778917,
+      "prompt_eval_count": 57,
+      "prompt_eval_cached_count": 25,
+      "prompt_eval_duration": 115505000,
+      "eval_count": 18,
+      "eval_duration": 421272000
+    }
+  },
+  {
+    "id": 3,
+    "elapsed_seconds": 0.5361834579962306,
+    "passed": true,
+    "raw": {
+      "model": "qwen3:4b",
+      "created_at": "2026-11-13T11:17:10.820682Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"remaining\": 7,\n  \"source\": \"资料1\"\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 535365875,
+      "load_duration": 1034541,
+      "prompt_eval_count": 57,
+      "prompt_eval_cached_count": 25,
+      "prompt_eval_duration": 112473000,
+      "eval_count": 18,
+      "eval_duration": 419143000
+    }
+  },
+  {
+    "id": 4,
+    "elapsed_seconds": 0.5424449590063887,
+    "passed": true,
+    "raw": {
+      "model": "qwen3:4b",
+      "created_at": "2026-11-13T11:17:11.363413Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"remaining\": 7,\n  \"source\": \"资料1\"\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 541459417,
+      "load_duration": 1335584,
+      "prompt_eval_count": 57,
+      "prompt_eval_cached_count": 25,
+      "prompt_eval_duration": 116660000,
+      "eval_count": 18,
+      "eval_duration": 420592000
+    }
+  }
+]

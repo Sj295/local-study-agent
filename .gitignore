@@ -1,0 +1,10 @@
+.local-runtime/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.DS_Store
+runs/
+IMPLEMENTATION_PLAN.md
+*.tmp

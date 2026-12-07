@@ -1,0 +1,1017 @@
+{
+  "model": "qwen3:8b",
+  "suite_sha256": "49b3dc399c0b279fd55a0106061776f4db19562b68ba8e9f62886b991cbc4fcc",
+  "options": {
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "temperature": 0,
+    "seed": 42
+  },
+  "memory_before": {
+    "sysctl vm.swapusage": "vm.swapusage: total = 2048.00M  used = 761.25M  free = 1286.75M  (encrypted)\n",
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                6507.\nPages active:                            285355.\nPages inactive:                          455739.\nPages speculative:                         1143.\nPages throttled:                              0.\nPages wired down:                        146825.\nPages purgeable:                           1375.\n\"Translation faults\":                 272566391.\nPages copy-on-write:                    3462050.\nPages zero filled:                    215811067.\nPages reactivated:                     14299358.\nPages purged:                           3433057.\nFile-backed pages:                       444669.\nAnonymous pages:                         297568.\nPages stored in compressor:              294963.\nPages occupied by compressor:            113534.\nDecompressions:                         9379544.\nCompressions:                          12817029.\nPageins:                                7344389.\nPageouts:                                 61386.\nSwapins:                                  25702.\nSwapouts:                                121680.\n"
+  },
+  "tasks": [
+    {
+      "id": "compare",
+      "kind": "items",
+      "calls": [
+        {
+          "elapsed": 7.909211625010357,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:55:40.482049Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\"items\": [{\"text\": \"RAG通过更新文档补充知识，不一定更新模型权重；监督微调利用标注样本更新模型权重。\", \"evidence\": [\"D1\", \"D2\"]}, {\"text\": \"RAG的知识更新依赖外部知识机制，而监督微调的知识更新需要重新训练模型。\", \"evidence\": [\"D1\", \"D2\"]}, {\"text\": \"RAG与监督微调可以结合，共同提升模型性能。\", \"evidence\": [\"D2\"]}]}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 7907190916,
+            "load_duration": 1540459416,
+            "prompt_eval_count": 242,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 1257531000,
+            "eval_count": 113,
+            "eval_duration": 5088115000
+          }
+        }
+      ],
+      "parsed": {
+        "items": [
+          {
+            "text": "RAG通过更新文档补充知识，不一定更新模型权重；监督微调利用标注样本更新模型权重。",
+            "evidence": [
+              "D1",
+              "D2"
+            ]
+          },
+          {
+            "text": "RAG的知识更新依赖外部知识机制，而监督微调的知识更新需要重新训练模型。",
+            "evidence": [
+              "D1",
+              "D2"
+            ]
+          },
+          {
+            "text": "RAG与监督微调可以结合，共同提升模型性能。",
+            "evidence": [
+              "D2"
+            ]
+          }
+        ]
+      },
+      "automated_pass": true,
+      "elapsed_seconds": 7.909346999993431,
+      "running": {
+        "models": [
+          {
+            "name": "qwen3:8b",
+            "model": "qwen3:8b",
+            "size": 5076072529,
+            "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "8.2B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-13T20:00:40.482158+08:00",
+            "size_vram": 5076072529,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "memory": {
+        "sysctl vm.swapusage": "vm.swapusage: total = 2048.00M  used = 761.25M  free = 1286.75M  (encrypted)\n",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                4814.\nPages active:                            180811.\nPages inactive:                          178157.\nPages speculative:                         2212.\nPages throttled:                              0.\nPages wired down:                        503259.\nPages purgeable:                           1380.\n\"Translation faults\":                 272981997.\nPages copy-on-write:                    3463701.\nPages zero filled:                    215891906.\nPages reactivated:                     14355177.\nPages purged:                           3433147.\nFile-backed pages:                       147471.\nAnonymous pages:                         213709.\nPages stored in compressor:              371552.\nPages occupied by compressor:            139629.\nDecompressions:                         9395884.\nCompressions:                          12910411.\nPageins:                                7351271.\nPageouts:                                 61393.\nSwapins:                                  25702.\nSwapouts:                                121680.\n"
+      }
+    },
+    {
+      "id": "outline",
+      "kind": "items",
+      "calls": [
+        {
+          "elapsed": 6.522310375003144,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:55:47.016392Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\"items\": [{\"text\": \"RAG流程：RAG先检索外部知识，再将证据加入提示生成回答。仅检索相关内容不能保证生成答案正确。资料ID: D1\", \"evidence\": [\"D1\"]}, {\"text\": \"微调作用：监督微调利用标注样本更新模型权重，可改善任务行为与输出风格。更新事实知识通常需要重新训练或采用外部知识机制。资料ID: D2\", \"evidence\": [\"D2\"]}, {\"text\": \"二者结合：RAG与微调可以结合。资料ID: D2\", \"evidence\": [\"D2\"]}]}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 6520873459,
+            "load_duration": 1820750,
+            "prompt_eval_count": 236,
+            "prompt_eval_cached_count": 195,
+            "prompt_eval_duration": 340021000,
+            "eval_count": 137,
+            "eval_duration": 6176554000
+          }
+        }
+      ],
+      "parsed": {
+        "items": [
+          {
+            "text": "RAG流程：RAG先检索外部知识，再将证据加入提示生成回答。仅检索相关内容不能保证生成答案正确。资料ID: D1",
+            "evidence": [
+              "D1"
+            ]
+          },
+          {
+            "text": "微调作用：监督微调利用标注样本更新模型权重，可改善任务行为与输出风格。更新事实知识通常需要重新训练或采用外部知识机制。资料ID: D2",
+            "evidence": [
+              "D2"
+            ]
+          },
+          {
+            "text": "二者结合：RAG与微调可以结合。资料ID: D2",
+            "evidence": [
+              "D2"
+            ]
+          }
+        ]
+      },
+      "automated_pass": true,
+      "elapsed_seconds": 6.522372291001375,
+      "running": {
+        "models": [
+          {
+            "name": "qwen3:8b",
+            "model": "qwen3:8b",
+            "size": 5076072529,
+            "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "8.2B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-13T20:00:47.016477+08:00",
+            "size_vram": 5076072529,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "memory": {
+        "sysctl vm.swapusage": "vm.swapusage: total = 2048.00M  used = 761.25M  free = 1286.75M  (encrypted)\n",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                5944.\nPages active:                            180201.\nPages inactive:                          178807.\nPages speculative:                          852.\nPages throttled:                              0.\nPages wired down:                        500176.\nPages purgeable:                           3839.\n\"Translation faults\":                 273001543.\nPages copy-on-write:                    3464883.\nPages zero filled:                    215897597.\nPages reactivated:                     14364679.\nPages purged:                           3433158.\nFile-backed pages:                       145015.\nAnonymous pages:                         214845.\nPages stored in compressor:              373133.\nPages occupied by compressor:            142983.\nDecompressions:                         9405392.\nCompressions:                          12921497.\nPageins:                                7353685.\nPageouts:                                 61400.\nSwapins:                                  25702.\nSwapouts:                                121680.\n"
+      }
+    },
+    {
+      "id": "quiz",
+      "kind": "items",
+      "calls": [
+        {
+          "elapsed": 6.737710625006002,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:55:53.763425Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\"items\": [{\"text\": \"RAG是否必然更新权重？正确答案：否。解析：RAG通过更新文档补充知识，不一定更新模型权重。资料ID：D1\", \"evidence\": [\"D1\"]}, {\"text\": \"微调是否更新权重？正确答案：是。解析：监督微调利用标注样本更新模型权重，可改善任务行为与输出风格。资料ID：D2\", \"evidence\": [\"D2\"]}, {\"text\": \"二者是否能结合？正确答案：是。解析：RAG与微调可以结合。资料ID：D2\", \"evidence\": [\"D2\"]}]}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 6736179000,
+            "load_duration": 1385250,
+            "prompt_eval_count": 250,
+            "prompt_eval_cached_count": 195,
+            "prompt_eval_duration": 331592000,
+            "eval_count": 141,
+            "eval_duration": 6400442000
+          }
+        }
+      ],
+      "parsed": {
+        "items": [
+          {
+            "text": "RAG是否必然更新权重？正确答案：否。解析：RAG通过更新文档补充知识，不一定更新模型权重。资料ID：D1",
+            "evidence": [
+              "D1"
+            ]
+          },
+          {
+            "text": "微调是否更新权重？正确答案：是。解析：监督微调利用标注样本更新模型权重，可改善任务行为与输出风格。资料ID：D2",
+            "evidence": [
+              "D2"
+            ]
+          },
+          {
+            "text": "二者是否能结合？正确答案：是。解析：RAG与微调可以结合。资料ID：D2",
+            "evidence": [
+              "D2"
+            ]
+          }
+        ]
+      },
+      "automated_pass": true,
+      "elapsed_seconds": 6.737769166997168,
+      "running": {
+        "models": [
+          {
+            "name": "qwen3:8b",
+            "model": "qwen3:8b",
+            "size": 5076072529,
+            "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "8.2B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-13T20:00:53.76352+08:00",
+            "size_vram": 5076072529,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "memory": {
+        "sysctl vm.swapusage": "vm.swapusage: total = 2048.00M  used = 761.25M  free = 1286.75M  (encrypted)\n",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                4856.\nPages active:                            175933.\nPages inactive:                          174469.\nPages speculative:                          965.\nPages throttled:                              0.\nPages wired down:                        513151.\nPages purgeable:                            432.\n\"Translation faults\":                 273040435.\nPages copy-on-write:                    3466225.\nPages zero filled:                    215904111.\nPages reactivated:                     14366493.\nPages purged:                           3433169.\nFile-backed pages:                       143045.\nAnonymous pages:                         208322.\nPages stored in compressor:              367448.\nPages occupied by compressor:            139677.\nDecompressions:                         9416515.\nCompressions:                          12926948.\nPageins:                                7356632.\nPageouts:                                 61407.\nSwapins:                                  25702.\nSwapouts:                                121680.\n"
+      }
+    },
+    {
+      "id": "missing",
+      "kind": "answer",
+      "calls": [
+        {
+          "elapsed": 0.9995636669918895,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:55:54.77244Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\": \"资料不足\", \"evidence\": [\"D3\"]}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 998468750,
+            "load_duration": 1494791,
+            "prompt_eval_count": 240,
+            "prompt_eval_cached_count": 195,
+            "prompt_eval_duration": 326715000,
+            "eval_count": 16,
+            "eval_duration": 667699000
+          }
+        }
+      ],
+      "parsed": {
+        "answer": "资料不足",
+        "evidence": [
+          "D3"
+        ]
+      },
+      "automated_pass": true,
+      "elapsed_seconds": 0.9996107920014765,
+      "running": {
+        "models": [
+          {
+            "name": "qwen3:8b",
+            "model": "qwen3:8b",
+            "size": 5076072529,
+            "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "8.2B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-13T20:00:54.772526+08:00",
+            "size_vram": 5076072529,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "memory": {
+        "sysctl vm.swapusage": "vm.swapusage: total = 2048.00M  used = 761.25M  free = 1286.75M  (encrypted)\n",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                4297.\nPages active:                            177680.\nPages inactive:                          175919.\nPages speculative:                          992.\nPages throttled:                              0.\nPages wired down:                        510476.\nPages purgeable:                            916.\n\"Translation faults\":                 273042553.\nPages copy-on-write:                    3466571.\nPages zero filled:                    215904346.\nPages reactivated:                     14366493.\nPages purged:                           3433169.\nFile-backed pages:                       143086.\nAnonymous pages:                         211505.\nPages stored in compressor:              366939.\nPages occupied by compressor:            139519.\nDecompressions:                         9417033.\nCompressions:                          12926948.\nPageins:                                7356648.\nPageouts:                                 61407.\nSwapins:                                  25702.\nSwapouts:                                121680.\n"
+      }
+    },
+    {
+      "id": "metrics",
+      "kind": "answer",
+      "calls": [
+        {
+          "elapsed": 3.7559325829934096,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:55:58.537388Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\": \"D3中纯本地的成功率为28/40=70%，混合方案的成功率为34/40=85%，提升的百分点为15个百分点。这不是15%的相对提升，因为百分点是绝对数值的差值，而非百分比的相对变化。\", \"evidence\": [\"D3\"]}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 3754667250,
+            "load_duration": 1342458,
+            "prompt_eval_count": 254,
+            "prompt_eval_cached_count": 195,
+            "prompt_eval_duration": 332446000,
+            "eval_count": 77,
+            "eval_duration": 3418060000
+          }
+        }
+      ],
+      "parsed": {
+        "answer": "D3中纯本地的成功率为28/40=70%，混合方案的成功率为34/40=85%，提升的百分点为15个百分点。这不是15%的相对提升，因为百分点是绝对数值的差值，而非百分比的相对变化。",
+        "evidence": [
+          "D3"
+        ]
+      },
+      "automated_pass": true,
+      "elapsed_seconds": 3.7559946249966742,
+      "running": {
+        "models": [
+          {
+            "name": "qwen3:8b",
+            "model": "qwen3:8b",
+            "size": 5076072529,
+            "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "8.2B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-13T20:00:58.537486+08:00",
+            "size_vram": 5076072529,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "memory": {
+        "sysctl vm.swapusage": "vm.swapusage: total = 2048.00M  used = 761.25M  free = 1286.75M  (encrypted)\n",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                5043.\nPages active:                            176005.\nPages inactive:                          174531.\nPages speculative:                          784.\nPages throttled:                              0.\nPages wired down:                        512759.\nPages purgeable:                            383.\n\"Translation faults\":                 273054774.\nPages copy-on-write:                    3467409.\nPages zero filled:                    215908190.\nPages reactivated:                     14366666.\nPages purged:                           3433173.\nFile-backed pages:                       142066.\nAnonymous pages:                         209254.\nPages stored in compressor:              367366.\nPages occupied by compressor:            139846.\nDecompressions:                         9418069.\nCompressions:                          12928406.\nPageins:                                7358034.\nPageouts:                                 61408.\nSwapins:                                  25702.\nSwapouts:                                121680.\n"
+      }
+    },
+    {
+      "id": "plan",
+      "kind": "items",
+      "calls": [
+        {
+          "elapsed": 6.999941708010738,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:56:05.548979Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\"items\": [{\"text\": \"第1天：学习RAG原理与应用，重点理解RAG如何通过检索外部知识生成回答，以及其更新文档补充知识的特点。自测任务：根据D1内容，简述RAG的工作流程及优势。资料ID：D1\", \"evidence\": [\"D1\"]}, {\"text\": \"第2天：学习监督微调与RAG结合的应用，理解如何通过标注样本更新模型权重及RAG与微调的结合方式。自测任务：根据D2内容，说明监督微调的作用及RAG与微调结合的意义。资料ID：D2\", \"evidence\": [\"D2\"]}]}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 6998611667,
+            "load_duration": 1297500,
+            "prompt_eval_count": 235,
+            "prompt_eval_cached_count": 195,
+            "prompt_eval_duration": 339858000,
+            "eval_count": 148,
+            "eval_duration": 6654794000
+          }
+        }
+      ],
+      "parsed": {
+        "items": [
+          {
+            "text": "第1天：学习RAG原理与应用，重点理解RAG如何通过检索外部知识生成回答，以及其更新文档补充知识的特点。自测任务：根据D1内容，简述RAG的工作流程及优势。资料ID：D1",
+            "evidence": [
+              "D1"
+            ]
+          },
+          {
+            "text": "第2天：学习监督微调与RAG结合的应用，理解如何通过标注样本更新模型权重及RAG与微调的结合方式。自测任务：根据D2内容，说明监督微调的作用及RAG与微调结合的意义。资料ID：D2",
+            "evidence": [
+              "D2"
+            ]
+          }
+        ]
+      },
+      "automated_pass": true,
+      "elapsed_seconds": 6.9999941670103,
+      "running": {
+        "models": [
+          {
+            "name": "qwen3:8b",
+            "model": "qwen3:8b",
+            "size": 5076072529,
+            "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "8.2B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-13T20:01:05.549073+08:00",
+            "size_vram": 5076072529,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "memory": {
+        "sysctl vm.swapusage": "vm.swapusage: total = 2048.00M  used = 761.25M  free = 1286.75M  (encrypted)\n",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                3980.\nPages active:                            180486.\nPages inactive:                          178939.\nPages speculative:                          817.\nPages throttled:                              0.\nPages wired down:                        505184.\nPages purgeable:                            315.\n\"Translation faults\":                 273080287.\nPages copy-on-write:                    3469029.\nPages zero filled:                    215915481.\nPages reactivated:                     14367252.\nPages purged:                           3433201.\nFile-backed pages:                       140644.\nAnonymous pages:                         219598.\nPages stored in compressor:              365627.\nPages occupied by compressor:            139608.\nDecompressions:                         9422189.\nCompressions:                          12930808.\nPageins:                                7360278.\nPageouts:                                 61419.\nSwapins:                                  25702.\nSwapouts:                                121680.\n"
+      }
+    },
+    {
+      "id": "tool_rag",
+      "kind": "tool",
+      "calls": [
+        {
+          "elapsed": 2.2723270830028923,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:56:07.831956Z",
+            "message": {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "call_3eu9btxk",
+                  "function": {
+                    "index": 0,
+                    "name": "search_documents",
+                    "arguments": {
+                      "query": "RAG是否更新模型权重",
+                      "top_k": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 2271019125,
+            "load_duration": 1201541,
+            "prompt_eval_count": 220,
+            "prompt_eval_cached_count": 36,
+            "prompt_eval_duration": 887152000,
+            "eval_count": 32,
+            "eval_duration": 1373780000
+          }
+        },
+        {
+          "elapsed": 1.3693742089963052,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:56:09.201481Z",
+            "message": {
+              "role": "assistant",
+              "content": "RAG通过更新文档补充知识，不一定更新模型权重。[D1]"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 1368166917,
+            "load_duration": 1516584,
+            "prompt_eval_count": 318,
+            "prompt_eval_cached_count": 216,
+            "prompt_eval_duration": 600123000,
+            "eval_count": 18,
+            "eval_duration": 763422000
+          }
+        }
+      ],
+      "answer": "RAG通过更新文档补充知识，不一定更新模型权重。[D1]",
+      "executions": [
+        {
+          "call": {
+            "id": "call_3eu9btxk",
+            "function": {
+              "index": 0,
+              "name": "search_documents",
+              "arguments": {
+                "query": "RAG是否更新模型权重",
+                "top_k": 1
+              }
+            }
+          },
+          "response": {
+            "matches": [
+              {
+                "id": "D1",
+                "text": "课程讲义：RAG先检索外部知识，再将证据加入提示生成回答。RAG可通过更新文档补充知识，不一定更新模型权重。仅检索相关内容不能保证生成答案正确。"
+              }
+            ]
+          },
+          "success": true
+        }
+      ],
+      "fault_injected": false,
+      "automated_pass": true,
+      "elapsed_seconds": 3.6417743750062073,
+      "running": {
+        "models": [
+          {
+            "name": "qwen3:8b",
+            "model": "qwen3:8b",
+            "size": 5076072529,
+            "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "8.2B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-13T20:01:09.201582+08:00",
+            "size_vram": 5076072529,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "memory": {
+        "sysctl vm.swapusage": "vm.swapusage: total = 2048.00M  used = 761.25M  free = 1286.75M  (encrypted)\n",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                5435.\nPages active:                            177859.\nPages inactive:                          178013.\nPages speculative:                          977.\nPages throttled:                              0.\nPages wired down:                        505792.\nPages purgeable:                            441.\n\"Translation faults\":                 273093314.\nPages copy-on-write:                    3469784.\nPages zero filled:                    215921534.\nPages reactivated:                     14367615.\nPages purged:                           3433205.\nFile-backed pages:                       138570.\nAnonymous pages:                         218279.\nPages stored in compressor:              369386.\nPages occupied by compressor:            140920.\nDecompressions:                         9422518.\nCompressions:                          12934886.\nPageins:                                7361939.\nPageouts:                                 61420.\nSwapins:                                  25702.\nSwapouts:                                121680.\n"
+      }
+    },
+    {
+      "id": "tool_sft",
+      "kind": "tool",
+      "calls": [
+        {
+          "elapsed": 1.5908221669960767,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:56:10.802382Z",
+            "message": {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "call_lpazqj24",
+                  "function": {
+                    "index": 0,
+                    "name": "search_documents",
+                    "arguments": {
+                      "query": "监督微调是否更新权重",
+                      "top_k": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 1589491791,
+            "load_duration": 1418875,
+            "prompt_eval_count": 220,
+            "prompt_eval_cached_count": 188,
+            "prompt_eval_duration": 205177000,
+            "eval_count": 32,
+            "eval_duration": 1380181000
+          }
+        },
+        {
+          "elapsed": 2.1533550840104,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:56:12.955756Z",
+            "message": {
+              "role": "assistant",
+              "content": "监督微调通过使用标注样本来更新模型的权重，从而改善任务行为与输出风格。根据[D2]，这一过程能够有效提升模型性能。"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 2152315667,
+            "load_duration": 1299917,
+            "prompt_eval_count": 320,
+            "prompt_eval_cached_count": 216,
+            "prompt_eval_duration": 608753000,
+            "eval_count": 35,
+            "eval_duration": 1539035000
+          }
+        }
+      ],
+      "answer": "监督微调通过使用标注样本来更新模型的权重，从而改善任务行为与输出风格。根据[D2]，这一过程能够有效提升模型性能。",
+      "executions": [
+        {
+          "call": {
+            "id": "call_lpazqj24",
+            "function": {
+              "index": 0,
+              "name": "search_documents",
+              "arguments": {
+                "query": "监督微调是否更新权重",
+                "top_k": 1
+              }
+            }
+          },
+          "response": {
+            "matches": [
+              {
+                "id": "D2",
+                "text": "课程讲义：监督微调利用标注样本更新模型权重，可改善任务行为与输出风格。更新事实知识通常需要重新训练或采用外部知识机制。RAG与微调可以结合。"
+              }
+            ]
+          },
+          "success": true
+        }
+      ],
+      "fault_injected": false,
+      "automated_pass": true,
+      "elapsed_seconds": 3.744238708008197,
+      "running": {
+        "models": [
+          {
+            "name": "qwen3:8b",
+            "model": "qwen3:8b",
+            "size": 5076072529,
+            "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "8.2B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-13T20:01:12.955849+08:00",
+            "size_vram": 5076072529,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "memory": {
+        "sysctl vm.swapusage": "vm.swapusage: total = 2048.00M  used = 761.25M  free = 1286.75M  (encrypted)\n",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                4998.\nPages active:                            180397.\nPages inactive:                          179063.\nPages speculative:                          529.\nPages throttled:                              0.\nPages wired down:                        502983.\nPages purgeable:                           4542.\n\"Translation faults\":                 273105756.\nPages copy-on-write:                    3470592.\nPages zero filled:                    215926605.\nPages reactivated:                     14367705.\nPages purged:                           3433209.\nFile-backed pages:                       137559.\nAnonymous pages:                         222430.\nPages stored in compressor:              369622.\nPages occupied by compressor:            141172.\nDecompressions:                         9423368.\nCompressions:                          12935987.\nPageins:                                7363588.\nPageouts:                                 61422.\nSwapins:                                  25702.\nSwapouts:                                121680.\n"
+      }
+    },
+    {
+      "id": "recover_rag",
+      "kind": "tool",
+      "calls": [
+        {
+          "elapsed": 1.508445582992863,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:56:14.475067Z",
+            "message": {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "call_fwhyg12n",
+                  "function": {
+                    "index": 0,
+                    "name": "search_documents",
+                    "arguments": {
+                      "query": "RAG是否更新权重",
+                      "top_k": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 1507287000,
+            "load_duration": 1279250,
+            "prompt_eval_count": 219,
+            "prompt_eval_cached_count": 188,
+            "prompt_eval_duration": 171222000,
+            "eval_count": 31,
+            "eval_duration": 1332429000
+          }
+        },
+        {
+          "elapsed": 0.7949496669898508,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:56:15.270041Z",
+            "message": {
+              "role": "assistant",
+              "content": "检索服务暂时不可用，请稍后再试。"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 793778583,
+            "load_duration": 5117875,
+            "prompt_eval_count": 275,
+            "prompt_eval_cached_count": 215,
+            "prompt_eval_duration": 326412000,
+            "eval_count": 11,
+            "eval_duration": 459330000
+          }
+        }
+      ],
+      "answer": "检索服务暂时不可用，请稍后再试。",
+      "executions": [
+        {
+          "call": {
+            "id": "call_fwhyg12n",
+            "function": {
+              "index": 0,
+              "name": "search_documents",
+              "arguments": {
+                "query": "RAG是否更新权重",
+                "top_k": 1
+              }
+            }
+          },
+          "response": {
+            "error": "检索服务暂时不可用，请重试同一工具。"
+          },
+          "success": false
+        }
+      ],
+      "fault_injected": true,
+      "automated_pass": false,
+      "elapsed_seconds": 2.3034381670004223,
+      "running": {
+        "models": [
+          {
+            "name": "qwen3:8b",
+            "model": "qwen3:8b",
+            "size": 5076072529,
+            "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "8.2B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-13T20:01:15.270147+08:00",
+            "size_vram": 5076072529,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "memory": {
+        "sysctl vm.swapusage": "vm.swapusage: total = 2048.00M  used = 761.25M  free = 1286.75M  (encrypted)\n",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                4368.\nPages active:                            178386.\nPages inactive:                          178205.\nPages speculative:                          744.\nPages throttled:                              0.\nPages wired down:                        506265.\nPages purgeable:                           1992.\n\"Translation faults\":                 273111359.\nPages copy-on-write:                    3471150.\nPages zero filled:                    215928095.\nPages reactivated:                     14367705.\nPages purged:                           3433209.\nFile-backed pages:                       137785.\nAnonymous pages:                         219550.\nPages stored in compressor:              369458.\nPages occupied by compressor:            141059.\nDecompressions:                         9423542.\nCompressions:                          12935987.\nPageins:                                7364365.\nPageouts:                                 61422.\nSwapins:                                  25702.\nSwapouts:                                121680.\n"
+      }
+    },
+    {
+      "id": "recover_sft",
+      "kind": "tool",
+      "calls": [
+        {
+          "elapsed": 1.5587635830015643,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:56:16.838688Z",
+            "message": {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "call_sil74qm9",
+                  "function": {
+                    "index": 0,
+                    "name": "search_documents",
+                    "arguments": {
+                      "query": "监督微调是否更新权重",
+                      "top_k": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 1557594292,
+            "load_duration": 1519375,
+            "prompt_eval_count": 220,
+            "prompt_eval_cached_count": 188,
+            "prompt_eval_duration": 173137000,
+            "eval_count": 32,
+            "eval_duration": 1380278000
+          }
+        },
+        {
+          "elapsed": 1.5798805829981575,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:56:18.418652Z",
+            "message": {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "call_c9i2gwpf",
+                  "function": {
+                    "index": 0,
+                    "name": "search_documents",
+                    "arguments": {
+                      "top_k": 1,
+                      "query": "监督微调是否更新权重"
+                    }
+                  }
+                }
+              ]
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 1578706958,
+            "load_duration": 1528458,
+            "prompt_eval_count": 277,
+            "prompt_eval_cached_count": 216,
+            "prompt_eval_duration": 326879000,
+            "eval_count": 29,
+            "eval_duration": 1247108000
+          }
+        },
+        {
+          "elapsed": 2.051840165993781,
+          "raw": {
+            "model": "qwen3:8b",
+            "created_at": "2026-11-13T11:56:20.470598Z",
+            "message": {
+              "role": "assistant",
+              "content": "监督微调通过利用标注样本更新模型权重，以改善任务行为与输出风格。根据[D2]，这一过程可以有效提升模型性能。"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 2050773208,
+            "load_duration": 1668833,
+            "prompt_eval_count": 377,
+            "prompt_eval_cached_count": 273,
+            "prompt_eval_duration": 608691000,
+            "eval_count": 33,
+            "eval_duration": 1437359000
+          }
+        }
+      ],
+      "answer": "监督微调通过利用标注样本更新模型权重，以改善任务行为与输出风格。根据[D2]，这一过程可以有效提升模型性能。",
+      "executions": [
+        {
+          "call": {
+            "id": "call_sil74qm9",
+            "function": {
+              "index": 0,
+              "name": "search_documents",
+              "arguments": {
+                "query": "监督微调是否更新权重",
+                "top_k": 1
+              }
+            }
+          },
+          "response": {
+            "error": "检索服务暂时不可用，请重试同一工具。"
+          },
+          "success": false
+        },
+        {
+          "call": {
+            "id": "call_c9i2gwpf",
+            "function": {
+              "index": 0,
+              "name": "search_documents",
+              "arguments": {
+                "top_k": 1,
+                "query": "监督微调是否更新权重"
+              }
+            }
+          },
+          "response": {
+            "matches": [
+              {
+                "id": "D2",
+                "text": "课程讲义：监督微调利用标注样本更新模型权重，可改善任务行为与输出风格。更新事实知识通常需要重新训练或采用外部知识机制。RAG与微调可以结合。"
+              }
+            ]
+          },
+          "success": true
+        }
+      ],
+      "fault_injected": true,
+      "automated_pass": true,
+      "elapsed_seconds": 5.190567749988986,
+      "running": {
+        "models": [
+          {
+            "name": "qwen3:8b",
+            "model": "qwen3:8b",
+            "size": 5076072529,
+            "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "8.2B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-13T20:01:20.470689+08:00",
+            "size_vram": 5076072529,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "memory": {
+        "sysctl vm.swapusage": "vm.swapusage: total = 2048.00M  used = 761.25M  free = 1286.75M  (encrypted)\n",
+        "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                5081.\nPages active:                            174398.\nPages inactive:                          172531.\nPages speculative:                         1465.\nPages throttled:                              0.\nPages wired down:                        513995.\nPages purgeable:                           2191.\n\"Translation faults\":                 273128808.\nPages copy-on-write:                    3472357.\nPages zero filled:                    215933675.\nPages reactivated:                     14367776.\nPages purged:                           3433218.\nFile-backed pages:                       137447.\nAnonymous pages:                         210947.\nPages stored in compressor:              371084.\nPages occupied by compressor:            141538.\nDecompressions:                         9424334.\nCompressions:                          12938487.\nPageins:                                7367350.\nPageouts:                                 61425.\nSwapins:                                  25702.\nSwapouts:                                121680.\n"
+      }
+    }
+  ],
+  "note": "Small synthetic development comparison; one run, not a formal benchmark; tool retrieval is a deterministic fixture.",
+  "manifest": {
+    "thinking": {
+      "values": [
+        false,
+        true
+      ],
+      "default": true
+    },
+    "license": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n   Copyright 2024 Alibaba Cloud\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n       http://www.apache.org/licenses/LICENSE-2.0\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.",
+    "modelfile": "# Modelfile generated by \"ollama show\"\n# To build a new Modelfile based on this, replace FROM with:\n# FROM qwen3:8b\n\nFROM /Users/jie/Desktop/model_course/.local-runtime/models/blobs/sha256-a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f\nTEMPLATE \"\"\"\n{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}\n{{ .System }}\n{{- end }}\n{{- if .Tools }}\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{{- range .Tools }}\n{\"type\": \"function\", \"function\": {{ .Function }}}\n{{- end }}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n{{- end -}}\n<|im_end|>\n{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 -}}\n{{- if eq .Role \"user\" }}<|im_start|>user\n{{ .Content }}\n{{- if and $.IsThinkSet (eq $i $lastUserIdx) }}\n   {{- if $.Think -}}\n      {{- \" \"}}/think\n   {{- else -}}\n      {{- \" \"}}/no_think\n   {{- end -}}\n{{- end }}<|im_end|>\n{{ else if eq .Role \"assistant\" }}<|im_start|>assistant\n{{ if (and $.IsThinkSet (and .Thinking (or $last (gt $i $lastUserIdx)))) -}}\n<think>{{ .Thinking }}</think>\n{{ end -}}\n{{ if .Content }}{{ .Content }}\n{{- else if .ToolCalls }}<tool_call>\n{{ range .ToolCalls }}{\"name\": \"{{ .Function.Name }}\", \"arguments\": {{ .Function.Arguments }}}\n{{ end }}</tool_call>\n{{- end }}{{ if not $last }}<|im_end|>\n{{ end }}\n{{- else if eq .Role \"tool\" }}<|im_start|>user\n<tool_response>\n{{ .Content }}\n</tool_response><|im_end|>\n{{ end }}\n{{- if and (ne .Role \"assistant\") $last }}<|im_start|>assistant\n{{ if and $.IsThinkSet (not $.Think) -}}\n<think>\n\n</think>\n\n{{ end -}}\n{{ end }}\n{{- end }}\"\"\"\nPARAMETER repeat_penalty 1\nPARAMETER stop <|im_start|>\nPARAMETER stop <|im_end|>\nPARAMETER temperature 0.6\nPARAMETER top_k 20\nPARAMETER top_p 0.95\nLICENSE \"\"\"                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n   Copyright 2024 Alibaba Cloud\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n       http://www.apache.org/licenses/LICENSE-2.0\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\"\"\"\n",
+    "parameters": "repeat_penalty                 1\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.6\ntop_k                          20\ntop_p                          0.95",
+    "template": "\n{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}\n{{ .System }}\n{{- end }}\n{{- if .Tools }}\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{{- range .Tools }}\n{\"type\": \"function\", \"function\": {{ .Function }}}\n{{- end }}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n{{- end -}}\n<|im_end|>\n{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 -}}\n{{- if eq .Role \"user\" }}<|im_start|>user\n{{ .Content }}\n{{- if and $.IsThinkSet (eq $i $lastUserIdx) }}\n   {{- if $.Think -}}\n      {{- \" \"}}/think\n   {{- else -}}\n      {{- \" \"}}/no_think\n   {{- end -}}\n{{- end }}<|im_end|>\n{{ else if eq .Role \"assistant\" }}<|im_start|>assistant\n{{ if (and $.IsThinkSet (and .Thinking (or $last (gt $i $lastUserIdx)))) -}}\n<think>{{ .Thinking }}</think>\n{{ end -}}\n{{ if .Content }}{{ .Content }}\n{{- else if .ToolCalls }}<tool_call>\n{{ range .ToolCalls }}{\"name\": \"{{ .Function.Name }}\", \"arguments\": {{ .Function.Arguments }}}\n{{ end }}</tool_call>\n{{- end }}{{ if not $last }}<|im_end|>\n{{ end }}\n{{- else if eq .Role \"tool\" }}<|im_start|>user\n<tool_response>\n{{ .Content }}\n</tool_response><|im_end|>\n{{ end }}\n{{- if and (ne .Role \"assistant\") $last }}<|im_start|>assistant\n{{ if and $.IsThinkSet (not $.Think) -}}\n<think>\n\n</think>\n\n{{ end -}}\n{{ end }}\n{{- end }}",
+    "template_source": "go_template",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M"
+    },
+    "model_info": {
+      "general.architecture": "qwen3",
+      "general.basename": "Qwen3",
+      "general.file_type": 15,
+      "general.license": "apache-2.0",
+      "general.parameter_count": 8190735360,
+      "general.quantization_version": 2,
+      "general.size_label": "8B",
+      "general.type": "model",
+      "qwen3.attention.head_count": 32,
+      "qwen3.attention.head_count_kv": 8,
+      "qwen3.attention.key_length": 128,
+      "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+      "qwen3.attention.value_length": 128,
+      "qwen3.block_count": 36,
+      "qwen3.context_length": 40960,
+      "qwen3.embedding_length": 4096,
+      "qwen3.feed_forward_length": 12288,
+      "qwen3.rope.freq_base": 1000000,
+      "tokenizer.ggml.add_bos_token": false,
+      "tokenizer.ggml.bos_token_id": 151643,
+      "tokenizer.ggml.eos_token_id": 151645,
+      "tokenizer.ggml.merges": [],
+      "tokenizer.ggml.model": "gpt2",
+      "tokenizer.ggml.padding_token_id": 151643,
+      "tokenizer.ggml.pre": "qwen2",
+      "tokenizer.ggml.token_type": [],
+      "tokenizer.ggml.tokens": []
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ],
+    "modified_at": "2026-11-13T19:55:23.285461904+08:00"
+  },
+  "memory_after": {
+    "sysctl vm.swapusage": "vm.swapusage: total = 2048.00M  used = 761.25M  free = 1286.75M  (encrypted)\n",
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                5069.\nPages active:                            174399.\nPages inactive:                          172533.\nPages speculative:                         1465.\nPages throttled:                              0.\nPages wired down:                        513995.\nPages purgeable:                           2191.\n\"Translation faults\":                 273129846.\nPages copy-on-write:                    3472609.\nPages zero filled:                    215933779.\nPages reactivated:                     14367776.\nPages purged:                           3433218.\nFile-backed pages:                       137447.\nAnonymous pages:                         210950.\nPages stored in compressor:              371084.\nPages occupied by compressor:            141538.\nDecompressions:                         9424344.\nCompressions:                          12938487.\nPageins:                                7367352.\nPageouts:                                 61425.\nSwapins:                                  25702.\nSwapouts:                                121680.\n"
+  }
+}

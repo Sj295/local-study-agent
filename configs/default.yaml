@@ -1,0 +1,60 @@
+# LocalStudyAgent default configuration (PR1 / v0.1)
+profile: "default"
+
+paths:
+  db_path: "runs/library.db"
+  index_dir: "runs/index"
+  export_dir: "runs/exports"
+  runs_dir: "runs"
+  sample_dir: "data/sample"
+  corpus_dir: "data/corpus"
+
+local_model:
+  provider: "ollama"
+  base_url: "http://127.0.0.1:11435"
+  model_name: "qwen3:8b"
+  expected_digest: "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  fallback_model_name: "qwen3:4b"
+  fallback_expected_digest: "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  num_ctx: 4096
+  num_predict: 768
+  temperature: 0.0
+  seed: 42
+  think: false
+  keep_alive: "5m"
+  timeout_seconds: 240
+  unload_after_batch: true
+
+cloud_model:
+  enabled: false
+  provider: "openai-compatible"
+  base_url: ""
+  model_id: ""
+  max_requests_per_task: 0
+  max_budget_cny: 0.0
+
+embedding:
+  backend: "bge"
+  model_name: "BAAI/bge-small-zh-v1.5"
+  device: "cpu"
+  normalize: true
+  max_tokens: 512
+  batch_size: 32
+  query_instruction: "为这个句子生成表示以用于检索相关文章："
+  unload_after_embed: true
+
+ingest:
+  chunk_size_chars: 450
+  chunk_overlap_chars: 60
+  min_chunk_chars: 40
+  min_pdf_chars_per_page: 25
+  max_chunk_tokens: 480
+
+retrieval:
+  top_k: 5
+  min_score_threshold: 0.35
+
+rag:
+  max_context_chunks: 5
+  max_chunk_chars_in_prompt: 900
+  require_citations: true
