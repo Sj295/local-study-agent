@@ -218,10 +218,16 @@ class SQLiteStore:
         with self._connect() as conn:
             conn.execute(
                 """
-                INSERT OR REPLACE INTO tasks (
+                INSERT INTO tasks (
                     task_id, goal, doc_ids_json, output_requirements_json,
                     status, budget_json, created_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(task_id) DO UPDATE SET
+                    goal = excluded.goal,
+                    doc_ids_json = excluded.doc_ids_json,
+                    output_requirements_json = excluded.output_requirements_json,
+                    status = excluded.status,
+                    budget_json = excluded.budget_json
                 """,
                 (
                     task.task_id,
@@ -252,6 +258,23 @@ class SQLiteStore:
             for r in rows
         ]
 
+    def get_task(self, task_id: str) -> Task | None:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM tasks WHERE task_id = ?", (task_id,)
+            ).fetchone()
+        if not row:
+            return None
+        return Task(
+            task_id=row["task_id"],
+            goal=row["goal"],
+            doc_ids=json.loads(row["doc_ids_json"]),
+            output_requirements=json.loads(row["output_requirements_json"]),
+            status=row["status"],
+            budget=json.loads(row["budget_json"]),
+            created_at=row["created_at"],
+        )
+
     def save_step(self, step: Step) -> None:
         with self._connect() as conn:
             conn.execute(
@@ -273,6 +296,27 @@ class SQLiteStore:
                     step.error,
                 ),
             )
+
+    def list_steps(self, task_id: str) -> list[Step]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM steps WHERE task_id = ? ORDER BY step_index ASC, step_id ASC",
+                (task_id,),
+            ).fetchall()
+        return [
+            Step(
+                step_id=r["step_id"],
+                task_id=r["task_id"],
+                step_index=int(r["step_index"]),
+                tool_name=r["tool_name"],
+                arguments=json.loads(r["arguments_json"]),
+                depends_on=json.loads(r["depends_on_json"]),
+                status=r["status"],
+                result_summary=r["result_summary"],
+                error=r["error"],
+            )
+            for r in rows
+        ]
 
     def log_event(self, event: RunEvent) -> None:
         with self._connect() as conn:

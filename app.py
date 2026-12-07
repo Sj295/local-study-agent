@@ -1,23 +1,77 @@
-"""Streamlit UI for LocalStudyAgent (PR1 / v0.1: Library, Group A Plain RAG Workbench, Run Logs)."""
+"""Streamlit UI for LocalStudyAgent (PR2 / v0.2: Library, Group B Local Agent Workbench with Cancel & Export, Logs)."""
 
 from __future__ import annotations
 
 import json
 import tempfile
+import threading
+import time
+from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 import streamlit as st
 
 from local_study_agent.agent.rag import PlainRAGPipeline
+from local_study_agent.agent.state_machine import LocalStudyAgent
 from local_study_agent.config import AppConfig, load_config
 from local_study_agent.ingest.pipeline import IngestionPipeline
 from local_study_agent.models.ollama import OllamaAdapter
 from local_study_agent.retrieval.embedder import create_embedder
 from local_study_agent.retrieval.index import VectorIndex
 from local_study_agent.retrieval.retriever import Retriever
+from local_study_agent.schemas import AgentResponse, AgentState, Step
 from local_study_agent.storage.sqlite_store import SQLiteStore
 
 PROJECT_ROOT = Path(__file__).resolve().parent
+
+STATE_LABELS: dict[str, str] = {
+    "received": "已接收任务",
+    "planning": "生成计划",
+    "validating_plan": "校验计划",
+    "executing_tools": "执行工具",
+    "checking_evidence": "检查证据",
+    "generating": "生成结构化结果",
+    "validating_result": "校验结果",
+    "repairing": "有界修复/重试",
+    "exporting": "导出 Markdown",
+    "completed": "已完成",
+    "insufficient_evidence": "资料不足/拒答",
+    "failed": "执行失败",
+    "cancelled": "已取消",
+}
+
+
+@dataclass
+class AgentJobState:
+    """Thread-safe container for background Agent execution and live cancellation."""
+
+    query: str
+    cancel_event: threading.Event = field(default_factory=threading.Event)
+    lock: threading.Lock = field(default_factory=threading.Lock)
+    current_state: AgentState = "received"
+    live_steps: list[Step] = field(default_factory=list)
+    done: bool = False
+    response: AgentResponse | None = None
+    error: str | None = None
+    started_at: float = field(default_factory=time.monotonic)
+    thread: threading.Thread | None = None
+
+    def on_progress(self, state: AgentState, steps: list[Step]) -> None:
+        with self.lock:
+            self.current_state = state
+            self.live_steps = list(steps)
+
+    def snapshot(self) -> tuple[AgentState, list[Step], bool, AgentResponse | None, str | None, float]:
+        with self.lock:
+            return (
+                self.current_state,
+                list(self.live_steps),
+                self.done,
+                self.response,
+                self.error,
+                time.monotonic() - self.started_at,
+            )
 
 
 @st.cache_resource(show_spinner="正在加载本地嵌入模型...")
@@ -48,12 +102,16 @@ def build_services(cfg: AppConfig):
     retriever = Retriever(cfg, store, index, embedder)
     model = OllamaAdapter(cfg.local_model)
     rag = PlainRAGPipeline(cfg, store, retriever, model)
-    return store, embedder, index, retriever, model, rag
+    agent = LocalStudyAgent(cfg, store, retriever, model)
+    return store, embedder, index, retriever, model, rag, agent
 
 
 def render_library_page(cfg: AppConfig, store: SQLiteStore, index: VectorIndex, embedder) -> None:
     st.header("资料库（PDF / Markdown / TXT）")
-    st.caption("支持文本型 PDF、Markdown、TXT 导入，自动按 SHA-256 去重并保留页码或章节段落位置；扫描件 PDF 将明确拒绝，不静默失败。")
+    st.caption(
+        "支持文本型 PDF、Markdown、TXT 导入，自动按 SHA-256 去重并保留页码或章节段落位置；"
+        "扫描件与异常编码 PDF 将明确拒绝。所有原始资料只读访问，绝不会被修改。"
+    )
 
     col1, col2 = st.columns([2, 1])
     with col1:
@@ -125,12 +183,232 @@ def render_library_page(cfg: AppConfig, store: SQLiteStore, index: VectorIndex, 
                 st.text(c.text)
 
 
-def render_workbench_page(cfg: AppConfig, store: SQLiteStore, rag: PlainRAGPipeline) -> None:
-    st.header("任务工作台（PR1：普通 RAG 对照组 A）")
-    st.info(
-        "当前处于 **PR1（v0.1）阶段**：仅运行单次检索 + 结构化生成的普通 RAG（对照组 A），"
-        "用于验证检索、引用定位与拒答机制；多步工具调用 Agent 将在 PR2 实现。"
+def _render_agent_response(resp: AgentResponse) -> None:
+    status_label = STATE_LABELS.get(resp.status, resp.status)
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("任务状态", status_label)
+    m2.metric("总耗时", f"{resp.latency_ms / 1000.0:.2f} s")
+    m3.metric(
+        "本地调用 / 工具执行",
+        f"{resp.model_calls} 次 / {resp.tool_calls_valid}/{resp.tool_calls}",
     )
+    m4.metric("云端调用 / 费用", f"{resp.cloud_calls} 次 / ¥{resp.cost_cny:.2f}")
+
+    trace_display = " → ".join(STATE_LABELS.get(s, s) for s in resp.state_trace)
+    st.caption(
+        f"**任务 ID**：`{resp.task_id}` · **类型**：`{resp.task_type}` · "
+        f"**重试 / 修复**：`{resp.retry_count}` / `{resp.repair_count}`"
+    )
+    st.caption(f"**状态机轨迹**：{trace_display}")
+
+    if resp.truncated:
+        st.warning("检测到模型输出达到长度上限（truncated）。")
+    if resp.failure_reason:
+        if resp.status == "cancelled":
+            st.warning(f"任务已取消：{resp.failure_reason}")
+        else:
+            st.error(f"失败原因：{resp.failure_reason}")
+
+    # Execution steps summary (tool name + status + concise summary; no private CoT)
+    st.subheader(f"工具执行步骤（共 {len(resp.steps)} 步，上限 8 步）")
+    if resp.steps:
+        st.dataframe(
+            [
+                {
+                    "步骤": s.step_index,
+                    "工具": s.tool_name,
+                    "状态": s.status,
+                    "执行摘要": s.result_summary or "",
+                    "错误": s.error or "",
+                }
+                for s in resp.steps
+            ],
+            use_container_width=True,
+            hide_index=True,
+        )
+    else:
+        st.caption("尚未产生工具执行步骤。")
+
+    # Validation summary
+    if resp.validation is not None:
+        v = resp.validation
+        if v.passed:
+            st.success(
+                f"程序校验通过：有效引用 {len(v.valid_citations)} 条"
+                f"（覆盖 {len(v.cited_doc_ids)} 份文档），无效引用 {len(v.invalid_citations)} 条。"
+            )
+        else:
+            st.error(f"程序校验未通过：{'; '.join(v.issues)}")
+
+    # Main result
+    st.subheader("执行结果")
+    if resp.status == "insufficient_evidence":
+        st.warning(resp.answer)
+        if resp.missing_info:
+            st.caption(f"缺失说明：{resp.missing_info}")
+    elif resp.status in {"failed", "cancelled"}:
+        st.warning(resp.answer)
+    else:
+        st.markdown(resp.answer)
+
+    # Exported Markdown artifact + download button
+    if resp.export_artifact is not None:
+        exp_path = Path(resp.export_artifact.path)
+        st.subheader("导出成果文件")
+        col_a, col_b = st.columns([3, 1])
+        col_a.info(
+            f"已安全导出至专用目录：`runs/exports/{resp.export_artifact.filename}`"
+            f"（{resp.export_artifact.size_bytes} 字节）"
+        )
+        if exp_path.exists():
+            col_b.download_button(
+                label="下载 Markdown 成果",
+                data=exp_path.read_bytes(),
+                file_name=resp.export_artifact.filename,
+                mime="text/markdown",
+                key=f"dl_{resp.task_id}",
+            )
+
+    # Evidence quotes
+    st.subheader(f"可定位引用证据（{len(resp.evidence)} 条已引用 / {len(resp.retrieved_chunks)} 条已检索）")
+    if resp.evidence:
+        for ev in resp.evidence:
+            with st.expander(
+                f"[{ev.chunk_id}] {ev.doc_title} · {ev.location}（相似度 {ev.score:.3f}）",
+                expanded=True,
+            ):
+                st.write(ev.quote)
+    else:
+        st.caption("本次任务未引用分块证据。")
+
+
+def render_agent_workbench(cfg: AppConfig, store: SQLiteStore, agent: LocalStudyAgent) -> None:
+    st.header("任务工作台（PR2：纯本地多步 Agent · 对照组 B）")
+    st.info(
+        "当前运行 **纯本地状态机 Agent（对照组 B）**：支持任务规划、受限工具调用"
+        "（`search_documents` / `read_chunks` / `validate_result` / `export_markdown`）、"
+        "有界修复重试、安全导出与随时取消；全程完全离线（云端调用 0 次）。"
+    )
+
+    docs = store.list_documents()
+    if not docs:
+        st.warning("资料库为空，请先前往“资料库”页面导入样例或课程讲义。")
+        return
+
+    doc_options = {d.doc_id: f"{d.title} ({d.file_format.upper()})" for d in docs}
+    selected_doc_ids = st.multiselect(
+        "限定资料范围（留空则检索全部已导入文档）",
+        options=list(doc_options.keys()),
+        format_func=lambda k: doc_options[k],
+    )
+
+    c1, c2 = st.columns(2)
+    enable_export = c1.checkbox("完成后自动导出 Markdown 至 runs/exports/", value=True)
+    inject_fault = c2.checkbox(
+        "演练故障恢复（注入 search_documents 首次瞬时超时）",
+        value=False,
+        help="用于复现 PR2 错误恢复：首次检索触发 transient_timeout，Agent 自动重试 1 次后恢复完成。",
+    )
+
+    presets = [
+        "比较已导入讲义对 Transformer 注意力机制（自注意力、掩码自注意力与多头注意力）的解释重点，标明来源。",
+        "根据课程讲义整理智能体三种经典范式（ReAct、Plan-and-Solve、Reflection）的复习提纲并标注来源。",
+        "根据注意力机制讲义编写 3 道概念练习题，每题给出题干、正确答案、简短解析并标注引用。",
+        "依据 Transformer 与 RAG 讲义制定一份 2 天复习计划，每天包含学习主题与自测任务，并标明来源。",
+        "请根据已导入课程资料查出 2026 年秋季学期本课程期末考试的教室号与座次表。",
+    ]
+    preset_choice = st.selectbox("示例多步任务（可选）", options=["自定义输入"] + presets)
+    default_q = "" if preset_choice == "自定义输入" else preset_choice
+    query = st.text_area("输入学习任务目标", value=default_q, height=96)
+
+    job: AgentJobState | None = st.session_state.get("agent_job")
+    is_running = bool(job is not None and not job.done)
+
+    btn_col1, btn_col2 = st.columns([1, 1])
+    start_clicked = btn_col1.button(
+        "运行本地 Agent 任务",
+        type="primary",
+        disabled=is_running or not query.strip(),
+    )
+    cancel_clicked = btn_col2.button(
+        "取消当前任务",
+        type="secondary",
+        disabled=not is_running,
+    )
+
+    if cancel_clicked and job is not None:
+        job.cancel_event.set()
+        st.warning("已发送取消信号，将在当前步骤边界立即停止所有后续模型与工具调用...")
+
+    if start_clicked and query.strip():
+        new_job = AgentJobState(query=query.strip())
+        fault_spec = (
+            {"tool": "search_documents", "fail_times": 1, "error_type": "transient_timeout"}
+            if inject_fault
+            else None
+        )
+        run_docs = list(selected_doc_ids) if selected_doc_ids else None
+
+        def _worker() -> None:
+            try:
+                resp = agent.run(
+                    new_job.query,
+                    doc_ids=run_docs,
+                    export=enable_export,
+                    fault_injection=fault_spec,
+                    persist_task=True,
+                    cancel_check=new_job.cancel_event.is_set,
+                    on_progress=new_job.on_progress,
+                )
+                with new_job.lock:
+                    new_job.response = resp
+                    new_job.current_state = resp.final_state
+                    new_job.live_steps = list(resp.steps)
+                    new_job.done = True
+            except Exception as exc:
+                with new_job.lock:
+                    new_job.error = str(exc)
+                    new_job.done = True
+
+        worker_thread = threading.Thread(target=_worker, daemon=True)
+        new_job.thread = worker_thread
+        st.session_state["agent_job"] = new_job
+        worker_thread.start()
+        st.rerun()
+
+    job = st.session_state.get("agent_job")
+    if job is not None:
+        cur_state, live_steps, done, resp, err, elapsed = job.snapshot()
+        if not done:
+            st.info(
+                f"正在执行任务：**{STATE_LABELS.get(cur_state, cur_state)}**（已耗时 {elapsed:.1f} s）"
+                + (" · 正在响应取消请求..." if job.cancel_event.is_set() else "")
+            )
+            if live_steps:
+                st.dataframe(
+                    [
+                        {
+                            "步骤": s.step_index,
+                            "工具": s.tool_name,
+                            "状态": s.status,
+                            "执行摘要": s.result_summary or s.error or "执行中...",
+                        }
+                        for s in live_steps
+                    ],
+                    use_container_width=True,
+                    hide_index=True,
+                )
+            time.sleep(0.6)
+            st.rerun()
+        elif err:
+            st.error(f"后台任务异常：{err}")
+        elif resp is not None:
+            _render_agent_response(resp)
+
+
+def render_rag_workbench(cfg: AppConfig, store: SQLiteStore, rag: PlainRAGPipeline) -> None:
+    st.header("任务工作台（PR1 基线：普通 RAG · 对照组 A）")
+    st.caption("单次检索 + 结构化生成基线，保留用于与 PR2 多步 Agent（对照组 B）对比。")
 
     docs = store.list_documents()
     if not docs:
@@ -144,64 +422,73 @@ def render_workbench_page(cfg: AppConfig, store: SQLiteStore, rag: PlainRAGPipel
         format_func=lambda k: doc_options[k],
     )
     top_k = st.slider("检索 top-k", min_value=1, max_value=10, value=cfg.retrieval.top_k)
+    query = st.text_area("输入课程资料问题", value="", height=90)
 
-    presets = [
-        "缩放点积注意力为什么要除以根号 d_k？多头注意力的作用是什么？",
-        "比较不同讲义中 RAG 的基本流程以及文本分块需要权衡哪些因素？",
-        "ReAct、Plan-and-Solve 和 Reflection 三种智能体经典范式各有什么核心特点？",
-        "课程资料中是否记录了 2026 年本校期末考试的机房座位表？",
-    ]
-    preset_choice = st.selectbox("示例问题（可选）", options=["自定义输入"] + presets)
-    default_q = "" if preset_choice == "自定义输入" else preset_choice
-    query = st.text_area("输入课程资料问题", value=default_q, height=90)
-
-    if st.button("运行本地 RAG 问答", type="primary") and query.strip():
-        with st.spinner(f"正在检索并调用本地模型 {cfg.local_model.model_name} 生成带来源回答..."):
-            resp = rag.answer(
-                query.strip(),
-                doc_ids=selected_doc_ids or None,
-                top_k=top_k,
-            )
-
-        status_col, lat_col, mode_col = st.columns(3)
-        status_col.metric("状态", "资料不足/拒答" if resp.insufficient_evidence else "已完成")
-        lat_col.metric("总耗时", f"{resp.latency_ms:.0f} ms")
-        mode_col.metric("推理方式", f"完全本地 ({resp.model_id})")
-
-        if resp.truncated:
-            st.warning("检测到模型输出达到长度上限（truncated），回答可能不完整。")
-        if resp.invalid_citations:
-            st.error(f"检测到无法解析的引用 ID：{resp.invalid_citations}")
-
-        st.subheader("回答结果")
-        if resp.insufficient_evidence:
-            st.warning(resp.answer)
-            if resp.missing_info:
-                st.caption(f"缺失说明：{resp.missing_info}")
-        else:
-            st.markdown(resp.answer)
-
-        st.subheader(f"引用证据（{len(resp.evidence)} 条已引用 / {len(resp.retrieved_chunks)} 条已检索）")
+    if st.button("运行普通 RAG 问答", type="primary") and query.strip():
+        with st.spinner(f"正在检索并调用本地模型 {cfg.local_model.model_name}..."):
+            resp = rag.answer(query.strip(), doc_ids=selected_doc_ids or None, top_k=top_k)
+        c1, c2, c3 = st.columns(3)
+        c1.metric("状态", "资料不足/拒答" if resp.insufficient_evidence else "已完成")
+        c2.metric("总耗时", f"{resp.latency_ms:.0f} ms")
+        c3.metric("推理方式", f"完全本地 ({resp.model_id})")
+        st.markdown(resp.answer)
         if resp.evidence:
             for ev in resp.evidence:
-                with st.expander(f"[{ev.chunk_id}] {ev.doc_title} · {ev.location}（相似度 {ev.score:.3f}）", expanded=True):
+                with st.expander(f"[{ev.chunk_id}] {ev.doc_title} · {ev.location}（相似度 {ev.score:.3f}）"):
                     st.write(ev.quote)
-        else:
-            st.caption("本次回答未产生有效引用。")
-
-        with st.expander("查看全部 Top-k 检索候选片段"):
-            for rc in resp.retrieved_chunks:
-                st.markdown(f"**{rc.chunk.chunk_id}** | {rc.chunk.doc_title} | {rc.chunk.location} | score=`{rc.score:.3f}`")
-                st.text(rc.chunk.text[:500])
 
 
 def render_logs_page(cfg: AppConfig, store: SQLiteStore) -> None:
     st.header("实验与调用记录")
-    events = store.list_events(limit=100)
-    col1, col2, col3 = st.columns(3)
-    col1.metric("本地调用/事件记录", len(events))
-    col2.metric("云端 API 调用次数", 0)
-    col3.metric("累计云端费用", "¥0.00")
+    tasks = store.list_tasks(limit=30)
+    events = store.list_events(limit=150)
+
+    col1, col2, col3, col4 = st.columns(4)
+    col1.metric("已记录任务数", len(tasks))
+    col2.metric("本地调用/事件记录", len(events))
+    col3.metric("云端 API 调用次数", 0)
+    col4.metric("累计云端费用", "¥0.00")
+
+    if tasks:
+        st.subheader("最近任务与执行轨迹（SQLite 持久化）")
+        for t in tasks[:10]:
+            t_steps = store.list_steps(t.task_id)
+            with st.expander(
+                f"[{STATE_LABELS.get(t.status, t.status)}] {t.task_id} · {t.goal[:60]}（{len(t_steps)} 步）"
+            ):
+                if t_steps:
+                    st.dataframe(
+                        [
+                            {
+                                "步骤": s.step_index,
+                                "工具": s.tool_name,
+                                "状态": s.status,
+                                "摘要": s.result_summary or "",
+                                "错误": s.error or "",
+                            }
+                            for s in t_steps
+                        ],
+                        use_container_width=True,
+                        hide_index=True,
+                    )
+                else:
+                    st.caption("该任务为单次 RAG 或无工具步骤。")
+
+    export_dir = cfg.resolve_path(cfg.paths.export_dir)
+    if export_dir.exists():
+        md_files = sorted(export_dir.glob("*.md"), key=lambda p: p.stat().st_mtime, reverse=True)
+        if md_files:
+            st.subheader(f"已导出的 Markdown 成果（`{cfg.paths.export_dir}`，共 {len(md_files)} 份）")
+            for f in md_files[:10]:
+                c_name, c_dl = st.columns([4, 1])
+                c_name.markdown(f"- `{f.name}`（{f.stat().st_size} 字节）")
+                c_dl.download_button(
+                    "下载",
+                    data=f.read_bytes(),
+                    file_name=f.name,
+                    mime="text/markdown",
+                    key=f"log_dl_{f.name}",
+                )
 
     if events:
         st.subheader("最近运行事件（SQLite 持久化）")
@@ -209,6 +496,7 @@ def render_logs_page(cfg: AppConfig, store: SQLiteStore) -> None:
             [
                 {
                     "时间": e.timestamp[:19],
+                    "任务 ID": e.task_id,
                     "阶段": e.stage,
                     "模型": e.model_id,
                     "工具": e.tool_name,
@@ -218,30 +506,40 @@ def render_logs_page(cfg: AppConfig, store: SQLiteStore) -> None:
                     "结束原因": e.done_reason or "",
                     "错误": e.error or "",
                 }
-                for e in events
+                for e in events[:80]
             ],
             use_container_width=True,
             hide_index=True,
         )
-    else:
-        st.info("暂无运行事件。完成一次文档导入或问答后将自动记录。")
 
-    st.subheader("已保存的 PR1 离线基线报告")
+    st.subheader("已保存的离线评测报告（PR1 / PR2）")
     reports_dir = PROJECT_ROOT / "reports"
-    for fname in ("probe_20_qwen3_8b.json", "probe_20_qwen3_4b.json", "eval_dev_group_a.json"):
+    for fname in (
+        "eval_dev_ab_comparison.json",
+        "eval_dev_group_b.json",
+        "fault_recovery_verification.json",
+        "eval_dev_group_a.json",
+        "probe_20_qwen3_8b.json",
+    ):
         fpath = reports_dir / fname
         if fpath.exists():
             data = json.loads(fpath.read_text(encoding="utf-8"))
             with st.expander(f"报告文件：{fname}"):
-                st.json(data.get("summary") or data.get("group_a_summary") or data)
+                summary_obj = (
+                    data.get("group_b_summary")
+                    or data.get("group_a_summary")
+                    or data.get("summary")
+                    or {k: v for k, v in data.items() if k not in {"per_task_diff", "group_a_results", "group_b_results"}}
+                )
+                st.json(summary_obj)
 
 
 def main() -> None:
-    st.set_page_config(page_title="LocalStudyAgent (PR1 / v0.1)", layout="wide")
+    st.set_page_config(page_title="LocalStudyAgent (PR2 / v0.2)", layout="wide")
 
     with st.sidebar:
         st.title("LocalStudyAgent")
-        st.caption("面向课程资料的本地优先学习助手 · v0.1")
+        st.caption("面向课程资料的本地优先学习助手 · v0.2")
 
         profile = st.selectbox(
             "运行配置（支持热切换）",
@@ -250,7 +548,17 @@ def main() -> None:
         )
         cfg = load_config(profile, project_root=PROJECT_ROOT)
 
+        engine_mode = st.radio(
+            "执行引擎",
+            options=["agent_b", "rag_a"],
+            format_func=lambda m: "纯本地 Agent（对照组 B · PR2）" if m == "agent_b" else "普通 RAG（对照组 A · PR1）",
+        )
+
         st.markdown("**协同模式**：`完全本地（离线优先）`")
+        st.caption(
+            f"安全限制：最多 {cfg.agent.max_steps} 步 · 单步最多修复 {cfg.agent.max_retries_per_step} 次 · "
+            f"模型调用上限 {cfg.agent.max_model_calls} 次"
+        )
         st.caption("云端升级开关：默认关闭（PR3 启用预算约束路由）")
 
         page = st.radio("页面导航", ["资料库", "任务工作台", "实验与调用记录"])
@@ -264,12 +572,15 @@ def main() -> None:
         except Exception:
             st.error("本地 Ollama 未启动（请运行 ./scripts/start_local_model.sh）")
 
-    store, embedder, index, _retriever, _model, rag = build_services(cfg)
+    store, embedder, index, _retriever, _model, rag, agent = build_services(cfg)
 
     if page == "资料库":
         render_library_page(cfg, store, index, embedder)
     elif page == "任务工作台":
-        render_workbench_page(cfg, store, rag)
+        if engine_mode == "agent_b":
+            render_agent_workbench(cfg, store, agent)
+        else:
+            render_rag_workbench(cfg, store, rag)
     else:
         render_logs_page(cfg, store)
 

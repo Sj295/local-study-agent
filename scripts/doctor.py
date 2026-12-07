@@ -98,10 +98,14 @@ def main() -> None:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return
 
-    print("=== LocalStudyAgent Doctor (PR1 / v0.1) ===")
+    print("=== LocalStudyAgent Doctor (PR2 / v0.2) ===")
     print(f"Python     : {report['python_version']} ({report['platform']})")
     print(f"Hardware   : {cpu_brand or report['machine']} | RAM: {mem_gib} GiB")
     print(f"Profile    : {cfg.profile} | Offline-first (cloud_enabled={cfg.cloud_model.enabled})")
+    print(
+        f"Agent Cap  : max_steps={cfg.agent.max_steps}, max_retries={cfg.agent.max_retries_per_step}, "
+        f"max_model_calls={cfg.agent.max_model_calls}, export_dir={cfg.paths.export_dir}"
+    )
     print(f"Ollama URL : {cfg.local_model.base_url} | reachable={ollama_info.get('reachable')}")
     if ollama_info.get("reachable"):
         print(

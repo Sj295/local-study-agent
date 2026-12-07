@@ -1,9 +1,11 @@
-# Evaluation configuration for PR1 (Retrieval comparison + Group A Plain RAG dev set)
+# Evaluation configuration for PR1 (Group A) & PR2 (Group B + A/B comparison)
 base_config: "configs/default.yaml"
 
 corpus_dir: "data/corpus"
 dev_benchmark_path: "benchmarks/dev_tasks_30.json"
 output_path: "reports/eval_dev_group_a.json"
+ab_comparison_path: "reports/eval_dev_ab_comparison.json"
+fault_recovery_path: "reports/fault_recovery_verification.json"
 
 # Small bounded retrieval parameter sweep on dev set (no unbounded search)
 retrieval_sweep:
@@ -19,11 +21,20 @@ retrieval_sweep:
       chunk_overlap_chars: 80
   top_k_values: [3, 5, 8]
 
-# Selected setting for Group A Plain RAG dev evaluation (updated after sweep if needed)
+# Selected setting for Group A Plain RAG dev evaluation
 group_a:
   chunk_size_chars: 450
   chunk_overlap_chars: 60
   top_k: 5
   model_name: "qwen3:8b"
   run_generation: true
+  max_tasks: 30
+
+# Selected setting for Group B Pure-Local Multi-Step Agent dev evaluation (PR2)
+group_b:
+  chunk_size_chars: 450
+  chunk_overlap_chars: 60
+  top_k: 5
+  model_name: "qwen3:8b"
+  output_path: "reports/eval_dev_group_b.json"
   max_tasks: 30

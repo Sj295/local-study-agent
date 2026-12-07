@@ -76,6 +76,19 @@ class RAGConfig(BaseModel):
     require_citations: bool = True
 
 
+class AgentConfig(BaseModel):
+    max_steps: int = Field(default=8, ge=1, le=20)
+    max_retries_per_step: int = Field(default=1, ge=0, le=3)
+    max_model_calls: int = Field(default=12, ge=1, le=30)
+    max_search_rounds: int = Field(default=3, ge=1, le=5)
+    max_context_chunks: int = Field(default=8, ge=1, le=20)
+    max_chunk_chars_in_prompt: int = Field(default=600, ge=100)
+    default_top_k: int = Field(default=5, ge=1, le=10)
+    generation_num_predict: int = Field(default=1200, ge=256, le=2048)
+    export_by_default: bool = True
+    enable_repair: bool = True
+
+
 class AppConfig(BaseModel):
     profile: str = "default"
     project_root: str = "."
@@ -86,6 +99,7 @@ class AppConfig(BaseModel):
     ingest: IngestConfig = Field(default_factory=IngestConfig)
     retrieval: RetrievalConfig = Field(default_factory=RetrievalConfig)
     rag: RAGConfig = Field(default_factory=RAGConfig)
+    agent: AgentConfig = Field(default_factory=AgentConfig)
 
     def resolve_path(self, rel_or_abs: str) -> Path:
         p = Path(rel_or_abs)

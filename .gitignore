@@ -7,4 +7,5 @@ __pycache__/
 .DS_Store
 runs/
 IMPLEMENTATION_PLAN.md
+AGENTS.md
 *.tmp

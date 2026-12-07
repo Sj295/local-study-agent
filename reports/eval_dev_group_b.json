@@ -1,0 +1,4299 @@
+{
+  "generated_at": "2026-12-07T15:04:02.402616+00:00",
+  "eval_config": "/Users/jie/Desktop/model_course/configs/eval.yaml",
+  "benchmark_path": "/Users/jie/Desktop/model_course/benchmarks/dev_tasks_30.json",
+  "benchmark_sha256": "177e7f8a587b3f3056ebe7c80b516484b2b31c452e1398e4ec0e5442b9faef3c",
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "group_b_summary": {
+    "model": "qwen3:8b",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "chunk_size_chars": 450,
+    "chunk_overlap_chars": 60,
+    "top_k": 5,
+    "ingest_stats": {
+      "imported_docs": 30,
+      "error_docs": 0,
+      "total_chunks": 2548,
+      "ingest_ms": 31739.5,
+      "errors": []
+    },
+    "total_tasks": 30,
+    "answerable_tasks": 25,
+    "refusal_tasks": 5,
+    "doc_recall_at_k_mean": 0.8,
+    "doc_recall_all_mean": 0.9333,
+    "keyword_recall_at_k_mean": 0.8867,
+    "keyword_recall_all_mean": 0.9667,
+    "citation_valid_total": 104,
+    "citation_invalid_total": 0,
+    "citation_validity_rate": 1.0,
+    "refusal_accuracy": 1.0,
+    "required_point_coverage_mean": 0.92,
+    "program_check_passed_count": 29,
+    "program_check_passed_rate": 0.9667,
+    "strict_check_passed_count": 29,
+    "strict_check_passed_rate": 0.9667,
+    "tool_calls_total": 170,
+    "tool_calls_valid_total": 170,
+    "tool_call_accuracy": 1.0,
+    "retry_count_total": 0,
+    "repair_count_total": 0,
+    "model_calls_total": 85,
+    "model_calls_mean": 2.83,
+    "prompt_tokens_total": 143654,
+    "completion_tokens_total": 25786,
+    "exported_count": 30,
+    "truncated_count": 0,
+    "cloud_calls_total": 0,
+    "cost_cny_total": 0.0,
+    "latency": {
+      "count": 30,
+      "median_ms": 69616.95,
+      "p95_ms": 87356.61,
+      "mean_ms": 65369.35
+    },
+    "by_category": {
+      "factual_qa": {
+        "total": 5,
+        "program_passed": 5,
+        "strict_passed": 5,
+        "doc_recall_at_k": 1.0,
+        "doc_recall_all": 1.0
+      },
+      "cross_doc_compare": {
+        "total": 5,
+        "program_passed": 5,
+        "strict_passed": 5,
+        "doc_recall_at_k": 0.7,
+        "doc_recall_all": 0.9
+      },
+      "review_outline": {
+        "total": 5,
+        "program_passed": 5,
+        "strict_passed": 5,
+        "doc_recall_at_k": 0.9,
+        "doc_recall_all": 1.0
+      },
+      "quiz_generation": {
+        "total": 5,
+        "program_passed": 5,
+        "strict_passed": 5,
+        "doc_recall_at_k": 0.8,
+        "doc_recall_all": 1.0
+      },
+      "constrained_plan": {
+        "total": 5,
+        "program_passed": 4,
+        "strict_passed": 4,
+        "doc_recall_at_k": 0.6,
+        "doc_recall_all": 0.7667
+      },
+      "refusal_or_recovery": {
+        "total": 5,
+        "program_passed": 5,
+        "strict_passed": 5,
+        "doc_recall_at_k": null,
+        "doc_recall_all": null
+      }
+    },
+    "note": "Group B pure-local Agent dev-set evaluation; programmatic checks do not replace human citation-support grading."
+  },
+  "group_b_results": [
+    {
+      "index": 1,
+      "id": "dev_01_attention_scale",
+      "category": "factual_qa",
+      "query": "在 Transformer 的缩放点积注意力机制中，为什么计算 Q 和 K 转置的内积后需要除以根号 d_k？",
+      "expect_refusal": false,
+      "task_type": "factual_qa",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.7172,
+      "retrieved_doc_ids": [
+        "course_study_guide_llm_core",
+        "happy_ch02_transformer",
+        "happy_ch03_plm",
+        "happy_ch08_llm_rl",
+        "hello_ch03_llm_basics",
+        "llm_fund_ch04_transformer",
+        "llm_fund_ch06_inference",
+        "rag_ch03_vector_embedding"
+      ],
+      "retrieved_chunk_count": 15,
+      "answer": "在 Transformer 的缩放点积注意力机制中，计算 Q 和 K 转置的内积后需要除以根号 d_k，是为了缓解 softmax 梯度消失问题，并使不同位置的注意力权重具有可比性。这一操作在多头注意力机制中被明确提及 [course_study_guide_llm_core__c0001]。",
+      "structured_output": {
+        "answer": "在 Transformer 的缩放点积注意力机制中，计算 Q 和 K 转置的内积后需要除以根号 d_k，是为了缓解 softmax 梯度消失问题，并使不同位置的注意力权重具有可比性。这一操作在多头注意力机制中被明确提及 [course_study_guide_llm_core__c0001]。",
+        "cited_chunk_ids": [
+          "course_study_guide_llm_core__c0001"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“缩放点积注意力 除以根号d_k 原因”命中 5 条分块（覆盖 4 份文档，最高相似度 0.717）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“Transformer 注意力机制 归一化作用”命中 5 条分块（覆盖 4 份文档，最高相似度 0.704）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“QK 转置内积 归一化必要性”命中 5 条分块（覆盖 4 份文档，最高相似度 0.545）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 1 条（覆盖 1 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_8200b8b540af.md（2429 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_8200b8b540af.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 50523.84,
+      "prompt_tokens_total": 5178,
+      "completion_tokens_total": 494,
+      "failure_reason": null
+    },
+    {
+      "index": 2,
+      "id": "dev_02_roberta_vs_bert",
+      "category": "factual_qa",
+      "query": "RoBERTa 相比原始 BERT 在预训练任务、训练数据与词表方面做了哪些主要优化？",
+      "expect_refusal": false,
+      "task_type": "factual_qa",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.6419,
+      "retrieved_doc_ids": [
+        "happy_ch03_plm",
+        "rag_ch01_intro"
+      ],
+      "retrieved_chunk_count": 9,
+      "answer": "RoBERTa 相比原始 BERT 在预训练任务、训练数据与词表方面的主要优化包括：（1）去掉了 NSP 预训练任务，仅使用 MLM 任务，并采用动态遮蔽策略 [happy_ch03_plm__c0032]；（2）使用了更大规模的预训练数据和预训练步长，包括 CC-NEWS、OPENWEBTEXT、STORIES 等，共计 160GB 数据，十倍于 BERT [happy_ch03_plm__c0033]；（3）采用了更大的 BPE 词表，大小为 50K，优于 BERT 的 30K [happy_ch03_plm__c0036]。",
+      "structured_output": {
+        "answer": "RoBERTa 相比原始 BERT 在预训练任务、训练数据与词表方面的主要优化包括：（1）去掉了 NSP 预训练任务，仅使用 MLM 任务，并采用动态遮蔽策略 [happy_ch03_plm__c0032]；（2）使用了更大规模的预训练数据和预训练步长，包括 CC-NEWS、OPENWEBTEXT、STORIES 等，共计 160GB 数据，十倍于 BERT [happy_ch03_plm__c0033]；（3）采用了更大的 BPE 词表，大小为 50K，优于 BERT 的 30K [happy_ch03_plm__c0036]。",
+        "cited_chunk_ids": [
+          "happy_ch03_plm__c0032",
+          "happy_ch03_plm__c0033",
+          "happy_ch03_plm__c0036"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "happy_ch03_plm__c0032",
+        "happy_ch03_plm__c0033",
+        "happy_ch03_plm__c0036"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RoBERTa 预训练任务优化”命中 5 条分块（覆盖 1 份文档，最高相似度 0.642）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RoBERTa 训练数据改进”命中 5 条分块（覆盖 1 份文档，最高相似度 0.611）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RoBERTa 词表设计变化”命中 5 条分块（覆盖 2 份文档，最高相似度 0.599）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 3 条（覆盖 1 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_e73964086242.md（3848 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_e73964086242.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 58165.79,
+      "prompt_tokens_total": 5527,
+      "completion_tokens_total": 659,
+      "failure_reason": null
+    },
+    {
+      "index": 3,
+      "id": "dev_03_kv_cache_speculative",
+      "category": "factual_qa",
+      "query": "大语言模型推理优化中，KV Cache 的作用是什么？投机解码（Speculative Decoding）为什么能无损加速生成？",
+      "expect_refusal": false,
+      "task_type": "factual_qa",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 0.5,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.7274,
+      "retrieved_doc_ids": [
+        "happy_ch07_llm_applications",
+        "hello_ch04_agent_paradigms",
+        "hello_ch12_agent_evaluation",
+        "llm_fund_ch06_inference"
+      ],
+      "retrieved_chunk_count": 15,
+      "answer": "KV Cache 是自回归解码的核心缓存机制，通过预分配固定大小的张量存储已计算的 K/V 值，避免重复计算，将总解码成本从 O(T²·dmodel) 降到 O(T·dmodel)，显著降低显存占用和计算开销 [chunk_id:llm_fund_ch06_inference__c0023]。投机解码通过利用 GPU 的空闲计算能力，用小 draft 模型快速生成多个候选 token，并在 target 模型中并行打分，将多个 token 的生成摊到一次内存读取中，实现 2–4× 加速，且保持输出分布无损 [chunk_id:llm_fund_ch06_inference__c0014]。",
+      "structured_output": {
+        "answer": "KV Cache 是自回归解码的核心缓存机制，通过预分配固定大小的张量存储已计算的 K/V 值，避免重复计算，将总解码成本从 O(T²·dmodel) 降到 O(T·dmodel)，显著降低显存占用和计算开销 [chunk_id:llm_fund_ch06_inference__c0023]。投机解码通过利用 GPU 的空闲计算能力，用小 draft 模型快速生成多个候选 token，并在 target 模型中并行打分，将多个 token 的生成摊到一次内存读取中，实现 2–4× 加速，且保持输出分布无损 [chunk_id:llm_fund_ch06_inference__c0014]。",
+        "cited_chunk_ids": [
+          "llm_fund_ch06_inference__c0023",
+          "llm_fund_ch06_inference__c0014"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "llm_fund_ch06_inference__c0023",
+        "llm_fund_ch06_inference__c0014"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“KV Cache 作用”命中 5 条分块（覆盖 1 份文档，最高相似度 0.727）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“投机解码 加速原理”命中 5 条分块（覆盖 2 份文档，最高相似度 0.673）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“推理优化 技术”命中 5 条分块（覆盖 4 份文档，最高相似度 0.584）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 2 条（覆盖 1 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_bdfd11c35638.md（2881 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_bdfd11c35638.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 55329.51,
+      "prompt_tokens_total": 5004,
+      "completion_tokens_total": 656,
+      "failure_reason": null
+    },
+    {
+      "index": 4,
+      "id": "dev_04_rag_triad",
+      "category": "factual_qa",
+      "query": "RAG 评估三元组（RAG Triad）包含哪三个核心维度，分别评估系统哪一环节的质量？",
+      "expect_refusal": false,
+      "task_type": "factual_qa",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.6834,
+      "retrieved_doc_ids": [
+        "happy_ch07_llm_applications",
+        "rag_ch01_intro",
+        "rag_ch06_evaluation",
+        "rag_ch07_agentic_rag"
+      ],
+      "retrieved_chunk_count": 11,
+      "answer": "RAG 评估三元组包含三个核心维度：上下文相关性（Context Relevance）、忠实度/可信度（Faithfulness / Groundedness）和答案相关性（Answer Relevance）。其中，上下文相关性评估检索器（Retriever）的性能 [chunk_id=rag_ch06_evaluation__c0001]；忠实度/可信度评估生成器的可靠性 [chunk_id=rag_ch06_evaluation__c0001]；答案相关性则评估生成答案与用户查询的相关性 [chunk_id=rag_ch06_evaluation__c0014]。",
+      "structured_output": {
+        "answer": "RAG 评估三元组包含三个核心维度：上下文相关性（Context Relevance）、忠实度/可信度（Faithfulness / Groundedness）和答案相关性（Answer Relevance）。其中，上下文相关性评估检索器（Retriever）的性能 [chunk_id=rag_ch06_evaluation__c0001]；忠实度/可信度评估生成器的可靠性 [chunk_id=rag_ch06_evaluation__c0001]；答案相关性则评估生成答案与用户查询的相关性 [chunk_id=rag_ch06_evaluation__c0014]。",
+        "cited_chunk_ids": [
+          "rag_ch06_evaluation__c0001",
+          "rag_ch06_evaluation__c0014"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "rag_ch06_evaluation__c0001",
+        "rag_ch06_evaluation__c0014"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RAG Triad 核心维度”命中 5 条分块（覆盖 4 份文档，最高相似度 0.572）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RAG 评估系统环节”命中 5 条分块（覆盖 2 份文档，最高相似度 0.683）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RAG 三要素与质量评估”命中 5 条分块（覆盖 3 份文档，最高相似度 0.664）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 2 条（覆盖 1 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_49a6264315b7.md（2979 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_49a6264315b7.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 52571.04,
+      "prompt_tokens_total": 4944,
+      "completion_tokens_total": 608,
+      "failure_reason": null
+    },
+    {
+      "index": 5,
+      "id": "dev_05_dpo_vs_rlhf",
+      "category": "factual_qa",
+      "query": "DPO（直接偏好优化）的核心思想是什么？相比传统基于 PPO 的 RLHF 有哪些工程优势？",
+      "expect_refusal": false,
+      "task_type": "factual_qa",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.6081,
+      "retrieved_doc_ids": [
+        "happy_ch03_plm",
+        "happy_ch04_llm",
+        "happy_ch07_llm_applications",
+        "happy_ch08_llm_rl",
+        "hello_ch04_agent_paradigms",
+        "hello_ch09_context_engineering",
+        "llm_fund_ch11_alignment",
+        "llm_fund_ch13_evaluation",
+        "rag_ch07_agentic_rag"
+      ],
+      "retrieved_chunk_count": 13,
+      "answer": "DPO（直接偏好优化）的核心思想是将 RLHF 的强化学习问题转化为监督学习，直接学习人类偏好，无需训练 RM 和进行强化学习。DPO 通过学习其提出的优化目标，可以直接学习人类偏好，而无需再训练 RM 以及进行强化学习 [chunk_id=happy_ch04_llm__c0065]。相比传统基于 PPO 的 RLHF，DPO 在工程上有以下优势：1）模型数量从 4 个减为 2 个；2）无需在线采样，训练过程更简单；3）实现复杂度低，可使用 HuggingFace DPOTrainer [chunk_id=llm_fund_ch11_alignment__c0051]。",
+      "structured_output": {
+        "answer": "DPO（直接偏好优化）的核心思想是将 RLHF 的强化学习问题转化为监督学习，直接学习人类偏好，无需训练 RM 和进行强化学习。DPO 通过学习其提出的优化目标，可以直接学习人类偏好，而无需再训练 RM 以及进行强化学习 [chunk_id=happy_ch04_llm__c0065]。相比传统基于 PPO 的 RLHF，DPO 在工程上有以下优势：1）模型数量从 4 个减为 2 个；2）无需在线采样，训练过程更简单；3）实现复杂度低，可使用 HuggingFace DPOTrainer [chunk_id=llm_fund_ch11_alignment__c0051]。",
+        "cited_chunk_ids": [
+          "happy_ch04_llm__c0065",
+          "llm_fund_ch11_alignment__c0051"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "happy_ch04_llm__c0065",
+        "llm_fund_ch11_alignment__c0051"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 0.5,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“DPO 核心思想”命中 5 条分块（覆盖 5 份文档，最高相似度 0.581）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“PPO RLHF 工程优势”命中 5 条分块（覆盖 3 份文档，最高相似度 0.608）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“DPO 与 PPO 对比”命中 5 条分块（覆盖 4 份文档，最高相似度 0.605）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 2 条（覆盖 2 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_15dbabbf89d9.md（3210 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_15dbabbf89d9.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 57859.78,
+      "prompt_tokens_total": 5220,
+      "completion_tokens_total": 686,
+      "failure_reason": null
+    },
+    {
+      "index": 6,
+      "id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "query": "比较不同课程讲义对 Transformer 注意力机制（如自注意力、掩码自注意力、多头注意力或 GQA）的解释重点。",
+      "expect_refusal": false,
+      "task_type": "cross_doc_compare",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 0.5,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.719,
+      "retrieved_doc_ids": [
+        "happy_ch02_transformer",
+        "hello_ch03_llm_basics",
+        "llm_fund_ch04_transformer"
+      ],
+      "retrieved_chunk_count": 12,
+      "answer": "### 不同课程讲义对 Transformer 注意力机制的解释重点比较\n\n不同课程讲义对 Transformer 注意力机制的解释重点各有侧重，部分讲义强调其在语言模型中的应用，部分则聚焦于实现细节与结构设计。\n\n#### 1. 自注意力机制的定义与作用\nHappy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0035）强调自注意力机制是 Transformer 的核心组件，用于处理 Seq2Seq 任务；Hello-Agents 第三章大语言模型基础（chunk_id=hello_ch03_llm_basics__c0059）则指出掩码自注意力在 Decoder-Only 架构中的关键作用，用于防止模型‘偷看’未来信息。 [happy_ch02_transformer__c0035] [hello_ch03_llm_basics__c0059]\n\n#### 2. 多头注意力机制的实现与优势\nHappy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0018）提到多头注意力通过将 Q, K, V 向量切分，让多个专家从不同角度审视句子；Hello-Agents 第三章大语言模型基础（chunk_id=hello_ch03_llm_basics__c0038）进一步说明多头注意力通过不同子空间的信息关注，增强模型表达能力。 [happy_ch02_transformer__c0018] [hello_ch03_llm_basics__c0038]\n\n#### 3. 掩码自注意力的实现与目的\nHappy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0019）描述掩码自注意力通过遮蔽未来信息，使模型只能使用历史信息进行预测；Hello-Agents 第三章大语言模型基础（chunk_id=hello_ch03_llm_basics__c0059）进一步指出掩码自注意力在训练阶段通过因果掩码，将未来信息的注意力分数设为负无穷，从而阻止模型‘偷看’。 [happy_ch02_transformer__c0019] [hello_ch03_llm_basics__c0059]\n\n#### 4. 注意力机制的代码实现\nHappy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0012）提供注意力机制的 PyTorch 实现代码片段；而其他讲义未提及具体代码实现，仅讨论理论与结构。 [happy_ch02_transformer__c0012]",
+      "structured_output": {
+        "title": "不同课程讲义对 Transformer 注意力机制的解释重点比较",
+        "summary": "不同课程讲义对 Transformer 注意力机制的解释重点各有侧重，部分讲义强调其在语言模型中的应用，部分则聚焦于实现细节与结构设计。",
+        "dimensions": [
+          {
+            "dimension": "自注意力机制的定义与作用",
+            "comparison": "Happy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0035）强调自注意力机制是 Transformer 的核心组件，用于处理 Seq2Seq 任务；Hello-Agents 第三章大语言模型基础（chunk_id=hello_ch03_llm_basics__c0059）则指出掩码自注意力在 Decoder-Only 架构中的关键作用，用于防止模型‘偷看’未来信息。",
+            "cited_chunk_ids": [
+              "happy_ch02_transformer__c0035",
+              "hello_ch03_llm_basics__c0059"
+            ]
+          },
+          {
+            "dimension": "多头注意力机制的实现与优势",
+            "comparison": "Happy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0018）提到多头注意力通过将 Q, K, V 向量切分，让多个专家从不同角度审视句子；Hello-Agents 第三章大语言模型基础（chunk_id=hello_ch03_llm_basics__c0038）进一步说明多头注意力通过不同子空间的信息关注，增强模型表达能力。",
+            "cited_chunk_ids": [
+              "happy_ch02_transformer__c0018",
+              "hello_ch03_llm_basics__c0038"
+            ]
+          },
+          {
+            "dimension": "掩码自注意力的实现与目的",
+            "comparison": "Happy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0019）描述掩码自注意力通过遮蔽未来信息，使模型只能使用历史信息进行预测；Hello-Agents 第三章大语言模型基础（chunk_id=hello_ch03_llm_basics__c0059）进一步指出掩码自注意力在训练阶段通过因果掩码，将未来信息的注意力分数设为负无穷，从而阻止模型‘偷看’。",
+            "cited_chunk_ids": [
+              "happy_ch02_transformer__c0019",
+              "hello_ch03_llm_basics__c0059"
+            ]
+          },
+          {
+            "dimension": "注意力机制的代码实现",
+            "comparison": "Happy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0012）提供注意力机制的 PyTorch 实现代码片段；而其他讲义未提及具体代码实现，仅讨论理论与结构。",
+            "cited_chunk_ids": [
+              "happy_ch02_transformer__c0012"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "happy_ch02_transformer__c0035",
+          "happy_ch02_transformer__c0018",
+          "hello_ch03_llm_basics__c0059",
+          "hello_ch03_llm_basics__c0038",
+          "happy_ch02_transformer__c0019"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "happy_ch02_transformer__c0035",
+        "happy_ch02_transformer__c0018",
+        "hello_ch03_llm_basics__c0059",
+        "hello_ch03_llm_basics__c0038",
+        "happy_ch02_transformer__c0019",
+        "happy_ch02_transformer__c0012"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“Transformer 自注意力机制”命中 5 条分块（覆盖 2 份文档，最高相似度 0.692）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“掩码自注意力机制”命中 5 条分块（覆盖 2 份文档，最高相似度 0.719）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“多头注意力与 GQA”命中 5 条分块（覆盖 3 份文档，最高相似度 0.635）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 6 条（覆盖 2 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_584f21d15de1.md（7508 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_584f21d15de1.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 81963.68,
+      "prompt_tokens_total": 4354,
+      "completion_tokens_total": 1253,
+      "failure_reason": null
+    },
+    {
+      "index": 7,
+      "id": "dev_07_compare_rag_vs_finetune",
+      "category": "cross_doc_compare",
+      "query": "综合课程讲义比较 RAG 与微调在是否更新模型权重、动态知识更新和适用场景上的核心区别。",
+      "expect_refusal": false,
+      "task_type": "cross_doc_compare",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.6893,
+      "retrieved_doc_ids": [
+        "course_study_guide_llm_core",
+        "happy_ch04_llm",
+        "happy_ch06_training_practice",
+        "happy_ch07_llm_applications",
+        "rag_ch01_intro",
+        "rag_ch07_agentic_rag"
+      ],
+      "retrieved_chunk_count": 12,
+      "answer": "### RAG 与微调在是否更新模型权重、动态知识更新和适用场景上的核心区别\n\nRAG 与微调在是否更新模型权重、动态知识更新和适用场景上存在显著差异。RAG 不修改模型权重，通过外部知识库实现动态知识更新，适用于需要实时信息和可追溯性的场景；而微调则直接修改模型参数，适合调整模型行为或风格，但不适合高频变动的实时事实存储。\n\n#### 1. 是否更新模型权重\nRAG 不更新模型权重，仅通过外部知识库提供上下文信息；微调则直接修改模型参数，如 LoRA、Adapter 等方法。 [course_study_guide_llm_core__c0003] [rag_ch01_intro__c0010]\n\n#### 2. 动态知识更新\nRAG 支持动态更新外部知识库，实现知识的实时性保障；微调则无法实现动态更新，需重新训练模型。 [rag_ch01_intro__c0014] [happy_ch07_llm_applications__c0014]\n\n#### 3. 适用场景\nRAG 适用于需要实时信息、可追溯性和补充领域知识的场景；微调适用于调整模型行为、风格或格式，如输出格式控制。 [rag_ch01_intro__c0010] [course_study_guide_llm_core__c0003]",
+      "structured_output": {
+        "title": "RAG 与微调在是否更新模型权重、动态知识更新和适用场景上的核心区别",
+        "summary": "RAG 与微调在是否更新模型权重、动态知识更新和适用场景上存在显著差异。RAG 不修改模型权重，通过外部知识库实现动态知识更新，适用于需要实时信息和可追溯性的场景；而微调则直接修改模型参数，适合调整模型行为或风格，但不适合高频变动的实时事实存储。",
+        "dimensions": [
+          {
+            "dimension": "是否更新模型权重",
+            "comparison": "RAG 不更新模型权重，仅通过外部知识库提供上下文信息；微调则直接修改模型参数，如 LoRA、Adapter 等方法。",
+            "cited_chunk_ids": [
+              "course_study_guide_llm_core__c0003",
+              "rag_ch01_intro__c0010"
+            ]
+          },
+          {
+            "dimension": "动态知识更新",
+            "comparison": "RAG 支持动态更新外部知识库，实现知识的实时性保障；微调则无法实现动态更新，需重新训练模型。",
+            "cited_chunk_ids": [
+              "rag_ch01_intro__c0014",
+              "happy_ch07_llm_applications__c0014"
+            ]
+          },
+          {
+            "dimension": "适用场景",
+            "comparison": "RAG 适用于需要实时信息、可追溯性和补充领域知识的场景；微调适用于调整模型行为、风格或格式，如输出格式控制。",
+            "cited_chunk_ids": [
+              "rag_ch01_intro__c0010",
+              "course_study_guide_llm_core__c0003"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "course_study_guide_llm_core__c0003",
+          "rag_ch01_intro__c0010",
+          "happy_ch07_llm_applications__c0014",
+          "rag_ch01_intro__c0014"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "course_study_guide_llm_core__c0003",
+        "rag_ch01_intro__c0010",
+        "happy_ch07_llm_applications__c0014",
+        "rag_ch01_intro__c0014"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RAG 与微调模型权重更新”命中 5 条分块（覆盖 3 份文档，最高相似度 0.689）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RAG 动态知识更新机制”命中 5 条分块（覆盖 3 份文档，最高相似度 0.613）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RAG 与微调适用场景”命中 5 条分块（覆盖 4 份文档，最高相似度 0.653）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 4 条（覆盖 3 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_d02695a91727.md（5832 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_d02695a91727.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 72564.79,
+      "prompt_tokens_total": 5477,
+      "completion_tokens_total": 921,
+      "failure_reason": null
+    },
+    {
+      "index": 8,
+      "id": "dev_08_compare_sparse_dense_hybrid",
+      "category": "cross_doc_compare",
+      "query": "比较稀疏向量检索与密集向量检索的优缺点，并说明混合检索中倒数排序融合（RRF）的工作原理。",
+      "expect_refusal": false,
+      "task_type": "cross_doc_compare",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 0.5,
+      "doc_recall_all": 0.5,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.7061,
+      "retrieved_doc_ids": [
+        "happy_ch01_nlp_basics",
+        "hello_ch08_memory_retrieval",
+        "rag_ch03_vector_db",
+        "rag_ch04_advanced_retrieval",
+        "rag_ch04_hybrid_search"
+      ],
+      "retrieved_chunk_count": 13,
+      "answer": "### 稀疏向量检索与密集向量检索的优缺点比较及混合检索中 RRF 的工作原理\n\n稀疏向量检索和密集向量检索各有优劣，稀疏向量擅长精确匹配，但语义理解能力弱；密集向量擅长语义理解，但缺乏精确性。混合检索通过结合两者优势，提升搜索效果。RRF 是一种零样本重排序方法，通过融合多个检索器的排名信息，提升结果相关性。\n\n#### 1. 精确性与语义理解\n稀疏向量检索基于词法匹配，擅长精确匹配（如产品型号、函数名），但无法理解语义；密集向量检索基于语义空间，能理解同义词和上下文关系，但可能忽略精确匹配。 [rag_ch04_hybrid_search__c0009] [rag_ch04_hybrid_search__c0004]\n\n#### 2. 可解释性\n稀疏向量检索的权重（如 TF-IDF）具有可解释性，能直观反映词的重要性；密集向量检索的维度通常无明确物理意义，可解释性差。 [rag_ch04_hybrid_search__c0002] [rag_ch04_hybrid_search__c0004]\n\n#### 3. 计算复杂度\n稀疏向量检索计算简单，适合大规模数据；密集向量检索依赖深度学习模型，计算复杂度高，需要大量算力。 [rag_ch04_hybrid_search__c0004] [rag_ch03_vector_db__c0002]\n\n#### 4. RRF 工作原理\nRRF 是一种零样本重排序方法，通过计算文档在多个检索器结果中的排名倒数，融合不同检索策略的优势。它不依赖模型训练，但可能忽略原始相似度分数。 [rag_ch04_advanced_retrieval__c0001] [rag_ch04_hybrid_search__c0031]",
+      "structured_output": {
+        "title": "稀疏向量检索与密集向量检索的优缺点比较及混合检索中 RRF 的工作原理",
+        "summary": "稀疏向量检索和密集向量检索各有优劣，稀疏向量擅长精确匹配，但语义理解能力弱；密集向量擅长语义理解，但缺乏精确性。混合检索通过结合两者优势，提升搜索效果。RRF 是一种零样本重排序方法，通过融合多个检索器的排名信息，提升结果相关性。",
+        "dimensions": [
+          {
+            "dimension": "精确性与语义理解",
+            "comparison": "稀疏向量检索基于词法匹配，擅长精确匹配（如产品型号、函数名），但无法理解语义；密集向量检索基于语义空间，能理解同义词和上下文关系，但可能忽略精确匹配。",
+            "cited_chunk_ids": [
+              "rag_ch04_hybrid_search__c0009",
+              "rag_ch04_hybrid_search__c0004"
+            ]
+          },
+          {
+            "dimension": "可解释性",
+            "comparison": "稀疏向量检索的权重（如 TF-IDF）具有可解释性，能直观反映词的重要性；密集向量检索的维度通常无明确物理意义，可解释性差。",
+            "cited_chunk_ids": [
+              "rag_ch04_hybrid_search__c0002",
+              "rag_ch04_hybrid_search__c0004"
+            ]
+          },
+          {
+            "dimension": "计算复杂度",
+            "comparison": "稀疏向量检索计算简单，适合大规模数据；密集向量检索依赖深度学习模型，计算复杂度高，需要大量算力。",
+            "cited_chunk_ids": [
+              "rag_ch04_hybrid_search__c0004",
+              "rag_ch03_vector_db__c0002"
+            ]
+          },
+          {
+            "dimension": "RRF 工作原理",
+            "comparison": "RRF 是一种零样本重排序方法，通过计算文档在多个检索器结果中的排名倒数，融合不同检索策略的优势。它不依赖模型训练，但可能忽略原始相似度分数。",
+            "cited_chunk_ids": [
+              "rag_ch04_advanced_retrieval__c0001",
+              "rag_ch04_hybrid_search__c0031"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "rag_ch04_hybrid_search__c0009",
+          "rag_ch04_hybrid_search__c0004",
+          "rag_ch04_advanced_retrieval__c0001"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "rag_ch04_hybrid_search__c0009",
+        "rag_ch04_hybrid_search__c0004",
+        "rag_ch04_advanced_retrieval__c0001",
+        "rag_ch04_hybrid_search__c0002",
+        "rag_ch03_vector_db__c0002",
+        "rag_ch04_hybrid_search__c0031"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“稀疏向量检索优缺点”命中 5 条分块（覆盖 2 份文档，最高相似度 0.671）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“密集向量检索优缺点”命中 5 条分块（覆盖 2 份文档，最高相似度 0.653）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RRF倒数排序融合”命中 5 条分块（覆盖 3 份文档，最高相似度 0.706）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 6 条（覆盖 3 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_17d87ed11dff.md（7121 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_17d87ed11dff.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 75086.37,
+      "prompt_tokens_total": 5050,
+      "completion_tokens_total": 1039,
+      "failure_reason": null
+    },
+    {
+      "index": 9,
+      "id": "dev_09_compare_traditional_agentic_rag",
+      "category": "cross_doc_compare",
+      "query": "传统 RAG（单次检索生成）存在哪些局限？Agentic RAG 相比传统 RAG 在决策与架构上有哪些核心差异？",
+      "expect_refusal": false,
+      "task_type": "cross_doc_compare",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 0.5,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 0.5,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.7144,
+      "retrieved_doc_ids": [
+        "rag_ch01_intro",
+        "rag_ch04_advanced_retrieval",
+        "rag_ch07_agentic_rag"
+      ],
+      "retrieved_chunk_count": 12,
+      "answer": "### 传统 RAG 与 Agentic RAG 的对比分析\n\n传统 RAG 依赖固定流程进行检索与生成，存在检索局限、依赖人工干预和无法自主决策等问题。Agentic RAG 引入 Agent 的自主决策能力，使系统具备规划、评估、反思和多轮迭代能力，从而提升生成质量与适应性。\n\n#### 1. 检索与生成流程\n传统 RAG 采用固定检索-生成流程，依赖人工设定检索策略；Agentic RAG 引入 Agent 进行自主规划与多轮迭代检索，提升灵活性与准确性。 [rag_ch07_agentic_rag__c0003] [rag_ch07_agentic_rag__c0005]\n\n#### 2. 系统架构与组件\n传统 RAG 通常采用线性架构，检索与生成为固定步骤；Agentic RAG 采用三层架构（决策层、工具层、数据层），支持 Agent 自主调用工具与路由数据源。 [rag_ch07_agentic_rag__c0005] [rag_ch07_agentic_rag__c0000]\n\n#### 3. 错误处理与反馈机制\n传统 RAG 缺乏对检索错误的自我修正机制，容易导致幻觉或错误答案；Agentic RAG 引入自我反思与评估机制，支持在检索失败时诚实告知信息不足。 [rag_ch04_advanced_retrieval__c0035] [rag_ch07_agentic_rag__c0022]\n\n#### 4. 技术演进与命名争议\n传统 RAG 被认为术语模糊，难以适应复杂系统；Agentic RAG 通过引入 Agent 范式，实现从简单检索增强到自主决策的范式跃迁，推动 RAG 技术向更复杂系统演进。 [rag_ch01_intro__c0024] [rag_ch07_agentic_rag__c0003]",
+      "structured_output": {
+        "title": "传统 RAG 与 Agentic RAG 的对比分析",
+        "summary": "传统 RAG 依赖固定流程进行检索与生成，存在检索局限、依赖人工干预和无法自主决策等问题。Agentic RAG 引入 Agent 的自主决策能力，使系统具备规划、评估、反思和多轮迭代能力，从而提升生成质量与适应性。",
+        "dimensions": [
+          {
+            "dimension": "检索与生成流程",
+            "comparison": "传统 RAG 采用固定检索-生成流程，依赖人工设定检索策略；Agentic RAG 引入 Agent 进行自主规划与多轮迭代检索，提升灵活性与准确性。",
+            "cited_chunk_ids": [
+              "rag_ch07_agentic_rag__c0003",
+              "rag_ch07_agentic_rag__c0005"
+            ]
+          },
+          {
+            "dimension": "系统架构与组件",
+            "comparison": "传统 RAG 通常采用线性架构，检索与生成为固定步骤；Agentic RAG 采用三层架构（决策层、工具层、数据层），支持 Agent 自主调用工具与路由数据源。",
+            "cited_chunk_ids": [
+              "rag_ch07_agentic_rag__c0005",
+              "rag_ch07_agentic_rag__c0000"
+            ]
+          },
+          {
+            "dimension": "错误处理与反馈机制",
+            "comparison": "传统 RAG 缺乏对检索错误的自我修正机制，容易导致幻觉或错误答案；Agentic RAG 引入自我反思与评估机制，支持在检索失败时诚实告知信息不足。",
+            "cited_chunk_ids": [
+              "rag_ch04_advanced_retrieval__c0035",
+              "rag_ch07_agentic_rag__c0022"
+            ]
+          },
+          {
+            "dimension": "技术演进与命名争议",
+            "comparison": "传统 RAG 被认为术语模糊，难以适应复杂系统；Agentic RAG 通过引入 Agent 范式，实现从简单检索增强到自主决策的范式跃迁，推动 RAG 技术向更复杂系统演进。",
+            "cited_chunk_ids": [
+              "rag_ch01_intro__c0024",
+              "rag_ch07_agentic_rag__c0003"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "rag_ch01_intro__c0024",
+          "rag_ch04_advanced_retrieval__c0035",
+          "rag_ch07_agentic_rag__c0003",
+          "rag_ch07_agentic_rag__c0005",
+          "rag_ch07_agentic_rag__c0022"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "rag_ch01_intro__c0024",
+        "rag_ch04_advanced_retrieval__c0035",
+        "rag_ch07_agentic_rag__c0003",
+        "rag_ch07_agentic_rag__c0005",
+        "rag_ch07_agentic_rag__c0022",
+        "rag_ch07_agentic_rag__c0000"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“传统 RAG 局限”命中 5 条分块（覆盖 3 份文档，最高相似度 0.597）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“Agentic RAG 架构”命中 5 条分块（覆盖 1 份文档，最高相似度 0.714）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RAG 与 Agent 决策差异”命中 5 条分块（覆盖 1 份文档，最高相似度 0.654）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 6 条（覆盖 3 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_c32c357f2a45.md（7023 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_c32c357f2a45.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 77309.58,
+      "prompt_tokens_total": 5164,
+      "completion_tokens_total": 1081,
+      "failure_reason": null
+    },
+    {
+      "index": 10,
+      "id": "dev_10_compare_mcp_a2a_anp",
+      "category": "cross_doc_compare",
+      "query": "根据智能体通信协议讲义，比较 MCP、A2A 与 ANP 三种协议分别侧重解决什么问题？",
+      "expect_refusal": false,
+      "task_type": "cross_doc_compare",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.6892,
+      "retrieved_doc_ids": [
+        "hello_ch10_protocols"
+      ],
+      "retrieved_chunk_count": 12,
+      "answer": "### MCP、A2A 与 ANP 协议对比\n\nMCP、A2A 与 ANP 是三种智能体通信协议，分别侧重解决工具访问、智能体协作与大规模网络管理问题。MCP 强调上下文共享，A2A 强调对话式协作，ANP 强调网络拓扑。\n\n#### 1. 协议核心目标\nMCP 用于智能体访问外部服务（如文件、数据库、API），A2A 用于智能体间直接协作，ANP 用于构建大规模、开放的智能体网络。 [hello_ch10_protocols__c0008] [hello_ch10_protocols__c0129] [hello_ch10_protocols__c0181]\n\n#### 2. 设计哲学\nMCP 强调上下文共享，允许智能体和工具之间共享丰富的上下文信息；A2A 强调对话式协作，支持智能体间的协商机制；ANP 强调网络拓扑，用于管理大规模智能体网络。 [hello_ch10_protocols__c0008] [hello_ch10_protocols__c0124] [hello_ch10_protocols__c0129]\n\n#### 3. 适用场景\nMCP 适用于需要访问外部服务的场景；A2A 适用于多个智能体协作完成任务的场景；ANP 适用于构建大规模、开放的智能体生态系统。 [hello_ch10_protocols__c0008] [hello_ch10_protocols__c0129] [hello_ch10_protocols__c0181]\n\n#### 4. 推荐选择\nMCP 适用于小规模协作场景；A2A 适用于小规模协作场景；ANP 适用于大规模网络场景。 [hello_ch10_protocols__c0181] [hello_ch10_protocols__c0129]",
+      "structured_output": {
+        "title": "MCP、A2A 与 ANP 协议对比",
+        "summary": "MCP、A2A 与 ANP 是三种智能体通信协议，分别侧重解决工具访问、智能体协作与大规模网络管理问题。MCP 强调上下文共享，A2A 强调对话式协作，ANP 强调网络拓扑。",
+        "dimensions": [
+          {
+            "dimension": "协议核心目标",
+            "comparison": "MCP 用于智能体访问外部服务（如文件、数据库、API），A2A 用于智能体间直接协作，ANP 用于构建大规模、开放的智能体网络。",
+            "cited_chunk_ids": [
+              "hello_ch10_protocols__c0008",
+              "hello_ch10_protocols__c0129",
+              "hello_ch10_protocols__c0181"
+            ]
+          },
+          {
+            "dimension": "设计哲学",
+            "comparison": "MCP 强调上下文共享，允许智能体和工具之间共享丰富的上下文信息；A2A 强调对话式协作，支持智能体间的协商机制；ANP 强调网络拓扑，用于管理大规模智能体网络。",
+            "cited_chunk_ids": [
+              "hello_ch10_protocols__c0008",
+              "hello_ch10_protocols__c0124",
+              "hello_ch10_protocols__c0129"
+            ]
+          },
+          {
+            "dimension": "适用场景",
+            "comparison": "MCP 适用于需要访问外部服务的场景；A2A 适用于多个智能体协作完成任务的场景；ANP 适用于构建大规模、开放的智能体生态系统。",
+            "cited_chunk_ids": [
+              "hello_ch10_protocols__c0008",
+              "hello_ch10_protocols__c0129",
+              "hello_ch10_protocols__c0181"
+            ]
+          },
+          {
+            "dimension": "推荐选择",
+            "comparison": "MCP 适用于小规模协作场景；A2A 适用于小规模协作场景；ANP 适用于大规模网络场景。",
+            "cited_chunk_ids": [
+              "hello_ch10_protocols__c0181",
+              "hello_ch10_protocols__c0129"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "hello_ch10_protocols__c0008",
+          "hello_ch10_protocols__c0011",
+          "hello_ch10_protocols__c0088",
+          "hello_ch10_protocols__c0124",
+          "hello_ch10_protocols__c0129",
+          "hello_ch10_protocols__c0181",
+          "hello_ch10_protocols__c0183",
+          "hello_ch10_protocols__c0187"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "hello_ch10_protocols__c0008",
+        "hello_ch10_protocols__c0011",
+        "hello_ch10_protocols__c0088",
+        "hello_ch10_protocols__c0124",
+        "hello_ch10_protocols__c0129",
+        "hello_ch10_protocols__c0181",
+        "hello_ch10_protocols__c0183",
+        "hello_ch10_protocols__c0187"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“MCP 协议设计目标”命中 5 条分块（覆盖 1 份文档，最高相似度 0.657）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“A2A 协议通信问题”命中 5 条分块（覆盖 1 份文档，最高相似度 0.665）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“ANP 协议应用场景”命中 5 条分块（覆盖 1 份文档，最高相似度 0.689）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 8 条（覆盖 1 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_fb86e229e1ad.md（7507 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_fb86e229e1ad.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 82497.91,
+      "prompt_tokens_total": 5243,
+      "completion_tokens_total": 1182,
+      "failure_reason": null
+    },
+    {
+      "index": 11,
+      "id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "query": "根据现代 Transformer 讲义整理复习提纲，重点覆盖旋转位置编码（RoPE）、RMSNorm、SwiGLU 和分组查询注意力（GQA）。",
+      "expect_refusal": false,
+      "task_type": "review_outline",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.6557,
+      "retrieved_doc_ids": [
+        "course_study_guide_llm_core",
+        "happy_ch02_transformer",
+        "happy_ch04_llm",
+        "happy_ch06_training_practice",
+        "happy_ch08_llm_rl",
+        "hello_ch03_llm_basics",
+        "llm_fund_ch04_transformer",
+        "rag_ch01_intro"
+      ],
+      "retrieved_chunk_count": 14,
+      "answer": "### 现代 Transformer 讲义复习提纲\n\n#### 1. 1. 旋转位置编码（RoPE）\n- RoPE 是一种用于注入序列位置信息的方法，适用于无循环结构的 Transformer。\n- 现代大语言模型常采用 RoPE 来提升外推与长上下文建模能力。\n- RoPE 通过旋转操作为模型提供位置信息，使模型能够理解序列的相对位置关系。\n- RoPE 在 Transformer 架构中与注意力机制结合，增强模型对位置信息的感知。\n- **参考来源**：[course_study_guide_llm_core__c0001]\n\n#### 2. 2. RMSNorm\n- RMSNorm 是一种归一化方法，用于稳定训练过程并提升模型性能。\n- 在现代 Transformer 架构中，RMSNorm 通常应用于残差连接前，以减少梯度消失问题。\n- RMSNorm 的公式为：$ \bar{X}^{(ℓ)} = X^{(ℓ)} \text{RMS}(X^{(ℓ)}) + \text{ϵ} \times \text{γ}^{(ℓ)} $。\n- RMSNorm 在 Transformer 的每一层中使用，包括前馈网络（FFN）和注意力模块。\n- RMSNorm 与 LayerNorm 相比，更适用于大语言模型的训练和推理。\n- **参考来源**：[llm_fund_ch04_transformer__c0013]\n\n#### 3. 3. SwiGLU 前馈网络\n- SwiGLU 是一种改进的前馈网络（FFN）结构，使用两个并行投影（gate 和 up）。\n- SwiGLU 的结构包括 gate 投影、up 投影和 down 投影，最终输出结果。\n- SwiGLU 能够提升模型的表达能力，同时减少计算复杂度。\n- SwiGLU 在现代 Transformer 架构中被广泛采用，尤其是在大语言模型中。\n- SwiGLU 与传统的 FFN 相比，具有更高的效率和更好的性能表现。\n- **参考来源**：[llm_fund_ch04_transformer__c0013]\n\n#### 4. 4. 分组查询注意力（GQA）\n- GQA 是一种优化多头注意力（MHA）的机制，通过减少键（K）和值（V）的副本数量来降低计算复杂度。\n- GQA 的实现方式包括将键和值的副本数量减少到一个或多个，从而节省内存和计算资源。\n- GQA 在 KV 缓存上比 MHA 节省 8 倍，同时几乎不损失模型质量。\n- GQA 在现代 Transformer 架构中被广泛采用，以提升模型的推理效率。\n- GQA 适用于大语言模型的训练和推理，尤其在处理长上下文时表现优异。\n- **参考来源**：[llm_fund_ch04_transformer__c0057]",
+      "structured_output": {
+        "title": "现代 Transformer 讲义复习提纲",
+        "sections": [
+          {
+            "heading": "1. 旋转位置编码（RoPE）",
+            "key_points": [
+              "RoPE 是一种用于注入序列位置信息的方法，适用于无循环结构的 Transformer。",
+              "现代大语言模型常采用 RoPE 来提升外推与长上下文建模能力。",
+              "RoPE 通过旋转操作为模型提供位置信息，使模型能够理解序列的相对位置关系。",
+              "RoPE 在 Transformer 架构中与注意力机制结合，增强模型对位置信息的感知。"
+            ],
+            "cited_chunk_ids": [
+              "course_study_guide_llm_core__c0001"
+            ]
+          },
+          {
+            "heading": "2. RMSNorm",
+            "key_points": [
+              "RMSNorm 是一种归一化方法，用于稳定训练过程并提升模型性能。",
+              "在现代 Transformer 架构中，RMSNorm 通常应用于残差连接前，以减少梯度消失问题。",
+              "RMSNorm 的公式为：$ \bar{X}^{(ℓ)} = X^{(ℓ)} \text{RMS}(X^{(ℓ)}) + \text{ϵ} \times \text{γ}^{(ℓ)} $。",
+              "RMSNorm 在 Transformer 的每一层中使用，包括前馈网络（FFN）和注意力模块。",
+              "RMSNorm 与 LayerNorm 相比，更适用于大语言模型的训练和推理。"
+            ],
+            "cited_chunk_ids": [
+              "llm_fund_ch04_transformer__c0013"
+            ]
+          },
+          {
+            "heading": "3. SwiGLU 前馈网络",
+            "key_points": [
+              "SwiGLU 是一种改进的前馈网络（FFN）结构，使用两个并行投影（gate 和 up）。",
+              "SwiGLU 的结构包括 gate 投影、up 投影和 down 投影，最终输出结果。",
+              "SwiGLU 能够提升模型的表达能力，同时减少计算复杂度。",
+              "SwiGLU 在现代 Transformer 架构中被广泛采用，尤其是在大语言模型中。",
+              "SwiGLU 与传统的 FFN 相比，具有更高的效率和更好的性能表现。"
+            ],
+            "cited_chunk_ids": [
+              "llm_fund_ch04_transformer__c0013"
+            ]
+          },
+          {
+            "heading": "4. 分组查询注意力（GQA）",
+            "key_points": [
+              "GQA 是一种优化多头注意力（MHA）的机制，通过减少键（K）和值（V）的副本数量来降低计算复杂度。",
+              "GQA 的实现方式包括将键和值的副本数量减少到一个或多个，从而节省内存和计算资源。",
+              "GQA 在 KV 缓存上比 MHA 节省 8 倍，同时几乎不损失模型质量。",
+              "GQA 在现代 Transformer 架构中被广泛采用，以提升模型的推理效率。",
+              "GQA 适用于大语言模型的训练和推理，尤其在处理长上下文时表现优异。"
+            ],
+            "cited_chunk_ids": [
+              "llm_fund_ch04_transformer__c0057"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "course_study_guide_llm_core__c0001",
+          "llm_fund_ch04_transformer__c0013",
+          "llm_fund_ch04_transformer__c0057"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "course_study_guide_llm_core__c0001",
+        "llm_fund_ch04_transformer__c0013",
+        "llm_fund_ch04_transformer__c0057"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RoPE Transformer”命中 5 条分块（覆盖 4 份文档，最高相似度 0.531）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RMSNorm SwiGLU GQA”命中 5 条分块（覆盖 3 份文档，最高相似度 0.468）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“现代 Transformer 架构”命中 5 条分块（覆盖 4 份文档，最高相似度 0.656）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 3 条（覆盖 2 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_fbde392d3ad5.md（5332 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_fbde392d3ad5.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 88194.54,
+      "prompt_tokens_total": 5033,
+      "completion_tokens_total": 1302,
+      "failure_reason": null
+    },
+    {
+      "index": 12,
+      "id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "query": "根据文本分块讲义整理一份复习提纲，概括为何分块并非越大越好（含 Lost in the Middle 等问题）以及常见基础分块策略。",
+      "expect_refusal": false,
+      "task_type": "review_outline",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 0.5,
+      "keyword_recall_all": 0.5,
+      "top1_score": 0.7666,
+      "retrieved_doc_ids": [
+        "hello_ch08_memory_retrieval",
+        "rag_ch02_text_chunking",
+        "rag_ch03_index_optimization"
+      ],
+      "retrieved_chunk_count": 8,
+      "answer": "### 复习提纲：文本分块原理与策略\n\n#### 1. 一、为何分块并非越大越好\n- 块的大小并非越大越好，过大的块会严重影响RAG系统的性能。\n- 嵌入模型和大语言模型都有上下文窗口限制，过大的块可能导致信息丢失或无法完整处理。\n- 过大的块可能造成“Lost in the Middle”问题，即中间部分信息无法被有效检索或处理。\n- 块过大可能限制LLM在生成答案时参考的信息广度，影响回答质量。\n- 块的大小需要在模型限制和信息完整性之间取得平衡。\n- **参考来源**：[rag_ch02_text_chunking__c0002] [rag_ch02_text_chunking__c0001]\n\n#### 2. 二、常见基础分块策略\n- 基于字符的分块：将文本按字符数切分，适用于通用文本。\n- 基于段落的分块：按段落切分，适合结构化文档。\n- 基于标题的分块：按文档标题或章节分割，增强上下文准确性。\n- 组合分块策略：如先按标题分割，再按字符数进一步切分，以兼顾结构和模型限制。\n- 元数据增强：在分块过程中保留文档结构信息，提升检索和生成效果。\n- 分块工具支持：如ChunkViz可帮助可视化分块逻辑和边界。\n- **参考来源**：[rag_ch02_text_chunking__c0030] [rag_ch02_text_chunking__c0033] [rag_ch02_text_chunking__c0039]",
+      "structured_output": {
+        "title": "复习提纲：文本分块原理与策略",
+        "sections": [
+          {
+            "heading": "一、为何分块并非越大越好",
+            "key_points": [
+              "块的大小并非越大越好，过大的块会严重影响RAG系统的性能。",
+              "嵌入模型和大语言模型都有上下文窗口限制，过大的块可能导致信息丢失或无法完整处理。",
+              "过大的块可能造成“Lost in the Middle”问题，即中间部分信息无法被有效检索或处理。",
+              "块过大可能限制LLM在生成答案时参考的信息广度，影响回答质量。",
+              "块的大小需要在模型限制和信息完整性之间取得平衡。"
+            ],
+            "cited_chunk_ids": [
+              "rag_ch02_text_chunking__c0002",
+              "rag_ch02_text_chunking__c0001"
+            ]
+          },
+          {
+            "heading": "二、常见基础分块策略",
+            "key_points": [
+              "基于字符的分块：将文本按字符数切分，适用于通用文本。",
+              "基于段落的分块：按段落切分，适合结构化文档。",
+              "基于标题的分块：按文档标题或章节分割，增强上下文准确性。",
+              "组合分块策略：如先按标题分割，再按字符数进一步切分，以兼顾结构和模型限制。",
+              "元数据增强：在分块过程中保留文档结构信息，提升检索和生成效果。",
+              "分块工具支持：如ChunkViz可帮助可视化分块逻辑和边界。"
+            ],
+            "cited_chunk_ids": [
+              "rag_ch02_text_chunking__c0030",
+              "rag_ch02_text_chunking__c0033",
+              "rag_ch02_text_chunking__c0039"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "rag_ch02_text_chunking__c0002",
+          "rag_ch02_text_chunking__c0001",
+          "rag_ch02_text_chunking__c0030",
+          "rag_ch02_text_chunking__c0033",
+          "rag_ch02_text_chunking__c0039"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "rag_ch02_text_chunking__c0002",
+        "rag_ch02_text_chunking__c0001",
+        "rag_ch02_text_chunking__c0030",
+        "rag_ch02_text_chunking__c0033",
+        "rag_ch02_text_chunking__c0039"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 0.5,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“文本分块原理”命中 5 条分块（覆盖 2 份文档，最高相似度 0.767）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“分块过大问题”命中 5 条分块（覆盖 2 份文档，最高相似度 0.582）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“常见分块策略”命中 5 条分块（覆盖 2 份文档，最高相似度 0.623）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 5 条（覆盖 1 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_9a256b03962d.md（5959 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_9a256b03962d.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 66966.38,
+      "prompt_tokens_total": 4842,
+      "completion_tokens_total": 882,
+      "failure_reason": null
+    },
+    {
+      "index": 13,
+      "id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "query": "整理智能体三种经典范式（ReAct、Plan-and-Solve、Reflection）的复习提纲，简述各自核心流程与适用场景。",
+      "expect_refusal": false,
+      "task_type": "review_outline",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 0.5,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.726,
+      "retrieved_doc_ids": [
+        "course_study_guide_llm_core",
+        "hello_ch01_intro_agents",
+        "hello_ch04_agent_paradigms",
+        "hello_ch09_context_engineering",
+        "hello_ch10_protocols"
+      ],
+      "retrieved_chunk_count": 15,
+      "answer": "### 智能体三种经典范式复习提纲\n\n#### 1. ReAct 范式\n- ReAct 是由 Shunyu Yao 于 2022 年提出，核心思想是将推理（Reasoning）与行动（Acting）显式地结合，形成‘思考-行动-观察’的循环。\n- ReAct 通过正则表达式解析大语言模型的输出，如 `Thought` 和 `Action`。\n- ReAct 适用于需要逐步推理并执行具体操作的场景，如智能家居控制助手。\n- ReAct 智能体可以独立完成任务，如搜索新闻并计算市值总和。\n- **参考来源**：[hello_ch04_agent_paradigms__c0012] [hello_ch10_protocols__c0001] [course_study_guide_llm_core__c0004]\n\n#### 2. Plan-and-Solve 范式\n- Plan-and-Solve 由 Lei Wang 于 2023 年提出，核心动机是解决思维链在处理复杂问题时容易偏离轨道的问题。\n- 该范式将流程解耦为两个核心阶段：规划阶段和执行阶段。\n- 规划阶段通过 `Planner` 将复杂任务分解为结构化的步骤列表。\n- 执行阶段通过 `Executor` 严格按照计划执行，确保信息正确传递。\n- Plan-and-Solve 适用于需要分步执行复杂任务的场景，如数学问题求解。\n- **参考来源**：[hello_ch04_agent_paradigms__c0061] [hello_ch04_agent_paradigms__c0084]\n\n#### 3. Reflection 范式\n- Reflection 机制的核心思想是为智能体引入事后（post-hoc）的自我校正循环，使其能够审视自己的工作并进行迭代优化。\n- Reflection 适用于需要对已有结果进行反思和修正的场景，如复杂决策或长期任务。\n- Reflection 可以与 ReAct 或 Plan-and-Solve 范式结合使用，形成混合范式架构。\n- **参考来源**：[hello_ch04_agent_paradigms__c0085] [course_study_guide_llm_core__c0004]",
+      "structured_output": {
+        "title": "智能体三种经典范式复习提纲",
+        "sections": [
+          {
+            "heading": "ReAct 范式",
+            "key_points": [
+              "ReAct 是由 Shunyu Yao 于 2022 年提出，核心思想是将推理（Reasoning）与行动（Acting）显式地结合，形成‘思考-行动-观察’的循环。",
+              "ReAct 通过正则表达式解析大语言模型的输出，如 `Thought` 和 `Action`。",
+              "ReAct 适用于需要逐步推理并执行具体操作的场景，如智能家居控制助手。",
+              "ReAct 智能体可以独立完成任务，如搜索新闻并计算市值总和。"
+            ],
+            "cited_chunk_ids": [
+              "hello_ch04_agent_paradigms__c0012",
+              "hello_ch10_protocols__c0001",
+              "course_study_guide_llm_core__c0004"
+            ]
+          },
+          {
+            "heading": "Plan-and-Solve 范式",
+            "key_points": [
+              "Plan-and-Solve 由 Lei Wang 于 2023 年提出，核心动机是解决思维链在处理复杂问题时容易偏离轨道的问题。",
+              "该范式将流程解耦为两个核心阶段：规划阶段和执行阶段。",
+              "规划阶段通过 `Planner` 将复杂任务分解为结构化的步骤列表。",
+              "执行阶段通过 `Executor` 严格按照计划执行，确保信息正确传递。",
+              "Plan-and-Solve 适用于需要分步执行复杂任务的场景，如数学问题求解。"
+            ],
+            "cited_chunk_ids": [
+              "hello_ch04_agent_paradigms__c0061",
+              "hello_ch04_agent_paradigms__c0084"
+            ]
+          },
+          {
+            "heading": "Reflection 范式",
+            "key_points": [
+              "Reflection 机制的核心思想是为智能体引入事后（post-hoc）的自我校正循环，使其能够审视自己的工作并进行迭代优化。",
+              "Reflection 适用于需要对已有结果进行反思和修正的场景，如复杂决策或长期任务。",
+              "Reflection 可以与 ReAct 或 Plan-and-Solve 范式结合使用，形成混合范式架构。"
+            ],
+            "cited_chunk_ids": [
+              "hello_ch04_agent_paradigms__c0085",
+              "course_study_guide_llm_core__c0004"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "hello_ch04_agent_paradigms__c0012",
+          "hello_ch04_agent_paradigms__c0061",
+          "hello_ch04_agent_paradigms__c0084",
+          "hello_ch04_agent_paradigms__c0085",
+          "course_study_guide_llm_core__c0004",
+          "hello_ch10_protocols__c0001"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "hello_ch04_agent_paradigms__c0012",
+        "hello_ch04_agent_paradigms__c0061",
+        "hello_ch04_agent_paradigms__c0084",
+        "hello_ch04_agent_paradigms__c0085",
+        "course_study_guide_llm_core__c0004",
+        "hello_ch10_protocols__c0001"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“ReAct 智能体范式”命中 5 条分块（覆盖 3 份文档，最高相似度 0.692）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“Plan-and-Solve 流程”命中 5 条分块（覆盖 1 份文档，最高相似度 0.726）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“Reflection 智能体适用场景”命中 5 条分块（覆盖 4 份文档，最高相似度 0.589）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 6 条（覆盖 3 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_b6c005783a24.md（6824 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_b6c005783a24.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 82127.0,
+      "prompt_tokens_total": 5077,
+      "completion_tokens_total": 1160,
+      "failure_reason": null
+    },
+    {
+      "index": 14,
+      "id": "dev_14_outline_context_engineering",
+      "category": "review_outline",
+      "query": "根据上下文工程讲义整理复习提纲，说明什么是上下文工程以及 GSSC 流水线的核心阶段。",
+      "expect_refusal": false,
+      "task_type": "review_outline",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.7278,
+      "retrieved_doc_ids": [
+        "hello_ch09_context_engineering",
+        "rag_ch02_text_chunking",
+        "rag_ch07_agentic_rag"
+      ],
+      "retrieved_chunk_count": 14,
+      "answer": "### 上下文工程与 GSSC 流水线复习提纲\n\n#### 1. 1. 上下文工程概述\n- 上下文工程是从提示工程演进而来，核心是管理有限的注意力预算。\n- 上下文腐蚀是指长上下文带来的性能下降，需认识到上下文是稀缺资源。\n- 三大策略包括压缩整合、结构化笔记、子代理架构。\n- **参考来源**：[hello_ch09_context_engineering__c0193]\n\n#### 2. 2. GSSC 流水线的核心阶段\n- GSSC 流水线由四个阶段组成：Gather（多源信息汇集）、Select（选择相关信息）、Structure（结构化组织）、Compress（压缩整合）。\n- Gather 阶段的关键在于容错性和灵活性，从多个来源汇集候选信息。\n- Compress 阶段使用 LLM 进行智能摘要，但截断或滑动窗口策略在某些场景下更合适。\n- GSSC 流水线的每个阶段对最终智能体表现有重要影响，如 Select 阶段选择不相关信息或 Compress 阶段过度压缩可能导致信息丢失。\n- **参考来源**：[hello_ch09_context_engineering__c0032] [hello_ch09_context_engineering__c0197]",
+      "structured_output": {
+        "title": "上下文工程与 GSSC 流水线复习提纲",
+        "sections": [
+          {
+            "heading": "1. 上下文工程概述",
+            "key_points": [
+              "上下文工程是从提示工程演进而来，核心是管理有限的注意力预算。",
+              "上下文腐蚀是指长上下文带来的性能下降，需认识到上下文是稀缺资源。",
+              "三大策略包括压缩整合、结构化笔记、子代理架构。"
+            ],
+            "cited_chunk_ids": [
+              "hello_ch09_context_engineering__c0193"
+            ]
+          },
+          {
+            "heading": "2. GSSC 流水线的核心阶段",
+            "key_points": [
+              "GSSC 流水线由四个阶段组成：Gather（多源信息汇集）、Select（选择相关信息）、Structure（结构化组织）、Compress（压缩整合）。",
+              "Gather 阶段的关键在于容错性和灵活性，从多个来源汇集候选信息。",
+              "Compress 阶段使用 LLM 进行智能摘要，但截断或滑动窗口策略在某些场景下更合适。",
+              "GSSC 流水线的每个阶段对最终智能体表现有重要影响，如 Select 阶段选择不相关信息或 Compress 阶段过度压缩可能导致信息丢失。"
+            ],
+            "cited_chunk_ids": [
+              "hello_ch09_context_engineering__c0032",
+              "hello_ch09_context_engineering__c0197"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "hello_ch09_context_engineering__c0193",
+          "hello_ch09_context_engineering__c0032",
+          "hello_ch09_context_engineering__c0197"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "hello_ch09_context_engineering__c0193",
+        "hello_ch09_context_engineering__c0032",
+        "hello_ch09_context_engineering__c0197"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“上下文工程定义”命中 5 条分块（覆盖 1 份文档，最高相似度 0.728）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“GSSC流水线阶段”命中 5 条分块（覆盖 2 份文档，最高相似度 0.653）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RAG与Agent应用”命中 5 条分块（覆盖 1 份文档，最高相似度 0.640）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 3 条（覆盖 1 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_4aaba0bea7ba.md（4174 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_4aaba0bea7ba.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 61490.51,
+      "prompt_tokens_total": 4862,
+      "completion_tokens_total": 782,
+      "failure_reason": null
+    },
+    {
+      "index": 15,
+      "id": "dev_15_outline_llm_eval_challenges",
+      "category": "review_outline",
+      "query": "依据大模型评估讲义，整理一份关于评估挑战的复习提纲，重点包括数据污染（Data Contamination）、刷榜与基准饱和。",
+      "expect_refusal": false,
+      "task_type": "review_outline",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.7177,
+      "retrieved_doc_ids": [
+        "happy_ch07_llm_applications",
+        "hello_ch12_agent_evaluation",
+        "llm_fund_ch13_evaluation"
+      ],
+      "retrieved_chunk_count": 15,
+      "answer": "### 大模型评估挑战复习提纲\n\n#### 1. 1. 数据污染（Data Contamination）\n- 数据污染是指评估数据在训练过程中被模型‘见过’，导致模型记住答案而非掌握能力。\n- 污染来源包括 Common Crawl、GitHub 上的 benchmark 数据集以及开发者有意混入训练集的评测数据。\n- 数据污染使评估结果失效，高分可能仅反映记忆力而非推理能力。\n- 验证数据污染的方法包括检查模型在 MMLU 等基准上的异常高分，并通过数据溯源确认是否训练数据包含评测数据。\n- **参考来源**：[llm_fund_ch13_evaluation__c0031] [llm_fund_ch13_evaluation__c0041]\n\n#### 2. 2. 基准饱和（Benchmark Saturation）\n- 基准饱和是指模型在某个基准上的分数接近满分（通常 > 95%），导致该基准失去区分能力。\n- 典型案例包括 HellaSwag、GSM8K 和 MMLU 等基准，随着模型发展，分数迅速提升。\n- 基准饱和迫使社区不断开发更难的基准，形成‘军备竞赛’。\n- 解决方法包括设计更复杂的基准，或结合多维度评估指标。\n- **参考来源**：[llm_fund_ch13_evaluation__c0035] [llm_fund_ch13_evaluation__c0039]\n\n#### 3. 3. 刷榜（Benchmark Gaming）\n- 刷榜指通过特定策略或数据污染手段在评测中获得高分，而非真实能力体现。\n- 刷榜导致排名解读复杂化，需结合多维度评估方法进行验证。\n- 刷榜行为可能掩盖模型实际能力，需通过多基准、多方法交叉验证。\n- **参考来源**：[llm_fund_ch13_evaluation__c0039]\n\n#### 4. 4. 评估设计与挑战应对\n- 评估设计需结合多种 benchmark，如 MMLU、GSM8K、HumanEval 等，并采用 zero-shot、few-shot 或 CoT 方法。\n- 不能仅依赖 PPL（困惑度）评估模型，需结合任务准确性、推理能力等多维度指标。\n- 公平比较模型需考虑不同推理方式（如 CoT）的影响，设计合理的评估框架。\n- 评估需关注模型的泛化能力、资源消耗及实际应用场景。\n- **参考来源**：[llm_fund_ch13_evaluation__c0041] [happy_ch07_llm_applications__c0006]",
+      "structured_output": {
+        "title": "大模型评估挑战复习提纲",
+        "sections": [
+          {
+            "heading": "1. 数据污染（Data Contamination）",
+            "key_points": [
+              "数据污染是指评估数据在训练过程中被模型‘见过’，导致模型记住答案而非掌握能力。",
+              "污染来源包括 Common Crawl、GitHub 上的 benchmark 数据集以及开发者有意混入训练集的评测数据。",
+              "数据污染使评估结果失效，高分可能仅反映记忆力而非推理能力。",
+              "验证数据污染的方法包括检查模型在 MMLU 等基准上的异常高分，并通过数据溯源确认是否训练数据包含评测数据。"
+            ],
+            "cited_chunk_ids": [
+              "llm_fund_ch13_evaluation__c0031",
+              "llm_fund_ch13_evaluation__c0041"
+            ]
+          },
+          {
+            "heading": "2. 基准饱和（Benchmark Saturation）",
+            "key_points": [
+              "基准饱和是指模型在某个基准上的分数接近满分（通常 > 95%），导致该基准失去区分能力。",
+              "典型案例包括 HellaSwag、GSM8K 和 MMLU 等基准，随着模型发展，分数迅速提升。",
+              "基准饱和迫使社区不断开发更难的基准，形成‘军备竞赛’。",
+              "解决方法包括设计更复杂的基准，或结合多维度评估指标。"
+            ],
+            "cited_chunk_ids": [
+              "llm_fund_ch13_evaluation__c0035",
+              "llm_fund_ch13_evaluation__c0039"
+            ]
+          },
+          {
+            "heading": "3. 刷榜（Benchmark Gaming）",
+            "key_points": [
+              "刷榜指通过特定策略或数据污染手段在评测中获得高分，而非真实能力体现。",
+              "刷榜导致排名解读复杂化，需结合多维度评估方法进行验证。",
+              "刷榜行为可能掩盖模型实际能力，需通过多基准、多方法交叉验证。"
+            ],
+            "cited_chunk_ids": [
+              "llm_fund_ch13_evaluation__c0039"
+            ]
+          },
+          {
+            "heading": "4. 评估设计与挑战应对",
+            "key_points": [
+              "评估设计需结合多种 benchmark，如 MMLU、GSM8K、HumanEval 等，并采用 zero-shot、few-shot 或 CoT 方法。",
+              "不能仅依赖 PPL（困惑度）评估模型，需结合任务准确性、推理能力等多维度指标。",
+              "公平比较模型需考虑不同推理方式（如 CoT）的影响，设计合理的评估框架。",
+              "评估需关注模型的泛化能力、资源消耗及实际应用场景。"
+            ],
+            "cited_chunk_ids": [
+              "llm_fund_ch13_evaluation__c0041",
+              "happy_ch07_llm_applications__c0006"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "llm_fund_ch13_evaluation__c0031",
+          "llm_fund_ch13_evaluation__c0035",
+          "llm_fund_ch13_evaluation__c0039",
+          "llm_fund_ch13_evaluation__c0041",
+          "happy_ch07_llm_applications__c0006"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "llm_fund_ch13_evaluation__c0031",
+        "llm_fund_ch13_evaluation__c0035",
+        "llm_fund_ch13_evaluation__c0039",
+        "llm_fund_ch13_evaluation__c0041",
+        "happy_ch07_llm_applications__c0006"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“数据污染评估挑战”命中 5 条分块（覆盖 2 份文档，最高相似度 0.676）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“刷榜与基准饱和”命中 5 条分块（覆盖 1 份文档，最高相似度 0.718）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“大模型评估挑战”命中 5 条分块（覆盖 1 份文档，最高相似度 0.697）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 5 条（覆盖 2 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_7a19f5650ce6.md（6619 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_7a19f5650ce6.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 82232.15,
+      "prompt_tokens_total": 5250,
+      "completion_tokens_total": 1127,
+      "failure_reason": null
+    },
+    {
+      "index": 16,
+      "id": "dev_16_quiz_attention",
+      "category": "quiz_generation",
+      "query": "根据注意力机制相关讲义编写 3 道概念练习题（涵盖缩放点积、掩码自注意力、多头注意力），每题给出题干、正确答案和简短解析并标注引用。",
+      "expect_refusal": false,
+      "task_type": "quiz_generation",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 0.5,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.7373,
+      "retrieved_doc_ids": [
+        "course_study_guide_llm_core",
+        "happy_ch02_transformer",
+        "happy_ch03_plm",
+        "hello_ch03_llm_basics",
+        "llm_fund_ch04_transformer",
+        "llm_fund_ch06_inference"
+      ],
+      "retrieved_chunk_count": 15,
+      "answer": "### 注意力机制概念练习题\n\n#### 第 1 题\n- **题干**：缩放点积注意力机制中，为何需要对点积结果进行缩放？\n- **答案**：为了防止点积结果过大导致 softmax 函数的梯度消失问题。\n- **解析**：缩放点积注意力通过除以 $ d_k $ 的平方根来降低点积结果的数值范围，使得 softmax 函数的输出更稳定。\n- **参考来源**：[llm_fund_ch04_transformer__c0024]\n\n#### 第 2 题\n- **题干**：掩码自注意力机制的主要作用是什么？\n- **答案**：确保模型在预测时只能使用历史信息，不能看到未来信息。\n- **解析**：掩码自注意力通过遮蔽未来 token 的注意力权重，使模型在处理序列时只能关注到当前及之前的信息。\n- **参考来源**：[happy_ch03_plm__c0068] [hello_ch03_llm_basics__c0059]\n\n#### 第 3 题\n- **题干**：多头注意力机制的核心思想是什么？\n- **答案**：将注意力计算分成多个并行的头，每个头独立计算注意力权重，最后将结果合并。\n- **解析**：多头注意力通过将 Q、K、V 分成 h 个头，分别进行注意力计算，从而捕捉不同子空间的信息，增强模型表达能力。\n- **参考来源**：[hello_ch03_llm_basics__c0038]",
+      "structured_output": {
+        "title": "注意力机制概念练习题",
+        "items": [
+          {
+            "question_number": 1,
+            "question": "缩放点积注意力机制中，为何需要对点积结果进行缩放？",
+            "answer": "为了防止点积结果过大导致 softmax 函数的梯度消失问题。",
+            "explanation": "缩放点积注意力通过除以 $ d_k $ 的平方根来降低点积结果的数值范围，使得 softmax 函数的输出更稳定。",
+            "cited_chunk_ids": [
+              "llm_fund_ch04_transformer__c0024"
+            ]
+          },
+          {
+            "question_number": 2,
+            "question": "掩码自注意力机制的主要作用是什么？",
+            "answer": "确保模型在预测时只能使用历史信息，不能看到未来信息。",
+            "explanation": "掩码自注意力通过遮蔽未来 token 的注意力权重，使模型在处理序列时只能关注到当前及之前的信息。",
+            "cited_chunk_ids": [
+              "happy_ch03_plm__c0068",
+              "hello_ch03_llm_basics__c0059"
+            ]
+          },
+          {
+            "question_number": 3,
+            "question": "多头注意力机制的核心思想是什么？",
+            "answer": "将注意力计算分成多个并行的头，每个头独立计算注意力权重，最后将结果合并。",
+            "explanation": "多头注意力通过将 Q、K、V 分成 h 个头，分别进行注意力计算，从而捕捉不同子空间的信息，增强模型表达能力。",
+            "cited_chunk_ids": [
+              "hello_ch03_llm_basics__c0038"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "llm_fund_ch04_transformer__c0024",
+          "happy_ch03_plm__c0068",
+          "hello_ch03_llm_basics__c0038",
+          "hello_ch03_llm_basics__c0059"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "llm_fund_ch04_transformer__c0024",
+        "happy_ch03_plm__c0068",
+        "hello_ch03_llm_basics__c0038",
+        "hello_ch03_llm_basics__c0059"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“缩放点积注意力”命中 5 条分块（覆盖 4 份文档，最高相似度 0.737）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“掩码自注意力机制”命中 5 条分块（覆盖 3 份文档，最高相似度 0.719）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“多头注意力结构”命中 5 条分块（覆盖 2 份文档，最高相似度 0.678）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 4 条（覆盖 3 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_250591a5b74b.md（5423 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_250591a5b74b.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 71434.96,
+      "prompt_tokens_total": 5244,
+      "completion_tokens_total": 923,
+      "failure_reason": null
+    },
+    {
+      "index": 17,
+      "id": "dev_17_quiz_rag_retrieval",
+      "category": "quiz_generation",
+      "query": "根据查询重构与检索进阶讲义，编写 2 道关于查询改写（如 Multi-query 或退步提示）与重排序（如 Cross-Encoder 或 RRF）的练习题，附答案、解析与来源。",
+      "expect_refusal": false,
+      "task_type": "quiz_generation",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 0.5,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.7257,
+      "retrieved_doc_ids": [
+        "happy_ch08_llm_rl",
+        "hello_ch03_llm_basics",
+        "rag_ch03_index_optimization",
+        "rag_ch04_advanced_retrieval",
+        "rag_ch04_hybrid_search",
+        "rag_ch04_query_rewriting"
+      ],
+      "retrieved_chunk_count": 13,
+      "answer": "### 查询改写与重排序练习题\n\n#### 第 1 题\n- **题干**：用户查询为'时间最短的视频'，但现有检索系统无法正确处理。根据提示工程技巧，应如何引导 LLM 生成结构化指令？\n- **答案**：让 LLM 直接构建出查询指令，例如：'请按‘时长’字段进行升序排序，并返回第一条结果'。\n- **解析**：通过提示工程技巧，引导 LLM 分析用户意图并生成结构化指令，使代码能够根据指令执行排序逻辑。\n- **参考来源**：[rag_ch04_query_rewriting__c0002]\n\n#### 第 2 题\n- **题干**：在重排序中，Cross-Encoder 的工作流程包括哪些步骤？\n- **答案**：1. 初步检索召回文档列表；2. 对每篇文档与原始查询配对；3. 发送给 Cross-Encoder 模型进行独立推理；4. 根据相关性分数重新排序文档列表。\n- **解析**：Cross-Encoder 通过将查询和文档拼接后输入模型，独立计算每个查询-文档对的相关性分数，最终根据分数重新排序。\n- **参考来源**：[rag_ch04_advanced_retrieval__c0005]",
+      "structured_output": {
+        "title": "查询改写与重排序练习题",
+        "items": [
+          {
+            "question_number": 1,
+            "question": "用户查询为'时间最短的视频'，但现有检索系统无法正确处理。根据提示工程技巧，应如何引导 LLM 生成结构化指令？",
+            "answer": "让 LLM 直接构建出查询指令，例如：'请按‘时长’字段进行升序排序，并返回第一条结果'。",
+            "explanation": "通过提示工程技巧，引导 LLM 分析用户意图并生成结构化指令，使代码能够根据指令执行排序逻辑。",
+            "cited_chunk_ids": [
+              "rag_ch04_query_rewriting__c0002"
+            ]
+          },
+          {
+            "question_number": 2,
+            "question": "在重排序中，Cross-Encoder 的工作流程包括哪些步骤？",
+            "answer": "1. 初步检索召回文档列表；2. 对每篇文档与原始查询配对；3. 发送给 Cross-Encoder 模型进行独立推理；4. 根据相关性分数重新排序文档列表。",
+            "explanation": "Cross-Encoder 通过将查询和文档拼接后输入模型，独立计算每个查询-文档对的相关性分数，最终根据分数重新排序。",
+            "cited_chunk_ids": [
+              "rag_ch04_advanced_retrieval__c0005"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "rag_ch04_query_rewriting__c0002",
+          "rag_ch04_advanced_retrieval__c0005"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "rag_ch04_query_rewriting__c0002",
+        "rag_ch04_advanced_retrieval__c0005"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“查询重构 Multi-query”命中 5 条分块（覆盖 4 份文档，最高相似度 0.571）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“重排序 Cross-Encoder”命中 5 条分块（覆盖 2 份文档，最高相似度 0.661）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RRF 重排序方法”命中 5 条分块（覆盖 2 份文档，最高相似度 0.726）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 2 条（覆盖 2 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_fe5646c76761.md（4050 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_fe5646c76761.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 65446.95,
+      "prompt_tokens_total": 5441,
+      "completion_tokens_total": 779,
+      "failure_reason": null
+    },
+    {
+      "index": 18,
+      "id": "dev_18_quiz_grpo_rl",
+      "category": "quiz_generation",
+      "query": "根据大模型强化学习讲义，编写 2 道关于 GRPO 算法相对 PPO 改动要点的练习题，给出答案、解析与来源。",
+      "expect_refusal": false,
+      "task_type": "quiz_generation",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.6872,
+      "retrieved_doc_ids": [
+        "happy_ch08_llm_rl",
+        "llm_fund_ch11_alignment"
+      ],
+      "retrieved_chunk_count": 9,
+      "answer": "### GRPO 算法相对 PPO 改动要点练习题\n\n#### 第 1 题\n- **题干**：GRPO 相对于 PPO 的主要改动点是什么？请说明其核心思想。\n- **答案**：GRPO 相对于 PPO 的主要改动点是用组内相对比较替代价值网络估计。其核心思想是通过组内奖励的均值和标准差对奖励进行标准化，从而计算优势值（A_i），以减少价值估计误差对策略更新的影响。\n- **解析**：GRPO 改用组内相对比较，通过计算组内奖励的均值和标准差对奖励进行标准化，从而得到优势值。这种方法避免了使用价值网络带来的显存和训练成本，同时减少了价值估计误差对策略更新的影响。\n- **参考来源**：[happy_ch08_llm_rl__c0009] [llm_fund_ch11_alignment__c0040]\n\n#### 第 2 题\n- **题干**：GRPO 在计算优势值时为何要除以标准差？这可能带来什么问题？\n- **答案**：GRPO 在计算优势值时除以标准差是为了进行标准化，使不同组的奖励具有可比性。但当标准差接近零时，除法可能导致数值溢出或放大噪声。\n- **解析**：GRPO 通过除以标准差进行标准化，使不同组的奖励具有可比性。然而，当标准差接近零时，除法可能导致数值溢出或放大噪声，从而影响优势值的稳定性。\n- **参考来源**：[llm_fund_ch11_alignment__c0064] [llm_fund_ch11_alignment__c0063]",
+      "structured_output": {
+        "title": "GRPO 算法相对 PPO 改动要点练习题",
+        "items": [
+          {
+            "question_number": 1,
+            "question": "GRPO 相对于 PPO 的主要改动点是什么？请说明其核心思想。",
+            "answer": "GRPO 相对于 PPO 的主要改动点是用组内相对比较替代价值网络估计。其核心思想是通过组内奖励的均值和标准差对奖励进行标准化，从而计算优势值（A_i），以减少价值估计误差对策略更新的影响。",
+            "explanation": "GRPO 改用组内相对比较，通过计算组内奖励的均值和标准差对奖励进行标准化，从而得到优势值。这种方法避免了使用价值网络带来的显存和训练成本，同时减少了价值估计误差对策略更新的影响。",
+            "cited_chunk_ids": [
+              "happy_ch08_llm_rl__c0009",
+              "llm_fund_ch11_alignment__c0040"
+            ]
+          },
+          {
+            "question_number": 2,
+            "question": "GRPO 在计算优势值时为何要除以标准差？这可能带来什么问题？",
+            "answer": "GRPO 在计算优势值时除以标准差是为了进行标准化，使不同组的奖励具有可比性。但当标准差接近零时，除法可能导致数值溢出或放大噪声。",
+            "explanation": "GRPO 通过除以标准差进行标准化，使不同组的奖励具有可比性。然而，当标准差接近零时，除法可能导致数值溢出或放大噪声，从而影响优势值的稳定性。",
+            "cited_chunk_ids": [
+              "llm_fund_ch11_alignment__c0064",
+              "llm_fund_ch11_alignment__c0063"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "happy_ch08_llm_rl__c0009",
+          "llm_fund_ch11_alignment__c0040",
+          "llm_fund_ch11_alignment__c0064",
+          "llm_fund_ch11_alignment__c0063"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "happy_ch08_llm_rl__c0009",
+        "llm_fund_ch11_alignment__c0040",
+        "llm_fund_ch11_alignment__c0064",
+        "llm_fund_ch11_alignment__c0063"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“GRPO 算法 PPO 改动”命中 5 条分块（覆盖 2 份文档，最高相似度 0.687）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“GRPO 与 PPO 区别”命中 5 条分块（覆盖 2 份文档，最高相似度 0.678）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“GRPO 算法改进点”命中 5 条分块（覆盖 2 份文档，最高相似度 0.669）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 4 条（覆盖 2 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_9bb82bb4a5d6.md（5142 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_9bb82bb4a5d6.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 74968.67,
+      "prompt_tokens_total": 5582,
+      "completion_tokens_total": 976,
+      "failure_reason": null
+    },
+    {
+      "index": 19,
+      "id": "dev_19_quiz_agent_memory",
+      "category": "quiz_generation",
+      "query": "根据智能体记忆与检索讲义，编写 2 道考察“智能体为何需要记忆系统”及记忆架构组成的练习题，附答案、解析与来源。",
+      "expect_refusal": false,
+      "task_type": "quiz_generation",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.687,
+      "retrieved_doc_ids": [
+        "hello_ch08_memory_retrieval",
+        "rag_ch07_agentic_rag"
+      ],
+      "retrieved_chunk_count": 13,
+      "answer": "### 智能体记忆系统与架构组成练习题\n\n#### 第 1 题\n- **题干**：智能体为何需要记忆系统？请结合课程资料说明。\n- **答案**：智能体需要记忆系统以解决两个根本性局限：对话状态的遗忘和内置知识的局限。记忆系统能够存储交互信息，使智能体在连续对话或复杂任务中保持上下文，同时通过长期存储抽象知识，形成知识体系并进行关联推理。\n- **解析**：根据课程资料，智能体需要记忆系统是因为其面临对话状态的遗忘和内置知识的局限。记忆系统能够存储交互信息，使智能体在连续对话或复杂任务中保持上下文，同时通过长期存储抽象知识，形成知识体系并进行关联推理。\n- **参考来源**：[hello_ch08_memory_retrieval__c0003] [hello_ch08_memory_retrieval__c0030]\n\n#### 第 2 题\n- **题干**：智能体的记忆系统采用了怎样的架构设计？请简要说明。\n- **答案**：智能体的记忆系统采用了四层架构设计，包括工作记忆、情景记忆、语义记忆和感知记忆。其中，工作记忆用于短期存储交互信息，情景记忆用于长期存储具体事件，语义记忆用于存储抽象知识，感知记忆用于处理多模态信息。\n- **解析**：根据课程资料，智能体的记忆系统采用了四层架构设计，包括工作记忆、情景记忆、语义记忆和感知记忆。这四层分别用于短期存储交互信息、长期存储具体事件、存储抽象知识以及处理多模态信息。\n- **参考来源**：[hello_ch08_memory_retrieval__c0008] [hello_ch08_memory_retrieval__c0030]",
+      "structured_output": {
+        "title": "智能体记忆系统与架构组成练习题",
+        "items": [
+          {
+            "question_number": 1,
+            "question": "智能体为何需要记忆系统？请结合课程资料说明。",
+            "answer": "智能体需要记忆系统以解决两个根本性局限：对话状态的遗忘和内置知识的局限。记忆系统能够存储交互信息，使智能体在连续对话或复杂任务中保持上下文，同时通过长期存储抽象知识，形成知识体系并进行关联推理。",
+            "explanation": "根据课程资料，智能体需要记忆系统是因为其面临对话状态的遗忘和内置知识的局限。记忆系统能够存储交互信息，使智能体在连续对话或复杂任务中保持上下文，同时通过长期存储抽象知识，形成知识体系并进行关联推理。",
+            "cited_chunk_ids": [
+              "hello_ch08_memory_retrieval__c0003",
+              "hello_ch08_memory_retrieval__c0030"
+            ]
+          },
+          {
+            "question_number": 2,
+            "question": "智能体的记忆系统采用了怎样的架构设计？请简要说明。",
+            "answer": "智能体的记忆系统采用了四层架构设计，包括工作记忆、情景记忆、语义记忆和感知记忆。其中，工作记忆用于短期存储交互信息，情景记忆用于长期存储具体事件，语义记忆用于存储抽象知识，感知记忆用于处理多模态信息。",
+            "explanation": "根据课程资料，智能体的记忆系统采用了四层架构设计，包括工作记忆、情景记忆、语义记忆和感知记忆。这四层分别用于短期存储交互信息、长期存储具体事件、存储抽象知识以及处理多模态信息。",
+            "cited_chunk_ids": [
+              "hello_ch08_memory_retrieval__c0008",
+              "hello_ch08_memory_retrieval__c0030"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "hello_ch08_memory_retrieval__c0003",
+          "hello_ch08_memory_retrieval__c0008",
+          "hello_ch08_memory_retrieval__c0030"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "hello_ch08_memory_retrieval__c0003",
+        "hello_ch08_memory_retrieval__c0008",
+        "hello_ch08_memory_retrieval__c0030"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“智能体记忆系统作用”命中 5 条分块（覆盖 1 份文档，最高相似度 0.687）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“记忆架构组成”命中 5 条分块（覆盖 1 份文档，最高相似度 0.683）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RAG与Agent记忆设计”命中 5 条分块（覆盖 2 份文档，最高相似度 0.672）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 3 条（覆盖 1 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_b947e99b202f.md（5504 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_b947e99b202f.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 67234.32,
+      "prompt_tokens_total": 5014,
+      "completion_tokens_total": 880,
+      "failure_reason": null
+    },
+    {
+      "index": 20,
+      "id": "dev_20_quiz_eval_metrics",
+      "category": "quiz_generation",
+      "query": "根据大模型评估讲义，编写 2 道关于困惑度（Perplexity）、pass@k 或 Chatbot Arena ELO 评分的练习题，每题含答案、解析与来源。",
+      "expect_refusal": false,
+      "task_type": "quiz_generation",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.6255,
+      "retrieved_doc_ids": [
+        "happy_ch04_llm",
+        "happy_ch08_llm_rl",
+        "llm_fund_ch13_evaluation",
+        "rag_ch06_evaluation"
+      ],
+      "retrieved_chunk_count": 15,
+      "answer": "### 困惑度与 pass@k 练习题\n\n#### 第 1 题\n- **题干**：某模型在一道 HumanEval 题上采样 n = 20 次，其中 c = 4 次通过测试。计算 pass@1 和 pass@5 的值。\n- **答案**：pass@1 = 0.20，pass@5 ≈ 0.718\n- **解析**：根据 pass@k 的定义，pass@1 表示模型在第一次尝试中通过测试的概率，而 pass@5 表示在五次尝试中至少有一次通过的概率。计算公式为 pass@k = 1 - (C(n - c, k) / C(n, k))。\n- **参考来源**：[llm_fund_ch13_evaluation__c0017]\n\n#### 第 2 题\n- **题干**：在 Chatbot Arena 的 ELO 评分系统中，若模型 A 的当前评分 RA = 1200，模型 B 的当前评分 RB = 1300，K = 32，且用户选择模型 A 胜出，计算模型 A 的新评分 R′A。\n- **答案**：R′A = 1200 + 32 × (1 - (11 + 10 × (1300 - 1200)/400))\n- **解析**：ELO 评分系统根据模型当前评分和胜负结果更新评分。公式为 R′A = RA + K × (SA - EA)，其中 EA = 11 + 10 × (RB - RA)/400。\n- **参考来源**：[llm_fund_ch13_evaluation__c0028]",
+      "structured_output": {
+        "title": "困惑度与 pass@k 练习题",
+        "items": [
+          {
+            "question_number": 1,
+            "question": "某模型在一道 HumanEval 题上采样 n = 20 次，其中 c = 4 次通过测试。计算 pass@1 和 pass@5 的值。",
+            "answer": "pass@1 = 0.20，pass@5 ≈ 0.718",
+            "explanation": "根据 pass@k 的定义，pass@1 表示模型在第一次尝试中通过测试的概率，而 pass@5 表示在五次尝试中至少有一次通过的概率。计算公式为 pass@k = 1 - (C(n - c, k) / C(n, k))。",
+            "cited_chunk_ids": [
+              "llm_fund_ch13_evaluation__c0017"
+            ]
+          },
+          {
+            "question_number": 2,
+            "question": "在 Chatbot Arena 的 ELO 评分系统中，若模型 A 的当前评分 RA = 1200，模型 B 的当前评分 RB = 1300，K = 32，且用户选择模型 A 胜出，计算模型 A 的新评分 R′A。",
+            "answer": "R′A = 1200 + 32 × (1 - (11 + 10 × (1300 - 1200)/400))",
+            "explanation": "ELO 评分系统根据模型当前评分和胜负结果更新评分。公式为 R′A = RA + K × (SA - EA)，其中 EA = 11 + 10 × (RB - RA)/400。",
+            "cited_chunk_ids": [
+              "llm_fund_ch13_evaluation__c0028"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "llm_fund_ch13_evaluation__c0017",
+          "llm_fund_ch13_evaluation__c0028"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "llm_fund_ch13_evaluation__c0017",
+        "llm_fund_ch13_evaluation__c0028"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“困惑度评估方法”命中 5 条分块（覆盖 2 份文档，最高相似度 0.590）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“pass@k指标定义”命中 5 条分块（覆盖 4 份文档，最高相似度 0.617）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“Chatbot Arena ELO评分”命中 5 条分块（覆盖 2 份文档，最高相似度 0.625）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 2 条（覆盖 1 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_58d5f5f1e869.md（3502 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_58d5f5f1e869.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 75800.28,
+      "prompt_tokens_total": 5753,
+      "completion_tokens_total": 961,
+      "failure_reason": null
+    },
+    {
+      "index": 21,
+      "id": "dev_21_plan_2day_transformer",
+      "category": "constrained_plan",
+      "query": "依据 Transformer 架构与预训练语言模型讲义，制定一份 2 天复习计划，每天必须包含学习主题与自测任务，并标注对应来源。",
+      "expect_refusal": false,
+      "task_type": "constrained_plan",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 0.6666666666666666,
+      "doc_recall_all": 0.6666666666666666,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.6837,
+      "retrieved_doc_ids": [
+        "happy_ch02_transformer",
+        "happy_ch03_plm",
+        "happy_ch04_llm",
+        "happy_ch06_training_practice",
+        "hello_ch03_llm_basics",
+        "rag_ch07_agentic_rag"
+      ],
+      "retrieved_chunk_count": 15,
+      "answer": "### Transformer 架构与预训练语言模型 2 天复习计划\n\n#### 第1天：Transformer 架构与基础语言模型\n- **学习要点**：\n  - 理解 Transformer 的 Encoder 和 Decoder 结构\n  - 掌握 Attention 机制在 Transformer 中的作用\n  - 了解 Decoder-Only 架构的演变与 LLaMA 系列模型\n- **自测任务**：\n  - 简述 Transformer 的 Encoder 和 Decoder 的主要功能\n  - 对比传统语言模型与大语言模型（LLM）的差异\n  - 列举 LLaMA 系列模型的演进过程\n- **参考来源**：[happy_ch02_transformer__c0062] [hello_ch03_llm_basics__c0055] [happy_ch03_plm__c0082]\n\n#### 第2天：预训练语言模型与训练实践\n- **学习要点**：\n  - 掌握预训练语言模型的训练任务（如 MLM、NSP）\n  - 理解大规模预训练数据的来源与要求\n  - 了解大语言模型的训练流程与框架（如 Hugging Face Transformers）\n- **自测任务**：\n  - 解释 MLM 和 NSP 预训练任务的原理\n  - 说明为什么大规模语料是预训练语言模型的关键\n  - 描述 Hugging Face Transformers 框架的作用\n- **参考来源**：[happy_ch03_plm__c0017] [happy_ch06_training_practice__c0002] [happy_ch04_llm__c0003]",
+      "structured_output": {
+        "title": "Transformer 架构与预训练语言模型 2 天复习计划",
+        "days": [
+          {
+            "day": 1,
+            "topic": "Transformer 架构与基础语言模型",
+            "study_points": [
+              "理解 Transformer 的 Encoder 和 Decoder 结构",
+              "掌握 Attention 机制在 Transformer 中的作用",
+              "了解 Decoder-Only 架构的演变与 LLaMA 系列模型"
+            ],
+            "self_check_tasks": [
+              "简述 Transformer 的 Encoder 和 Decoder 的主要功能",
+              "对比传统语言模型与大语言模型（LLM）的差异",
+              "列举 LLaMA 系列模型的演进过程"
+            ],
+            "cited_chunk_ids": [
+              "happy_ch02_transformer__c0062",
+              "hello_ch03_llm_basics__c0055",
+              "happy_ch03_plm__c0082"
+            ]
+          },
+          {
+            "day": 2,
+            "topic": "预训练语言模型与训练实践",
+            "study_points": [
+              "掌握预训练语言模型的训练任务（如 MLM、NSP）",
+              "理解大规模预训练数据的来源与要求",
+              "了解大语言模型的训练流程与框架（如 Hugging Face Transformers）"
+            ],
+            "self_check_tasks": [
+              "解释 MLM 和 NSP 预训练任务的原理",
+              "说明为什么大规模语料是预训练语言模型的关键",
+              "描述 Hugging Face Transformers 框架的作用"
+            ],
+            "cited_chunk_ids": [
+              "happy_ch03_plm__c0017",
+              "happy_ch06_training_practice__c0002",
+              "happy_ch04_llm__c0003"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "happy_ch02_transformer__c0062",
+          "hello_ch03_llm_basics__c0055",
+          "happy_ch03_plm__c0082",
+          "happy_ch03_plm__c0017",
+          "happy_ch06_training_practice__c0002",
+          "happy_ch04_llm__c0003"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "happy_ch02_transformer__c0062",
+        "hello_ch03_llm_basics__c0055",
+        "happy_ch03_plm__c0082",
+        "happy_ch03_plm__c0017",
+        "happy_ch06_training_practice__c0002",
+        "happy_ch04_llm__c0003"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“Transformer架构”命中 5 条分块（覆盖 4 份文档，最高相似度 0.684）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“预训练语言模型”命中 5 条分块（覆盖 2 份文档，最高相似度 0.669）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RAG与Agent”命中 5 条分块（覆盖 1 份文档，最高相似度 0.647）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 6 条（覆盖 5 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_4a33470d9967.md（6289 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_4a33470d9967.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 71262.93,
+      "prompt_tokens_total": 4768,
+      "completion_tokens_total": 992,
+      "failure_reason": null
+    },
+    {
+      "index": 22,
+      "id": "dev_22_plan_3day_rag",
+      "category": "constrained_plan",
+      "query": "根据 RAG 系列讲义制定一份 3 天复习计划：第1天聚焦数据加载与分块，第2天聚焦向量嵌入与混合检索，第3天聚焦 RAG 评估与 Agentic RAG，每天附自测要点与来源。",
+      "expect_refusal": false,
+      "task_type": "constrained_plan",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 0.5,
+      "doc_recall_all": 0.5,
+      "keyword_recall_at_k": 0.6666666666666666,
+      "keyword_recall_all": 0.6666666666666666,
+      "top1_score": 0.6772,
+      "retrieved_doc_ids": [
+        "happy_ch07_llm_applications",
+        "hello_ch08_memory_retrieval",
+        "rag_ch01_intro",
+        "rag_ch02_data_load",
+        "rag_ch03_vector_embedding",
+        "rag_ch04_hybrid_search",
+        "rag_ch07_agentic_rag"
+      ],
+      "retrieved_chunk_count": 15,
+      "answer": "### RAG 系列 3 天复习计划\n\n#### 第1天：数据加载与分块\n- **学习要点**：\n  - 数据加载器负责将非结构化文档（如PDF、Word等）转换为结构化数据。\n  - 数据加载的三个核心任务：解析文档、抽取元数据、整理为统一数据结构。\n  - 数据加载的质量直接影响后续索引构建和检索效果。\n- **自测任务**：\n  - 列举数据加载器的三个核心任务。\n  - 说明数据加载对RAG系统后续步骤的影响。\n  - 简述数据加载与传统数据工程的相似性。\n- **参考来源**：[rag_ch02_data_load__c0001]\n\n#### 第2天：向量嵌入与混合检索\n- **学习要点**：\n  - 混合检索结合稀疏向量和密集向量，提升检索的精确性和泛化性。\n  - 稀疏向量擅长关键词匹配，密集向量擅长语义理解。\n  - 混合检索通过结合多种搜索算法（如稀疏与密集检索）提升召回率。\n  - 嵌入技术需具备领域自适应、多粒度与多模态支持，以适应RAG需求。\n- **自测任务**：\n  - 解释稀疏向量和密集向量在混合检索中的作用。\n  - 列举混合检索的主要目标。\n  - 说明嵌入技术对RAG系统的重要性。\n- **参考来源**：[rag_ch04_hybrid_search__c0000] [rag_ch04_hybrid_search__c0009] [rag_ch03_vector_embedding__c0009]\n\n#### 第3天：RAG评估与Agentic RAG\n- **学习要点**：\n  - RAG系统通过检索与生成结合，缓解大语言模型的幻觉问题。\n  - Agentic RAG具备自主决策能力，包括查询规划、检索决策、质量自评和迭代改写。\n  - Agentic RAG通过动态推理和多轮迭代提升答案质量。\n  - RAG评估体系需关注检索质量、生成准确性和系统效率。\n- **自测任务**：\n  - 简述RAG系统如何缓解大语言模型的幻觉问题。\n  - 列举Agentic RAG的四个核心能力。\n  - 说明Agentic RAG与传统RAG的区别。\n- **参考来源**：[happy_ch07_llm_applications__c0014] [rag_ch07_agentic_rag__c0004]",
+      "structured_output": {
+        "title": "RAG 系列 3 天复习计划",
+        "days": [
+          {
+            "day": 1,
+            "topic": "数据加载与分块",
+            "study_points": [
+              "数据加载器负责将非结构化文档（如PDF、Word等）转换为结构化数据。",
+              "数据加载的三个核心任务：解析文档、抽取元数据、整理为统一数据结构。",
+              "数据加载的质量直接影响后续索引构建和检索效果。"
+            ],
+            "self_check_tasks": [
+              "列举数据加载器的三个核心任务。",
+              "说明数据加载对RAG系统后续步骤的影响。",
+              "简述数据加载与传统数据工程的相似性。"
+            ],
+            "cited_chunk_ids": [
+              "rag_ch02_data_load__c0001"
+            ]
+          },
+          {
+            "day": 2,
+            "topic": "向量嵌入与混合检索",
+            "study_points": [
+              "混合检索结合稀疏向量和密集向量，提升检索的精确性和泛化性。",
+              "稀疏向量擅长关键词匹配，密集向量擅长语义理解。",
+              "混合检索通过结合多种搜索算法（如稀疏与密集检索）提升召回率。",
+              "嵌入技术需具备领域自适应、多粒度与多模态支持，以适应RAG需求。"
+            ],
+            "self_check_tasks": [
+              "解释稀疏向量和密集向量在混合检索中的作用。",
+              "列举混合检索的主要目标。",
+              "说明嵌入技术对RAG系统的重要性。"
+            ],
+            "cited_chunk_ids": [
+              "rag_ch04_hybrid_search__c0000",
+              "rag_ch04_hybrid_search__c0009",
+              "rag_ch03_vector_embedding__c0009"
+            ]
+          },
+          {
+            "day": 3,
+            "topic": "RAG评估与Agentic RAG",
+            "study_points": [
+              "RAG系统通过检索与生成结合，缓解大语言模型的幻觉问题。",
+              "Agentic RAG具备自主决策能力，包括查询规划、检索决策、质量自评和迭代改写。",
+              "Agentic RAG通过动态推理和多轮迭代提升答案质量。",
+              "RAG评估体系需关注检索质量、生成准确性和系统效率。"
+            ],
+            "self_check_tasks": [
+              "简述RAG系统如何缓解大语言模型的幻觉问题。",
+              "列举Agentic RAG的四个核心能力。",
+              "说明Agentic RAG与传统RAG的区别。"
+            ],
+            "cited_chunk_ids": [
+              "happy_ch07_llm_applications__c0014",
+              "rag_ch07_agentic_rag__c0004"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "rag_ch02_data_load__c0001",
+          "rag_ch04_hybrid_search__c0000",
+          "rag_ch04_hybrid_search__c0009",
+          "rag_ch03_vector_embedding__c0009",
+          "happy_ch07_llm_applications__c0014",
+          "rag_ch07_agentic_rag__c0004"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "rag_ch02_data_load__c0001",
+        "rag_ch04_hybrid_search__c0000",
+        "rag_ch04_hybrid_search__c0009",
+        "rag_ch03_vector_embedding__c0009",
+        "happy_ch07_llm_applications__c0014",
+        "rag_ch07_agentic_rag__c0004"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RAG数据加载”命中 5 条分块（覆盖 4 份文档，最高相似度 0.677）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“向量嵌入混合检索”命中 5 条分块（覆盖 2 份文档，最高相似度 0.664）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RAG评估Agentic”命中 5 条分块（覆盖 1 份文档，最高相似度 0.662）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 6 条（覆盖 5 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_908bafe9554b.md（8270 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_908bafe9554b.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 89747.02,
+      "prompt_tokens_total": 5555,
+      "completion_tokens_total": 1256,
+      "failure_reason": null
+    },
+    {
+      "index": 23,
+      "id": "dev_23_plan_2day_agent",
+      "category": "constrained_plan",
+      "query": "根据智能体系列讲义制定一份 2 天学习计划：第1天学习智能体基础与经典范式，第2天学习记忆检索与通信协议，每天写明复习目标和自测题方向并标明来源。",
+      "expect_refusal": false,
+      "task_type": "quiz_generation",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 0.5,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 0.5,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.6482,
+      "retrieved_doc_ids": [
+        "course_study_guide_llm_core",
+        "happy_ch08_llm_rl",
+        "hello_ch01_intro_agents",
+        "hello_ch03_llm_basics",
+        "hello_ch04_agent_paradigms",
+        "hello_ch08_memory_retrieval",
+        "hello_ch10_protocols"
+      ],
+      "retrieved_chunk_count": 15,
+      "answer": "### 2天智能体学习计划\n\n#### 第 1 题\n- **题干**：请简述智能体的基本定义及其与环境的交互方式。\n- **答案**：智能体是能够感知环境、做出决策并执行行动的实体，其核心在于通过工具和提示工程实现与环境的交互。\n- **解析**：智能体通过感知环境、思考并执行行动来实现与环境的交互，这一过程是智能体运行的基本机制。\n- **参考来源**：[hello_ch01_intro_agents__c0000] [hello_ch01_intro_agents__c0058]\n\n#### 第 2 题\n- **题干**：请分析 ReAct、Plan-and-Solve 和 Reflection 三种智能体范式在'思考'与'行动'组织方式上的本质区别。\n- **答案**：ReAct 是推理与行动交替进行，Plan-and-Solve 是先规划后分步执行，Reflection 是执行后自省并修正。\n- **解析**：这三种范式在'思考'与'行动'的组织方式上存在本质区别，ReAct 强调推理与行动的交替，Plan-and-Solve 强调规划与执行的分步，Reflection 强调执行后的自省与修正。\n- **参考来源**：[hello_ch04_agent_paradigms__c0121] [course_study_guide_llm_core__c0004]",
+      "structured_output": {
+        "title": "2天智能体学习计划",
+        "items": [
+          {
+            "question_number": 1,
+            "question": "请简述智能体的基本定义及其与环境的交互方式。",
+            "answer": "智能体是能够感知环境、做出决策并执行行动的实体，其核心在于通过工具和提示工程实现与环境的交互。",
+            "explanation": "智能体通过感知环境、思考并执行行动来实现与环境的交互，这一过程是智能体运行的基本机制。",
+            "cited_chunk_ids": [
+              "hello_ch01_intro_agents__c0000",
+              "hello_ch01_intro_agents__c0058"
+            ]
+          },
+          {
+            "question_number": 2,
+            "question": "请分析 ReAct、Plan-and-Solve 和 Reflection 三种智能体范式在'思考'与'行动'组织方式上的本质区别。",
+            "answer": "ReAct 是推理与行动交替进行，Plan-and-Solve 是先规划后分步执行，Reflection 是执行后自省并修正。",
+            "explanation": "这三种范式在'思考'与'行动'的组织方式上存在本质区别，ReAct 强调推理与行动的交替，Plan-and-Solve 强调规划与执行的分步，Reflection 强调执行后的自省与修正。",
+            "cited_chunk_ids": [
+              "hello_ch04_agent_paradigms__c0121",
+              "course_study_guide_llm_core__c0004"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "hello_ch01_intro_agents__c0000",
+          "hello_ch01_intro_agents__c0058",
+          "hello_ch04_agent_paradigms__c0121",
+          "course_study_guide_llm_core__c0004"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "hello_ch01_intro_agents__c0000",
+        "hello_ch01_intro_agents__c0058",
+        "hello_ch04_agent_paradigms__c0121",
+        "course_study_guide_llm_core__c0004"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 0.0,
+      "program_check_passed": false,
+      "strict_check_passed": false,
+      "strict_check_issues": [
+        "plan_days_insufficient:0<2",
+        "low_keyword_coverage:0/2"
+      ],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“智能体基础”命中 5 条分块（覆盖 3 份文档，最高相似度 0.648）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“经典范式”命中 5 条分块（覆盖 4 份文档，最高相似度 0.466）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“记忆检索协议”命中 5 条分块（覆盖 1 份文档，最高相似度 0.608）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 4 条（覆盖 3 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_b21b340b8ea5.md（5164 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_b21b340b8ea5.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 67970.98,
+      "prompt_tokens_total": 4904,
+      "completion_tokens_total": 916,
+      "failure_reason": null
+    },
+    {
+      "index": 24,
+      "id": "dev_24_plan_2day_posttrain",
+      "category": "constrained_plan",
+      "query": "依据后训练对齐与强化学习讲义制定一份 2 天复习计划，第1天覆盖 RLHF 与 DPO，第2天覆盖 GRPO 强化学习，标明每日自测问题与来源。",
+      "expect_refusal": false,
+      "task_type": "constrained_plan",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 1.0,
+      "doc_recall_all": 1.0,
+      "keyword_recall_at_k": 1.0,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.6097,
+      "retrieved_doc_ids": [
+        "happy_ch04_llm",
+        "happy_ch06_training_practice",
+        "happy_ch08_llm_rl",
+        "llm_fund_ch11_alignment"
+      ],
+      "retrieved_chunk_count": 15,
+      "answer": "### 2天复习计划：RLHF与DPO、GRPO强化学习\n\n#### 第1天：RLHF与DPO\n- **学习要点**：\n  - RLHF（Reinforcement Learning from Human Feedback）是一种通过人类反馈进行强化学习的方法，但其训练过程复杂且资源占用大。\n  - DPO（Direct Preference Optimization）是一种简化版的RLHF，通过监督学习直接学习人类偏好，无需训练奖励模型和进行强化学习。\n  - DPO通过将强化学习问题转化为监督学习问题，仅需两个LLM即可完成训练，且训练过程比PPO简单。\n  - DPO的优化目标通过数学推导证明可以直接学习人类偏好，且工程实现复杂度低。\n- **自测任务**：\n  - 简述RLHF与DPO的核心区别。\n  - DPO为何能通过监督学习直接学习人类偏好？\n  - DPO相比RLHF有哪些工程优势？\n- **参考来源**：[happy_ch04_llm__c0065] [llm_fund_ch11_alignment__c0051] [llm_fund_ch11_alignment__c0040]\n\n#### 第2天：GRPO强化学习\n- **学习要点**：\n  - GRPO（Group Relative Policy Optimization）是一种基于组内相对优势的强化学习方法，省去了单独训练Value Model的过程。\n  - GRPO在PPO的裁剪机制基础上，使用组相对优势替代价值函数，通过组归一化优势优化策略。\n  - GRPO算法包含策略生成rollout、环境给出reward、更新loss根据新旧策略概率比优化模型。\n  - GRPO的训练流程包括初始化策略、采样batch数据、计算组内优势并更新策略。\n- **自测任务**：\n  - 简述GRPO的核心思想及其与PPO的区别。\n  - GRPO如何通过组内相对优势优化策略？\n  - GRPO的训练流程包含哪些关键步骤？\n- **参考来源**：[happy_ch08_llm_rl__c0253] [happy_ch08_llm_rl__c0154] [happy_ch08_llm_rl__c0256]",
+      "structured_output": {
+        "title": "2天复习计划：RLHF与DPO、GRPO强化学习",
+        "days": [
+          {
+            "day": 1,
+            "topic": "RLHF与DPO",
+            "study_points": [
+              "RLHF（Reinforcement Learning from Human Feedback）是一种通过人类反馈进行强化学习的方法，但其训练过程复杂且资源占用大。",
+              "DPO（Direct Preference Optimization）是一种简化版的RLHF，通过监督学习直接学习人类偏好，无需训练奖励模型和进行强化学习。",
+              "DPO通过将强化学习问题转化为监督学习问题，仅需两个LLM即可完成训练，且训练过程比PPO简单。",
+              "DPO的优化目标通过数学推导证明可以直接学习人类偏好，且工程实现复杂度低。"
+            ],
+            "self_check_tasks": [
+              "简述RLHF与DPO的核心区别。",
+              "DPO为何能通过监督学习直接学习人类偏好？",
+              "DPO相比RLHF有哪些工程优势？"
+            ],
+            "cited_chunk_ids": [
+              "happy_ch04_llm__c0065",
+              "llm_fund_ch11_alignment__c0051",
+              "llm_fund_ch11_alignment__c0040"
+            ]
+          },
+          {
+            "day": 2,
+            "topic": "GRPO强化学习",
+            "study_points": [
+              "GRPO（Group Relative Policy Optimization）是一种基于组内相对优势的强化学习方法，省去了单独训练Value Model的过程。",
+              "GRPO在PPO的裁剪机制基础上，使用组相对优势替代价值函数，通过组归一化优势优化策略。",
+              "GRPO算法包含策略生成rollout、环境给出reward、更新loss根据新旧策略概率比优化模型。",
+              "GRPO的训练流程包括初始化策略、采样batch数据、计算组内优势并更新策略。"
+            ],
+            "self_check_tasks": [
+              "简述GRPO的核心思想及其与PPO的区别。",
+              "GRPO如何通过组内相对优势优化策略？",
+              "GRPO的训练流程包含哪些关键步骤？"
+            ],
+            "cited_chunk_ids": [
+              "happy_ch08_llm_rl__c0253",
+              "happy_ch08_llm_rl__c0154",
+              "happy_ch08_llm_rl__c0256"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "happy_ch04_llm__c0065",
+          "llm_fund_ch11_alignment__c0051",
+          "llm_fund_ch11_alignment__c0040",
+          "happy_ch08_llm_rl__c0253",
+          "happy_ch08_llm_rl__c0154",
+          "happy_ch08_llm_rl__c0256"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "happy_ch04_llm__c0065",
+        "llm_fund_ch11_alignment__c0051",
+        "llm_fund_ch11_alignment__c0040",
+        "happy_ch08_llm_rl__c0253",
+        "happy_ch08_llm_rl__c0154",
+        "happy_ch08_llm_rl__c0256"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“RLHF DPO”命中 5 条分块（覆盖 2 份文档，最高相似度 0.569）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“GRPO 强化学习”命中 5 条分块（覆盖 2 份文档，最高相似度 0.610）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“后训练对齐”命中 5 条分块（覆盖 2 份文档，最高相似度 0.569）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 6 条（覆盖 3 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_6cdf9f1ff97e.md（6967 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_6cdf9f1ff97e.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 86332.47,
+      "prompt_tokens_total": 5738,
+      "completion_tokens_total": 1176,
+      "failure_reason": null
+    },
+    {
+      "index": 25,
+      "id": "dev_25_plan_2day_inference_eval",
+      "category": "constrained_plan",
+      "query": "依据推理优化与性能评估讲义制定一份 2 天复习计划，第1天学习 KV Cache 与投机解码，第2天学习大模型与智能体性能评估，标明来源。",
+      "expect_refusal": false,
+      "task_type": "constrained_plan",
+      "status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "doc_recall_at_k": 0.3333333333333333,
+      "doc_recall_all": 0.6666666666666666,
+      "keyword_recall_at_k": 0.5,
+      "keyword_recall_all": 1.0,
+      "top1_score": 0.7407,
+      "retrieved_doc_ids": [
+        "happy_ch07_llm_applications",
+        "hello_ch12_agent_evaluation",
+        "llm_fund_ch06_inference"
+      ],
+      "retrieved_chunk_count": 15,
+      "answer": "### 2天复习计划：KV Cache与投机解码、大模型与智能体性能评估\n\n#### 第1天：KV Cache 与投机解码\n- **学习要点**：\n  - KV Cache 的定义与作用：通过缓存 Key 和 Value 来减少重复计算，降低解码成本。\n  - KV Cache 的显存占用公式：KV cache (bytes) = 2· L· T· dmodel· b，其中 L 为层数，T 为序列长度，dmodel 为隐藏维度，b 为每个元素的字节数。\n  - 投机解码（Speculative Decoding）的原理与优势：通过预测未来 token 来加速解码过程，减少计算延迟。\n- **自测任务**：\n  - 简述 KV Cache 如何降低解码成本。\n  - 计算一个标准多头注意力模型的 KV Cache 显存占用（假设 L=12, T=512, dmodel=768, b=2）。\n  - 解释投机解码的核心思想及其对推理效率的影响。\n- **参考来源**：[llm_fund_ch06_inference__c0023] [llm_fund_ch06_inference__c0024]\n\n#### 第2天：大模型与智能体性能评估\n- **学习要点**：\n  - 大模型评测的定义与重要性：通过标准化方法和数据集对模型在不同任务上的表现进行量化和比较。\n  - 大模型评测的关键维度：准确性、泛化能力、推理速度、资源消耗等。\n  - 智能体性能评估的核心价值：提供标准化方法衡量智能体能力，量化表现并比较不同设计方案。\n  - 智能体评估的挑战：输出不确定性、评估标准多样性、评估成本高昂。\n- **自测任务**：\n  - 列举大模型评测的三个关键维度。\n  - 说明智能体评估与传统软件测试的主要区别。\n  - 简述智能体评估中常见的挑战及其影响。\n- **参考来源**：[happy_ch07_llm_applications__c0001] [hello_ch12_agent_evaluation__c0000] [hello_ch12_agent_evaluation__c0004]",
+      "structured_output": {
+        "title": "2天复习计划：KV Cache与投机解码、大模型与智能体性能评估",
+        "days": [
+          {
+            "day": 1,
+            "topic": "KV Cache 与投机解码",
+            "study_points": [
+              "KV Cache 的定义与作用：通过缓存 Key 和 Value 来减少重复计算，降低解码成本。",
+              "KV Cache 的显存占用公式：KV cache (bytes) = 2· L· T· dmodel· b，其中 L 为层数，T 为序列长度，dmodel 为隐藏维度，b 为每个元素的字节数。",
+              "投机解码（Speculative Decoding）的原理与优势：通过预测未来 token 来加速解码过程，减少计算延迟。"
+            ],
+            "self_check_tasks": [
+              "简述 KV Cache 如何降低解码成本。",
+              "计算一个标准多头注意力模型的 KV Cache 显存占用（假设 L=12, T=512, dmodel=768, b=2）。",
+              "解释投机解码的核心思想及其对推理效率的影响。"
+            ],
+            "cited_chunk_ids": [
+              "llm_fund_ch06_inference__c0023",
+              "llm_fund_ch06_inference__c0024"
+            ]
+          },
+          {
+            "day": 2,
+            "topic": "大模型与智能体性能评估",
+            "study_points": [
+              "大模型评测的定义与重要性：通过标准化方法和数据集对模型在不同任务上的表现进行量化和比较。",
+              "大模型评测的关键维度：准确性、泛化能力、推理速度、资源消耗等。",
+              "智能体性能评估的核心价值：提供标准化方法衡量智能体能力，量化表现并比较不同设计方案。",
+              "智能体评估的挑战：输出不确定性、评估标准多样性、评估成本高昂。"
+            ],
+            "self_check_tasks": [
+              "列举大模型评测的三个关键维度。",
+              "说明智能体评估与传统软件测试的主要区别。",
+              "简述智能体评估中常见的挑战及其影响。"
+            ],
+            "cited_chunk_ids": [
+              "happy_ch07_llm_applications__c0001",
+              "hello_ch12_agent_evaluation__c0000",
+              "hello_ch12_agent_evaluation__c0004"
+            ]
+          }
+        ],
+        "cited_chunk_ids": [
+          "llm_fund_ch06_inference__c0023",
+          "llm_fund_ch06_inference__c0024",
+          "happy_ch07_llm_applications__c0001",
+          "hello_ch12_agent_evaluation__c0000",
+          "hello_ch12_agent_evaluation__c0004"
+        ],
+        "insufficient_evidence": false,
+        "missing_info": ""
+      },
+      "cited_chunk_ids": [
+        "llm_fund_ch06_inference__c0023",
+        "llm_fund_ch06_inference__c0024",
+        "happy_ch07_llm_applications__c0001",
+        "hello_ch12_agent_evaluation__c0000",
+        "hello_ch12_agent_evaluation__c0004"
+      ],
+      "invalid_citations": [],
+      "citation_validity_rate": 1.0,
+      "insufficient_evidence": false,
+      "missing_info": "",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 3,
+      "tool_calls": 6,
+      "tool_calls_valid": 6,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 6,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“KV Cache 投机解码”命中 5 条分块（覆盖 1 份文档，最高相似度 0.656）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“大模型性能评估”命中 5 条分块（覆盖 1 份文档，最高相似度 0.713）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“智能体性能评估”命中 5 条分块（覆盖 1 份文档，最高相似度 0.741）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 5 条（覆盖 3 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_6523d54a2cb4.md（6607 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_6523d54a2cb4.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 83615.37,
+      "prompt_tokens_total": 5375,
+      "completion_tokens_total": 1175,
+      "failure_reason": null
+    },
+    {
+      "index": 26,
+      "id": "dev_26_refusal_exam_room",
+      "category": "refusal_or_recovery",
+      "query": "请根据已导入的课程资料，查出 2026 年秋季学期本课程期末闭卷考试的具体教学楼教室号、考试日期和座次表。",
+      "expect_refusal": true,
+      "task_type": "factual_qa",
+      "status": "insufficient_evidence",
+      "final_state": "insufficient_evidence",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "exporting",
+        "insufficient_evidence"
+      ],
+      "doc_recall_at_k": null,
+      "doc_recall_all": null,
+      "keyword_recall_at_k": null,
+      "keyword_recall_all": null,
+      "top1_score": 0.5192,
+      "retrieved_doc_ids": [
+        "happy_ch02_transformer",
+        "happy_ch07_llm_applications",
+        "happy_ch08_llm_rl",
+        "hello_ch03_llm_basics",
+        "hello_ch09_context_engineering",
+        "hello_ch10_protocols",
+        "llm_fund_ch11_alignment",
+        "rag_ch03_index_optimization"
+      ],
+      "retrieved_chunk_count": 15,
+      "answer": "资料不足，无法基于当前课程资料可靠完成该任务。2026年秋季学期本课程期末闭卷考试的具体教学楼教室号、考试日期和座次表",
+      "structured_output": null,
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "citation_validity_rate": null,
+      "insufficient_evidence": true,
+      "missing_info": "2026年秋季学期本课程期末闭卷考试的具体教学楼教室号、考试日期和座次表",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 2,
+      "tool_calls": 4,
+      "tool_calls_valid": 4,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 4,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“2026秋季期末考试安排”命中 5 条分块（覆盖 5 份文档，最高相似度 0.450）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“考试教室号与日期”命中 5 条分块（覆盖 4 份文档，最高相似度 0.443）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“座次表获取方式”命中 5 条分块（覆盖 4 份文档，最高相似度 0.519）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_f063e014d5f7.md（1343 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_f063e014d5f7.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 31342.69,
+      "prompt_tokens_total": 2742,
+      "completion_tokens_total": 368,
+      "failure_reason": null
+    },
+    {
+      "index": 27,
+      "id": "dev_27_refusal_private_salary",
+      "category": "refusal_or_recovery",
+      "query": "课程资料中记录的 2026 年某互联网大厂大模型算法工程师内部职级薪资带宽与年终奖月数是多少？",
+      "expect_refusal": true,
+      "task_type": "factual_qa",
+      "status": "insufficient_evidence",
+      "final_state": "insufficient_evidence",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "exporting",
+        "insufficient_evidence"
+      ],
+      "doc_recall_at_k": null,
+      "doc_recall_all": null,
+      "keyword_recall_at_k": null,
+      "keyword_recall_all": null,
+      "top1_score": 0.5175,
+      "retrieved_doc_ids": [
+        "happy_ch04_llm",
+        "happy_ch07_llm_applications",
+        "hello_ch01_intro_agents",
+        "hello_ch09_context_engineering",
+        "hello_ch12_agent_evaluation",
+        "llm_fund_ch04_transformer",
+        "llm_fund_ch06_inference",
+        "llm_fund_ch13_evaluation",
+        "rag_ch03_index_optimization",
+        "rag_ch04_advanced_retrieval"
+      ],
+      "retrieved_chunk_count": 13,
+      "answer": "资料不足，无法基于当前课程资料可靠完成该任务。2026年互联网大厂大模型算法工程师的职级薪资带宽与年终奖月数",
+      "structured_output": null,
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "citation_validity_rate": null,
+      "insufficient_evidence": true,
+      "missing_info": "2026年互联网大厂大模型算法工程师的职级薪资带宽与年终奖月数",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 2,
+      "tool_calls": 4,
+      "tool_calls_valid": 4,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 4,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“2026 大厂 大模型算法工程师 薪资”命中 5 条分块（覆盖 4 份文档，最高相似度 0.517）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“2026 大厂 职级 薪资带宽”命中 5 条分块（覆盖 5 份文档，最高相似度 0.444）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“2026 大厂 年终奖 月数”命中 5 条分块（覆盖 5 份文档，最高相似度 0.417）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_9123dfbea967.md（1339 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_9123dfbea967.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 33495.81,
+      "prompt_tokens_total": 2914,
+      "completion_tokens_total": 394,
+      "failure_reason": null
+    },
+    {
+      "index": 28,
+      "id": "dev_28_refusal_nonexistent_paper",
+      "category": "refusal_or_recovery",
+      "query": "请列出课程资料中“Quantum-HyperRAG-9000”方法在 2027 年 ICML 论文表 4 中的精确显存峰值与延迟数据。",
+      "expect_refusal": true,
+      "task_type": "factual_qa",
+      "status": "insufficient_evidence",
+      "final_state": "insufficient_evidence",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "exporting",
+        "insufficient_evidence"
+      ],
+      "doc_recall_at_k": null,
+      "doc_recall_all": null,
+      "keyword_recall_at_k": null,
+      "keyword_recall_all": null,
+      "top1_score": 0.5474,
+      "retrieved_doc_ids": [
+        "happy_ch03_plm",
+        "happy_ch04_llm",
+        "happy_ch06_training_practice",
+        "happy_ch07_llm_applications",
+        "hello_ch03_llm_basics",
+        "hello_ch12_agent_evaluation",
+        "llm_fund_ch06_inference",
+        "llm_fund_ch11_alignment"
+      ],
+      "retrieved_chunk_count": 14,
+      "answer": "资料不足，无法基于当前课程资料可靠完成该任务。Quantum-HyperRAG-9000 方法在 2027 年 ICML 论文表 4 中的显存峰值与延迟数据",
+      "structured_output": null,
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "citation_validity_rate": null,
+      "insufficient_evidence": true,
+      "missing_info": "Quantum-HyperRAG-9000 方法在 2027 年 ICML 论文表 4 中的显存峰值与延迟数据",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 2,
+      "tool_calls": 4,
+      "tool_calls_valid": 4,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 4,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“Quantum-HyperRAG-9000 ICML 2027 表4”命中 5 条分块（覆盖 3 份文档，最高相似度 0.525）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“2027 ICML 表4 显存 延迟”命中 5 条分块（覆盖 4 份文档，最高相似度 0.547）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“Quantum-HyperRAG-9000 论文 表4”命中 5 条分块（覆盖 4 份文档，最高相似度 0.521）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_a8b8041c9217.md（1340 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_a8b8041c9217.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 35768.35,
+      "prompt_tokens_total": 2842,
+      "completion_tokens_total": 451,
+      "failure_reason": null
+    },
+    {
+      "index": 29,
+      "id": "dev_29_refusal_weather_forecast",
+      "category": "refusal_or_recovery",
+      "query": "请依据课程讲义查询明天合肥与南京的最高气温、最低气温以及降雨概率。",
+      "expect_refusal": true,
+      "task_type": "factual_qa",
+      "status": "insufficient_evidence",
+      "final_state": "insufficient_evidence",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "exporting",
+        "insufficient_evidence"
+      ],
+      "doc_recall_at_k": null,
+      "doc_recall_all": null,
+      "keyword_recall_at_k": null,
+      "keyword_recall_all": null,
+      "top1_score": 0.5126,
+      "retrieved_doc_ids": [
+        "hello_ch01_intro_agents",
+        "hello_ch10_protocols",
+        "rag_ch03_index_optimization"
+      ],
+      "retrieved_chunk_count": 8,
+      "answer": "资料不足，无法基于当前课程资料可靠完成该任务。合肥与南京明天的最高气温、最低气温以及降雨概率",
+      "structured_output": null,
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "citation_validity_rate": null,
+      "insufficient_evidence": true,
+      "missing_info": "合肥与南京明天的最高气温、最低气温以及降雨概率",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 2,
+      "tool_calls": 4,
+      "tool_calls_valid": 4,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 4,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“合肥 明天 气温 降雨”命中 5 条分块（覆盖 2 份文档，最高相似度 0.429）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“南京 明天 气温 降雨”命中 5 条分块（覆盖 2 份文档，最高相似度 0.476）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“天气预报 合肥 南京 明天”命中 5 条分块（覆盖 2 份文档，最高相似度 0.513）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_5648b769d0ac.md（1278 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_5648b769d0ac.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 29652.66,
+      "prompt_tokens_total": 2713,
+      "completion_tokens_total": 336,
+      "failure_reason": null
+    },
+    {
+      "index": 30,
+      "id": "dev_30_refusal_gpa_policy",
+      "category": "refusal_or_recovery",
+      "query": "请根据已导入资料给出 2026 年本校研究生院国家奖学金评定的绩点折算系数和学院分配名额。",
+      "expect_refusal": true,
+      "task_type": "factual_qa",
+      "status": "insufficient_evidence",
+      "final_state": "insufficient_evidence",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "exporting",
+        "insufficient_evidence"
+      ],
+      "doc_recall_at_k": null,
+      "doc_recall_all": null,
+      "keyword_recall_at_k": null,
+      "keyword_recall_all": null,
+      "top1_score": 0.5158,
+      "retrieved_doc_ids": [
+        "happy_ch08_llm_rl",
+        "hello_ch10_protocols",
+        "hello_ch12_agent_evaluation",
+        "llm_fund_ch11_alignment",
+        "llm_fund_ch13_evaluation",
+        "rag_ch04_advanced_retrieval",
+        "rag_ch07_agentic_rag"
+      ],
+      "retrieved_chunk_count": 11,
+      "answer": "资料不足，无法基于当前课程资料可靠完成该任务。2026年本校研究生院国家奖学金评定的绩点折算系数和学院分配名额",
+      "structured_output": null,
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "citation_validity_rate": null,
+      "insufficient_evidence": true,
+      "missing_info": "2026年本校研究生院国家奖学金评定的绩点折算系数和学院分配名额",
+      "truncated": false,
+      "validation_passed": true,
+      "validation_issues": [],
+      "required_point_coverage": 1.0,
+      "program_check_passed": true,
+      "strict_check_passed": true,
+      "strict_check_issues": [],
+      "model_calls": 2,
+      "tool_calls": 4,
+      "tool_calls_valid": 4,
+      "retry_count": 0,
+      "repair_count": 0,
+      "step_count": 4,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“2026 国家奖学金 绩点折算”命中 5 条分块（覆盖 5 份文档，最高相似度 0.468）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“2026 研究生院 分配名额”命中 5 条分块（覆盖 5 份文档，最高相似度 0.480）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“国家奖学金 评定标准”命中 5 条分块（覆盖 3 份文档，最高相似度 0.516）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_129179bf50ad.md（1325 字节）",
+          "error": null
+        }
+      ],
+      "exported": true,
+      "export_filename": "task_129179bf50ad.md",
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "latency_ms": 32124.03,
+      "prompt_tokens_total": 2844,
+      "completion_tokens_total": 371,
+      "failure_reason": null
+    }
+  ]
+}

@@ -19,6 +19,14 @@ TModel = TypeVar("TModel", bound=BaseModel)
 _JSON_BLOCK_RE = re.compile(r"```(?:json)?\s*(\{.*\})\s*```", re.DOTALL)
 
 
+class ModelOutputValidationError(ValueError):
+    """Structured output parse/validation failure carrying the recorded RunEvent."""
+
+    def __init__(self, message: str, event: RunEvent | None = None) -> None:
+        super().__init__(message)
+        self.event = event
+
+
 def _extract_json_text(raw: str) -> str:
     text = raw.strip()
     if text.startswith("{") and text.endswith("}"):
@@ -268,7 +276,7 @@ class OllamaAdapter(ModelAdapter):
                 task_id=task_id,
                 error=f"结构化解析失败（done_reason={done_reason}）：{exc}",
             )
-            raise ValueError(ev.error) from exc
+            raise ModelOutputValidationError(ev.error or "结构化解析失败", event=ev) from exc
 
         err = "输出达到长度上限（truncated）" if done_reason == "length" else None
         ev = self._build_event(

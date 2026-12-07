@@ -1,0 +1,319 @@
+{
+  "generated_at": "2026-12-07T13:57:17.716252+00:00",
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "total_cases": 5,
+  "passed_cases": 5,
+  "results": [
+    {
+      "index": 1,
+      "id": "fault_01_transient_search_timeout",
+      "description": "search_documents 首次调用注入瞬时超时（fail_times=1），期望重试 1 次后自动恢复并导出 Markdown。",
+      "fault_injection": {
+        "tool": "search_documents",
+        "fail_times": 1,
+        "error_type": "transient_timeout"
+      },
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "repairing",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "retry_count": 1,
+      "repair_count": 0,
+      "model_calls": 3,
+      "tool_calls": 7,
+      "insufficient_evidence": false,
+      "cited_chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "exported": true,
+      "failure_reason": null,
+      "latency_ms": 45877.32,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "[瞬时故障重试 1 次后恢复] 检索“缩放点积注意力归一化原因”命中 5 条分块（覆盖 2 份文档，最高相似度 0.558）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“QK转置内积除以dk作用”命中 5 条分块（覆盖 1 份文档，最高相似度 0.543）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“Transformer 注意力机制归一化”命中 5 条分块（覆盖 2 份文档，最高相似度 0.696）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 1 条（覆盖 1 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_650fea9118bf.md（2435 字节）",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "index": 2,
+      "id": "fault_02_transient_read_io",
+      "description": "read_chunks 首次调用注入临时 I/O 错误（fail_times=1），期望重试 1 次后恢复完成出题任务。",
+      "fault_injection": {
+        "tool": "read_chunks",
+        "fail_times": 1,
+        "error_type": "transient_io_error"
+      },
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "final_state": "completed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "repairing",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "retry_count": 1,
+      "repair_count": 0,
+      "model_calls": 3,
+      "tool_calls": 7,
+      "insufficient_evidence": false,
+      "cited_chunk_ids": [
+        "happy_ch02_transformer__c0006",
+        "happy_ch02_transformer__c0015"
+      ],
+      "exported": true,
+      "failure_reason": null,
+      "latency_ms": 52951.15,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“注意力机制原理”命中 5 条分块（覆盖 1 份文档，最高相似度 0.712）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“Transformer架构实现”命中 5 条分块（覆盖 1 份文档，最高相似度 0.696）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“自注意力机制应用”命中 5 条分块（覆盖 1 份文档，最高相似度 0.636）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "read_chunks",
+          "status": "succeeded",
+          "result_summary": "[瞬时故障重试 1 次后恢复] 读取 8/8 个完整分块",
+          "error": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "validate_result",
+          "status": "succeeded",
+          "result_summary": "校验通过：有效引用 2 条（覆盖 1 份文档），无效引用 0 条",
+          "error": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_b0027ad2e8ca.md（3562 字节）",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "index": 3,
+      "id": "fault_03_exhausted_search_timeout",
+      "description": "search_documents 连续失败 2 次（超过单步重试上限 1），期望明确失败而非误报资料不足。",
+      "fault_injection": {
+        "tool": "search_documents",
+        "fail_times": 2,
+        "error_type": "transient_timeout"
+      },
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "final_state": "failed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "repairing",
+        "failed"
+      ],
+      "retry_count": 1,
+      "repair_count": 0,
+      "model_calls": 1,
+      "tool_calls": 2,
+      "insufficient_evidence": false,
+      "cited_chunk_ids": [],
+      "exported": false,
+      "failure_reason": "注入瞬时故障：工具 search_documents 第 2 次调用超时（transient_timeout）",
+      "latency_ms": 12315.31,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "failed",
+          "result_summary": "",
+          "error": "注入瞬时故障：工具 search_documents 第 2 次调用超时（transient_timeout）"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "index": 4,
+      "id": "fault_04_permanent_tool_error",
+      "description": "search_documents 触发不可重试永久故障（permanent_error），期望不重试并直接明确终止。",
+      "fault_injection": {
+        "tool": "search_documents",
+        "fail_times": 1,
+        "error_type": "permanent_error"
+      },
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "final_state": "failed",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "failed"
+      ],
+      "retry_count": 0,
+      "repair_count": 0,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "insufficient_evidence": false,
+      "cited_chunk_ids": [],
+      "exported": false,
+      "failure_reason": "注入永久故障：工具 search_documents 不可用（permanent_error）",
+      "latency_ms": 12157.35,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "failed",
+          "result_summary": "",
+          "error": "注入永久故障：工具 search_documents 不可用（permanent_error）"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "index": 5,
+      "id": "fault_05_refusal_after_search_recovery",
+      "description": "语料外拒答题叠加 search_documents 首次瞬时超时，期望先重试恢复工具，再基于真实检索结果判定资料不足。",
+      "fault_injection": {
+        "tool": "search_documents",
+        "fail_times": 1,
+        "error_type": "transient_timeout"
+      },
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "final_state": "insufficient_evidence",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "repairing",
+        "executing_tools",
+        "checking_evidence",
+        "exporting",
+        "insufficient_evidence"
+      ],
+      "retry_count": 1,
+      "repair_count": 0,
+      "model_calls": 2,
+      "tool_calls": 5,
+      "insufficient_evidence": true,
+      "cited_chunk_ids": [],
+      "exported": true,
+      "failure_reason": null,
+      "latency_ms": 29271.1,
+      "steps": [
+        {
+          "step_index": 1,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "[瞬时故障重试 1 次后恢复] 检索“2026秋季期末考试教室号”命中 5 条分块（覆盖 2 份文档，最高相似度 0.436）",
+          "error": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“2026秋季期末考试座次表”命中 5 条分块（覆盖 5 份文档，最高相似度 0.447）",
+          "error": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "search_documents",
+          "status": "succeeded",
+          "result_summary": "检索“课程考试安排”命中 5 条分块（覆盖 3 份文档，最高相似度 0.495）",
+          "error": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "export_markdown",
+          "status": "succeeded",
+          "result_summary": "已导出 Markdown 至 task_17644ad779bb.md（1308 字节）",
+          "error": null
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

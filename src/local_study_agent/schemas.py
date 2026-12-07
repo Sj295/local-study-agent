@@ -173,3 +173,253 @@ class RAGResponse(BaseModel):
     model_id: str = ""
     latency_ms: float = 0.0
     run_events: list[RunEvent] = Field(default_factory=list)
+
+
+# --- PR2 Multi-step Agent Schemas (Group B) ---
+
+TaskCategory = Literal[
+    "factual_qa",
+    "cross_doc_compare",
+    "review_outline",
+    "quiz_generation",
+    "constrained_plan",
+    "general_study",
+]
+
+AgentState = Literal[
+    "received",
+    "planning",
+    "validating_plan",
+    "executing_tools",
+    "checking_evidence",
+    "generating",
+    "validating_result",
+    "repairing",
+    "exporting",
+    "completed",
+    "insufficient_evidence",
+    "failed",
+    "cancelled",
+]
+
+
+class AgentPlanStep(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "required": ["step_index", "tool_name", "action"]
+        }
+    )
+
+    step_index: int = Field(ge=1)
+    tool_name: str = Field(min_length=1)
+    action: str = Field(min_length=1, description="简短步骤描述（不超过20字）")
+
+
+class AgentPlan(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "required": [
+                "task_type",
+                "goal_summary",
+                "search_queries",
+                "expected_count",
+                "expected_days",
+                "min_sources",
+                "steps",
+            ]
+        }
+    )
+
+    task_type: TaskCategory = "general_study"
+    goal_summary: str = Field(min_length=1, description="一句话概括任务目标")
+    search_queries: list[str] = Field(min_length=1, max_length=3)
+    expected_count: int | None = Field(default=None, ge=1, le=20)
+    expected_days: int | None = Field(default=None, ge=1, le=14)
+    min_sources: int = Field(default=1, ge=1, le=5)
+    steps: list[AgentPlanStep] = Field(min_length=1, max_length=6)
+
+
+class EvidenceDecisionPayload(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "required": ["decision", "reason", "next_query", "chunk_ids_to_read", "missing_info"]
+        }
+    )
+
+    decision: Literal["generate", "search_more", "read_more", "insufficient_evidence"]
+    reason: str = Field(min_length=1)
+    next_query: str = Field(default="", description="当 decision 为 search_more 时的补充检索查询")
+    chunk_ids_to_read: list[str] = Field(
+        default_factory=list,
+        description="当 decision 为 read_more 时需要读取全文的 chunk_id 列表",
+    )
+    missing_info: str = Field(default="", description="当 decision 为 insufficient_evidence 时说明缺失的资料内容")
+
+
+class QuizItem(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "required": ["question_number", "question", "answer", "explanation", "cited_chunk_ids"]
+        }
+    )
+
+    question_number: int = Field(ge=1)
+    question: str = Field(min_length=1)
+    answer: str = Field(min_length=1)
+    explanation: str = Field(min_length=1)
+    cited_chunk_ids: list[str] = Field(default_factory=list)
+
+
+class QuizGenerationPayload(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "required": ["title", "items", "cited_chunk_ids", "insufficient_evidence", "missing_info"]
+        }
+    )
+
+    title: str = Field(min_length=1)
+    items: list[QuizItem] = Field(default_factory=list)
+    cited_chunk_ids: list[str] = Field(default_factory=list)
+    insufficient_evidence: bool = False
+    missing_info: str = ""
+
+
+class PlanDayItem(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "required": ["day", "topic", "study_points", "self_check_tasks", "cited_chunk_ids"]
+        }
+    )
+
+    day: int = Field(ge=1)
+    topic: str = Field(min_length=1)
+    study_points: list[str] = Field(default_factory=list)
+    self_check_tasks: list[str] = Field(default_factory=list)
+    cited_chunk_ids: list[str] = Field(default_factory=list)
+
+
+class StudyPlanPayload(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "required": ["title", "days", "cited_chunk_ids", "insufficient_evidence", "missing_info"]
+        }
+    )
+
+    title: str = Field(min_length=1)
+    days: list[PlanDayItem] = Field(default_factory=list)
+    cited_chunk_ids: list[str] = Field(default_factory=list)
+    insufficient_evidence: bool = False
+    missing_info: str = ""
+
+
+class CompareDimension(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "required": ["dimension", "comparison", "cited_chunk_ids"]
+        }
+    )
+
+    dimension: str = Field(min_length=1)
+    comparison: str = Field(min_length=1)
+    cited_chunk_ids: list[str] = Field(default_factory=list)
+
+
+class CrossDocComparePayload(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "required": ["title", "summary", "dimensions", "cited_chunk_ids", "insufficient_evidence", "missing_info"]
+        }
+    )
+
+    title: str = Field(min_length=1)
+    summary: str = Field(min_length=1)
+    dimensions: list[CompareDimension] = Field(default_factory=list)
+    cited_chunk_ids: list[str] = Field(default_factory=list)
+    insufficient_evidence: bool = False
+    missing_info: str = ""
+
+
+class OutlineSection(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "required": ["heading", "key_points", "cited_chunk_ids"]
+        }
+    )
+
+    heading: str = Field(min_length=1)
+    key_points: list[str] = Field(default_factory=list)
+    cited_chunk_ids: list[str] = Field(default_factory=list)
+
+
+class ReviewOutlinePayload(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "required": ["title", "sections", "cited_chunk_ids", "insufficient_evidence", "missing_info"]
+        }
+    )
+
+    title: str = Field(min_length=1)
+    sections: list[OutlineSection] = Field(default_factory=list)
+    cited_chunk_ids: list[str] = Field(default_factory=list)
+    insufficient_evidence: bool = False
+    missing_info: str = ""
+
+
+class ToolExecutionResult(BaseModel):
+    ok: bool
+    tool_name: str
+    data: dict[str, Any] = Field(default_factory=dict)
+    summary: str = ""
+    error: str | None = None
+    retryable: bool = False
+    latency_ms: float = 0.0
+
+
+class ValidationReport(BaseModel):
+    passed: bool
+    valid_citations: list[str] = Field(default_factory=list)
+    invalid_citations: list[str] = Field(default_factory=list)
+    cited_doc_ids: list[str] = Field(default_factory=list)
+    issues: list[str] = Field(default_factory=list)
+    item_count: int | None = None
+    day_count: int | None = None
+
+
+class ExportArtifact(BaseModel):
+    path: str
+    filename: str
+    size_bytes: int = Field(ge=0)
+
+
+class AgentResponse(BaseModel):
+    task_id: str
+    query: str
+    mode: Literal["local_agent_group_b"] = "local_agent_group_b"
+    task_type: TaskCategory = "general_study"
+    status: TaskStatus
+    final_state: AgentState
+    state_trace: list[AgentState] = Field(default_factory=list)
+    plan: AgentPlan | None = None
+    steps: list[Step] = Field(default_factory=list)
+    answer: str = ""
+    structured_output: dict[str, Any] | None = None
+    cited_chunk_ids: list[str] = Field(default_factory=list)
+    invalid_citations: list[str] = Field(default_factory=list)
+    insufficient_evidence: bool = False
+    missing_info: str = ""
+    evidence: list[Evidence] = Field(default_factory=list)
+    retrieved_chunks: list[RetrievedChunk] = Field(default_factory=list)
+    validation: ValidationReport | None = None
+    export_artifact: ExportArtifact | None = None
+    truncated: bool = False
+    model_id: str = ""
+    model_calls: int = 0
+    tool_calls: int = 0
+    tool_calls_valid: int = 0
+    retry_count: int = 0
+    repair_count: int = 0
+    cloud_calls: int = 0
+    cost_cny: float = 0.0
+    latency_ms: float = 0.0
+    failure_reason: str | None = None
+    run_events: list[RunEvent] = Field(default_factory=list)

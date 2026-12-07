@@ -1,0 +1,321 @@
+[
+  {
+    "label": "演示 1：跨文档比较（3 份讲义对比注意力机制）",
+    "task_id": "task_1911e3b28cf4",
+    "task_type": "cross_doc_compare",
+    "status": "completed",
+    "state_trace": [
+      "received",
+      "planning",
+      "validating_plan",
+      "executing_tools",
+      "checking_evidence",
+      "executing_tools",
+      "generating",
+      "validating_result",
+      "repairing",
+      "validating_result",
+      "exporting",
+      "completed"
+    ],
+    "model_calls": 4,
+    "tool_calls": 7,
+    "tool_calls_valid": 7,
+    "retry_count": 0,
+    "repair_count": 1,
+    "cited_chunk_ids": [
+      "hello_ch03_llm_basics__c0038",
+      "happy_ch02_transformer__c0004",
+      "hello_ch03_llm_basics__c0064",
+      "happy_ch02_transformer__c0020",
+      "hello_ch03_llm_basics__c0042",
+      "happy_ch02_transformer__c0038"
+    ],
+    "invalid_citations": [],
+    "export_filename": "task_1911e3b28cf4.md",
+    "latency_ms": 112186.57,
+    "steps": [
+      {
+        "step_index": 1,
+        "tool_name": "search_documents",
+        "status": "succeeded",
+        "result_summary": "检索“Transformer 自注意力机制”命中 5 条分块（覆盖 2 份文档，最高相似度 0.692）",
+        "error": null
+      },
+      {
+        "step_index": 2,
+        "tool_name": "search_documents",
+        "status": "succeeded",
+        "result_summary": "检索“掩码自注意力”命中 5 条分块（覆盖 2 份文档，最高相似度 0.707）",
+        "error": null
+      },
+      {
+        "step_index": 3,
+        "tool_name": "search_documents",
+        "status": "succeeded",
+        "result_summary": "检索“多头注意力”命中 5 条分块（覆盖 2 份文档，最高相似度 0.704）",
+        "error": null
+      },
+      {
+        "step_index": 4,
+        "tool_name": "read_chunks",
+        "status": "succeeded",
+        "result_summary": "读取 8/8 个完整分块",
+        "error": null
+      },
+      {
+        "step_index": 5,
+        "tool_name": "validate_result",
+        "status": "succeeded",
+        "result_summary": "校验未通过（1 项问题）：跨文档来源不足：要求至少引用 2 份不同讲义，当前仅引用 1 份（['hello_ch03_llm_basics']）。",
+        "error": null
+      },
+      {
+        "step_index": 6,
+        "tool_name": "validate_result",
+        "status": "succeeded",
+        "result_summary": "校验通过：有效引用 6 条（覆盖 2 份文档），无效引用 0 条",
+        "error": null
+      },
+      {
+        "step_index": 7,
+        "tool_name": "export_markdown",
+        "status": "succeeded",
+        "result_summary": "已导出 Markdown 至 task_1911e3b28cf4.md（7318 字节）",
+        "error": null
+      }
+    ]
+  },
+  {
+    "label": "演示 2：复习提纲（智能体三种经典范式）",
+    "task_id": "task_d2fda5ae5e39",
+    "task_type": "review_outline",
+    "status": "completed",
+    "state_trace": [
+      "received",
+      "planning",
+      "validating_plan",
+      "executing_tools",
+      "checking_evidence",
+      "executing_tools",
+      "generating",
+      "validating_result",
+      "exporting",
+      "completed"
+    ],
+    "model_calls": 3,
+    "tool_calls": 6,
+    "tool_calls_valid": 6,
+    "retry_count": 0,
+    "repair_count": 0,
+    "cited_chunk_ids": [
+      "hello_ch04_agent_paradigms__c0013",
+      "hello_ch04_agent_paradigms__c0063",
+      "hello_ch04_agent_paradigms__c0090",
+      "hello_ch04_agent_paradigms__c0098",
+      "hello_ch04_agent_paradigms__c0092",
+      "hello_ch04_agent_paradigms__c0015",
+      "hello_ch04_agent_paradigms__c0067"
+    ],
+    "invalid_citations": [],
+    "export_filename": "task_d2fda5ae5e39.md",
+    "latency_ms": 77814.41,
+    "steps": [
+      {
+        "step_index": 1,
+        "tool_name": "search_documents",
+        "status": "succeeded",
+        "result_summary": "检索“ReAct 范式”命中 5 条分块（覆盖 1 份文档，最高相似度 0.628）",
+        "error": null
+      },
+      {
+        "step_index": 2,
+        "tool_name": "search_documents",
+        "status": "succeeded",
+        "result_summary": "检索“Plan-and-Solve 范式”命中 5 条分块（覆盖 1 份文档，最高相似度 0.658）",
+        "error": null
+      },
+      {
+        "step_index": 3,
+        "tool_name": "search_documents",
+        "status": "succeeded",
+        "result_summary": "检索“Reflection 范式”命中 5 条分块（覆盖 1 份文档，最高相似度 0.548）",
+        "error": null
+      },
+      {
+        "step_index": 4,
+        "tool_name": "read_chunks",
+        "status": "succeeded",
+        "result_summary": "读取 8/8 个完整分块",
+        "error": null
+      },
+      {
+        "step_index": 5,
+        "tool_name": "validate_result",
+        "status": "succeeded",
+        "result_summary": "校验通过：有效引用 7 条（覆盖 1 份文档），无效引用 0 条",
+        "error": null
+      },
+      {
+        "step_index": 6,
+        "tool_name": "export_markdown",
+        "status": "succeeded",
+        "result_summary": "已导出 Markdown 至 task_d2fda5ae5e39.md（7768 字节）",
+        "error": null
+      }
+    ]
+  },
+  {
+    "label": "演示 3：练习题生成（3 道含题干/答案/解析与来源）",
+    "task_id": "task_b56d74901379",
+    "task_type": "quiz_generation",
+    "status": "completed",
+    "state_trace": [
+      "received",
+      "planning",
+      "validating_plan",
+      "executing_tools",
+      "checking_evidence",
+      "executing_tools",
+      "generating",
+      "validating_result",
+      "exporting",
+      "completed"
+    ],
+    "model_calls": 3,
+    "tool_calls": 6,
+    "tool_calls_valid": 6,
+    "retry_count": 0,
+    "repair_count": 0,
+    "cited_chunk_ids": [
+      "happy_ch02_transformer__c0006",
+      "happy_ch02_transformer__c0017",
+      "hello_ch03_llm_basics__c0038"
+    ],
+    "invalid_citations": [],
+    "export_filename": "task_b56d74901379.md",
+    "latency_ms": 57618.15,
+    "steps": [
+      {
+        "step_index": 1,
+        "tool_name": "search_documents",
+        "status": "succeeded",
+        "result_summary": "检索“注意力机制定义”命中 5 条分块（覆盖 2 份文档，最高相似度 0.710）",
+        "error": null
+      },
+      {
+        "step_index": 2,
+        "tool_name": "search_documents",
+        "status": "succeeded",
+        "result_summary": "检索“Transformer架构”命中 5 条分块（覆盖 2 份文档，最高相似度 0.684）",
+        "error": null
+      },
+      {
+        "step_index": 3,
+        "tool_name": "search_documents",
+        "status": "succeeded",
+        "result_summary": "检索“RAG与注意力机制”命中 5 条分块（覆盖 2 份文档，最高相似度 0.669）",
+        "error": null
+      },
+      {
+        "step_index": 4,
+        "tool_name": "read_chunks",
+        "status": "succeeded",
+        "result_summary": "读取 8/8 个完整分块",
+        "error": null
+      },
+      {
+        "step_index": 5,
+        "tool_name": "validate_result",
+        "status": "succeeded",
+        "result_summary": "校验通过：有效引用 3 条（覆盖 2 份文档），无效引用 0 条",
+        "error": null
+      },
+      {
+        "step_index": 6,
+        "tool_name": "export_markdown",
+        "status": "succeeded",
+        "result_summary": "已导出 Markdown 至 task_b56d74901379.md（4657 字节）",
+        "error": null
+      }
+    ]
+  },
+  {
+    "label": "演示 4：可重复错误恢复（search_documents 首次瞬时超时自动重试恢复）",
+    "task_id": "task_d28074ebbbf7",
+    "task_type": "factual_qa",
+    "status": "completed",
+    "state_trace": [
+      "received",
+      "planning",
+      "validating_plan",
+      "executing_tools",
+      "repairing",
+      "executing_tools",
+      "checking_evidence",
+      "executing_tools",
+      "generating",
+      "validating_result",
+      "exporting",
+      "completed"
+    ],
+    "model_calls": 3,
+    "tool_calls": 7,
+    "tool_calls_valid": 7,
+    "retry_count": 1,
+    "repair_count": 0,
+    "cited_chunk_ids": [
+      "course_study_guide_llm_core__c0002",
+      "rag_ch01_intro__c0001",
+      "rag_ch01_intro__c0014",
+      "rag_ch01_intro__c0017"
+    ],
+    "invalid_citations": [],
+    "export_filename": "task_d28074ebbbf7.md",
+    "latency_ms": 50471.98,
+    "steps": [
+      {
+        "step_index": 1,
+        "tool_name": "search_documents",
+        "status": "succeeded",
+        "result_summary": "[瞬时故障重试 1 次后恢复] 检索“RAG 基本流程”命中 5 条分块（覆盖 2 份文档，最高相似度 0.705）",
+        "error": null
+      },
+      {
+        "step_index": 2,
+        "tool_name": "search_documents",
+        "status": "succeeded",
+        "result_summary": "检索“RAG 适用场景”命中 5 条分块（覆盖 1 份文档，最高相似度 0.614）",
+        "error": null
+      },
+      {
+        "step_index": 3,
+        "tool_name": "search_documents",
+        "status": "succeeded",
+        "result_summary": "检索“RAG 简介”命中 5 条分块（覆盖 2 份文档，最高相似度 0.628）",
+        "error": null
+      },
+      {
+        "step_index": 4,
+        "tool_name": "read_chunks",
+        "status": "succeeded",
+        "result_summary": "读取 8/8 个完整分块",
+        "error": null
+      },
+      {
+        "step_index": 5,
+        "tool_name": "validate_result",
+        "status": "succeeded",
+        "result_summary": "校验通过：有效引用 4 条（覆盖 2 份文档），无效引用 0 条",
+        "error": null
+      },
+      {
+        "step_index": 6,
+        "tool_name": "export_markdown",
+        "status": "succeeded",
+        "result_summary": "已导出 Markdown 至 task_d28074ebbbf7.md（4490 字节）",
+        "error": null
+      }
+    ]
+  }
+]

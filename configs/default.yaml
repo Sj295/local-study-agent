@@ -1,4 +1,4 @@
-# LocalStudyAgent default configuration (PR1 / v0.1)
+# LocalStudyAgent default configuration (PR2 / v0.2)
 profile: "default"
 
 paths:
@@ -58,3 +58,15 @@ rag:
   max_context_chunks: 5
   max_chunk_chars_in_prompt: 900
   require_citations: true
+
+agent:
+  max_steps: 8
+  max_retries_per_step: 1
+  max_model_calls: 12
+  max_search_rounds: 3
+  max_context_chunks: 8
+  max_chunk_chars_in_prompt: 600
+  default_top_k: 5
+  generation_num_predict: 1500
+  export_by_default: true
+  enable_repair: true
