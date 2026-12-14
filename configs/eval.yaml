@@ -1,11 +1,13 @@
-# Evaluation configuration for PR1 (Group A) & PR2 (Group B + A/B comparison)
+# Evaluation configuration for PR1 (Group A), PR2 (Group B + A/B), and PR3 (Group C/D + A/B/C/D)
 base_config: "configs/default.yaml"
 
 corpus_dir: "data/corpus"
 dev_benchmark_path: "benchmarks/dev_tasks_30.json"
 output_path: "reports/eval_dev_group_a.json"
 ab_comparison_path: "reports/eval_dev_ab_comparison.json"
+abcd_comparison_path: "reports/eval_dev_abcd_comparison.json"
 fault_recovery_path: "reports/fault_recovery_verification.json"
+escalation_verification_path: "reports/pr3_escalation_verification.json"
 
 # Small bounded retrieval parameter sweep on dev set (no unbounded search)
 retrieval_sweep:
@@ -38,3 +40,44 @@ group_b:
   model_name: "qwen3:8b"
   output_path: "reports/eval_dev_group_b.json"
   max_tasks: 30
+
+# Stratified 12-task dev subset (6 categories x 2 tasks) for PR3 A/B/C/D comparison
+dev_subset_12_ids:
+  - "dev_01_attention_scale"
+  - "dev_05_dpo_vs_rlhf"
+  - "dev_06_compare_attention_sources"
+  - "dev_09_compare_traditional_agentic_rag"
+  - "dev_11_outline_transformer_modern"
+  - "dev_13_outline_agent_paradigms"
+  - "dev_16_quiz_attention"
+  - "dev_18_quiz_grpo_rl"
+  - "dev_22_plan_3day_rag"
+  - "dev_23_plan_2day_agent"
+  - "dev_26_refusal_exam_room"
+  - "dev_28_refusal_nonexistent_paper"
+
+# Group C: Local-first + Budget-Constrained Cloud Escalation (Router v1, PR3)
+group_c:
+  chunk_size_chars: 450
+  chunk_overlap_chars: 60
+  top_k: 5
+  local_model_name: "qwen3:8b"
+  cloud_model_id: "deepseek-v4.1-flash-1017"
+  router_version: "v1"
+  max_cloud_calls_per_task: 2
+  max_task_budget_cny: 0.50
+  max_experiment_budget_cny: 50.0
+  output_path: "reports/eval_dev_group_c.json"
+  task_ids_key: "dev_subset_12_ids"
+
+# Group D: Cloud Reference Agent (same state machine, tools, and step caps, PR3)
+group_d:
+  chunk_size_chars: 450
+  chunk_overlap_chars: 60
+  top_k: 5
+  cloud_model_id: "deepseek-v4.1-flash-1017"
+  max_cloud_calls_per_task: 10
+  max_task_budget_cny: 0.50
+  max_experiment_budget_cny: 50.0
+  output_path: "reports/eval_dev_group_d.json"
+  task_ids_key: "dev_subset_12_ids"

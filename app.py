@@ -1,4 +1,4 @@
-"""Streamlit UI for LocalStudyAgent (PR2 / v0.2: Library, Group B Local Agent Workbench with Cancel & Export, Logs)."""
+"""Streamlit UI for LocalStudyAgent (PR3 / v0.3: Library, Local/Hybrid/Cloud Workbench with Router v1 & Budget Scope, Logs)."""
 
 from __future__ import annotations
 
@@ -12,15 +12,23 @@ from typing import Any
 
 import streamlit as st
 
+from local_study_agent.agent.budget import ExperimentBudgetLedger
 from local_study_agent.agent.rag import PlainRAGPipeline
 from local_study_agent.agent.state_machine import LocalStudyAgent
-from local_study_agent.config import AppConfig, load_config
+from local_study_agent.config import AppConfig, load_config, resolve_cloud_api_key
 from local_study_agent.ingest.pipeline import IngestionPipeline
+from local_study_agent.models.cloud import CloudOpenAIAdapter
 from local_study_agent.models.ollama import OllamaAdapter
 from local_study_agent.retrieval.embedder import create_embedder
 from local_study_agent.retrieval.index import VectorIndex
 from local_study_agent.retrieval.retriever import Retriever
-from local_study_agent.schemas import AgentResponse, AgentState, Step
+from local_study_agent.schemas import (
+    AgentExecutionMode,
+    AgentResponse,
+    AgentState,
+    Step,
+    TaskBudget,
+)
 from local_study_agent.storage.sqlite_store import SQLiteStore
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -33,12 +41,20 @@ STATE_LABELS: dict[str, str] = {
     "checking_evidence": "检查证据",
     "generating": "生成结构化结果",
     "validating_result": "校验结果",
-    "repairing": "有界修复/重试",
+    "repairing": "本地有界修复/重试",
+    "escalating": "路由 v1 云端升级",
     "exporting": "导出 Markdown",
     "completed": "已完成",
     "insufficient_evidence": "资料不足/拒答",
     "failed": "执行失败",
     "cancelled": "已取消",
+}
+
+COMPLETION_SOURCE_LABELS: dict[str, str] = {
+    "local_only": "本地独立完成（0 云端调用）",
+    "cloud_escalated": "云端升级完成（路由 v1）",
+    "cloud_only": "纯云端参照完成",
+    "none": "未完成",
 }
 
 
@@ -47,6 +63,7 @@ class AgentJobState:
     """Thread-safe container for background Agent execution and live cancellation."""
 
     query: str
+    execution_mode: AgentExecutionMode = "local"
     cancel_event: threading.Event = field(default_factory=threading.Event)
     lock: threading.Lock = field(default_factory=threading.Lock)
     current_state: AgentState = "received"
@@ -89,21 +106,38 @@ def get_cached_embedder(backend: str, model_name: str, device: str, max_tokens: 
     return create_embedder(ecfg)
 
 
-def build_services(cfg: AppConfig):
-    store = SQLiteStore(cfg.resolve_path(cfg.paths.db_path))
+@st.cache_resource
+def get_session_experiment_ledger(max_experiment_budget_cny: float) -> ExperimentBudgetLedger:
+    return ExperimentBudgetLedger(max_cost_cny=max_experiment_budget_cny)
+
+
+def build_services(cfg: AppConfig, *, enable_cloud_for_run: bool = False):
+    run_cfg = cfg.model_copy(deep=True)
+    run_cfg.cloud_model.enabled = bool(enable_cloud_for_run)
+
+    store = SQLiteStore(run_cfg.resolve_path(run_cfg.paths.db_path))
     embedder = get_cached_embedder(
-        cfg.embedding.backend,
-        cfg.embedding.model_name,
-        cfg.embedding.device,
-        cfg.embedding.max_tokens,
-        cfg.embedding.query_instruction,
+        run_cfg.embedding.backend,
+        run_cfg.embedding.model_name,
+        run_cfg.embedding.device,
+        run_cfg.embedding.max_tokens,
+        run_cfg.embedding.query_instruction,
     )
-    index = VectorIndex(cfg.resolve_path(cfg.paths.index_dir), model_id=embedder.model_id)
-    retriever = Retriever(cfg, store, index, embedder)
-    model = OllamaAdapter(cfg.local_model)
-    rag = PlainRAGPipeline(cfg, store, retriever, model)
-    agent = LocalStudyAgent(cfg, store, retriever, model)
-    return store, embedder, index, retriever, model, rag, agent
+    index = VectorIndex(run_cfg.resolve_path(run_cfg.paths.index_dir), model_id=embedder.model_id)
+    retriever = Retriever(run_cfg, store, index, embedder)
+    local_model = OllamaAdapter(run_cfg.local_model)
+    cloud_model = CloudOpenAIAdapter(run_cfg.cloud_model)
+    exp_ledger = get_session_experiment_ledger(run_cfg.cloud_model.max_experiment_budget_cny)
+    rag = PlainRAGPipeline(run_cfg, store, retriever, local_model)
+    agent = LocalStudyAgent(
+        run_cfg,
+        store,
+        retriever,
+        local_model,
+        cloud_model=cloud_model,
+        experiment_ledger=exp_ledger,
+    )
+    return store, embedder, index, retriever, local_model, cloud_model, rag, agent, exp_ledger
 
 
 def render_library_page(cfg: AppConfig, store: SQLiteStore, index: VectorIndex, embedder) -> None:
@@ -185,19 +219,25 @@ def render_library_page(cfg: AppConfig, store: SQLiteStore, index: VectorIndex, 
 
 def _render_agent_response(resp: AgentResponse) -> None:
     status_label = STATE_LABELS.get(resp.status, resp.status)
-    m1, m2, m3, m4 = st.columns(4)
+    src_label = COMPLETION_SOURCE_LABELS.get(resp.completion_source, resp.completion_source)
+    cost_label = "费用未知" if resp.cost_unknown else f"¥{resp.cost_cny:.6f}"
+
+    m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("任务状态", status_label)
-    m2.metric("总耗时", f"{resp.latency_ms / 1000.0:.2f} s")
-    m3.metric(
-        "本地调用 / 工具执行",
-        f"{resp.model_calls} 次 / {resp.tool_calls_valid}/{resp.tool_calls}",
-    )
-    m4.metric("云端调用 / 费用", f"{resp.cloud_calls} 次 / ¥{resp.cost_cny:.2f}")
+    m2.metric("完成来源", "本地独立" if resp.completion_source == "local_only" else (
+        "云端升级" if resp.completion_source == "cloud_escalated" else (
+            "纯云端" if resp.completion_source == "cloud_only" else "未完成"
+        )
+    ))
+    m3.metric("总耗时", f"{resp.latency_ms / 1000.0:.2f} s")
+    m4.metric("本地 / 云端模型调用", f"{resp.local_model_calls} / {resp.cloud_calls}")
+    m5.metric("云端费用", cost_label)
 
     trace_display = " → ".join(STATE_LABELS.get(s, s) for s in resp.state_trace)
     st.caption(
-        f"**任务 ID**：`{resp.task_id}` · **类型**：`{resp.task_type}` · "
-        f"**重试 / 修复**：`{resp.retry_count}` / `{resp.repair_count}`"
+        f"**任务 ID**：`{resp.task_id}` · **模式**：`{resp.execution_mode}` · **路由**：`{resp.router_version}` · "
+        f"**结果来源**：{src_label} · **工具调用**：`{resp.tool_calls_valid}/{resp.tool_calls}` · "
+        f"**重试/修复**：`{resp.retry_count}/{resp.repair_count}` · **价格表日期**：`{resp.price_date}`"
     )
     st.caption(f"**状态机轨迹**：{trace_display}")
 
@@ -208,6 +248,41 @@ def _render_agent_response(resp: AgentResponse) -> None:
             st.warning(f"任务已取消：{resp.failure_reason}")
         else:
             st.error(f"失败原因：{resp.failure_reason}")
+
+    # PR3 Escalation & Uploaded Scope Details
+    if resp.escalations or resp.cloud_calls > 0:
+        st.subheader("云端协同、升级原因与实际上传范围")
+        if resp.escalations:
+            st.dataframe(
+                [
+                    {
+                        "触发编号": e.trigger_code,
+                        "阶段": e.stage,
+                        "是否升级": "是" if e.escalated else f"否（{e.denied_reason}）",
+                        "结果": "成功" if e.succeeded else (e.error or "未通过/未执行"),
+                        "云端模型": e.cloud_model_id or "-",
+                        "上传片段数": len(e.uploaded_chunk_ids),
+                        "上传字符数": e.uploaded_chars,
+                        "费用(元)": f"¥{e.cost_cny:.6f}" if not e.cost_unknown else "未知",
+                        "原因说明": e.reason,
+                    }
+                    for e in resp.escalations
+                ],
+                use_container_width=True,
+                hide_index=True,
+            )
+        if resp.cloud_uploaded_chunks:
+            st.info(
+                f"本次云端调用仅发送了 **{len(resp.cloud_uploaded_chunks)}** 个必要检索片段"
+                f"（累计 prompt 约 {resp.cloud_uploaded_chars} 字符，未上传完整资料库）："
+                + ", ".join(f"`{cid}`" for cid in resp.cloud_uploaded_chunks)
+            )
+        elif resp.cloud_calls > 0:
+            st.info(
+                f"本次云端调用仅发送了任务规划/目录元数据（约 {resp.cloud_uploaded_chars} 字符），未上传任何分块正文。"
+            )
+        else:
+            st.caption("本次任务未向云端发送任何网络请求（0 片段上传，费用 ¥0.00）。")
 
     # Execution steps summary (tool name + status + concise summary; no private CoT)
     st.subheader(f"工具执行步骤（共 {len(resp.steps)} 步，上限 8 步）")
@@ -282,13 +357,22 @@ def _render_agent_response(resp: AgentResponse) -> None:
         st.caption("本次任务未引用分块证据。")
 
 
-def render_agent_workbench(cfg: AppConfig, store: SQLiteStore, agent: LocalStudyAgent) -> None:
-    st.header("任务工作台（PR2：纯本地多步 Agent · 对照组 B）")
-    st.info(
-        "当前运行 **纯本地状态机 Agent（对照组 B）**：支持任务规划、受限工具调用"
-        "（`search_documents` / `read_chunks` / `validate_result` / `export_markdown`）、"
-        "有界修复重试、安全导出与随时取消；全程完全离线（云端调用 0 次）。"
-    )
+def render_agent_workbench(
+    cfg: AppConfig,
+    store: SQLiteStore,
+    agent: LocalStudyAgent,
+    *,
+    execution_mode: AgentExecutionMode,
+    max_cloud_calls: int,
+    max_task_budget_cny: float,
+    exp_ledger: ExperimentBudgetLedger,
+) -> None:
+    mode_headers = {
+        "local": "任务工作台（完全本地 · 对照组 B）",
+        "hybrid": "任务工作台（允许云端辅助 · 路由 v1 · 对照组 C）",
+        "cloud": "任务工作台（纯云端参照 · 对照组 D）",
+    }
+    st.header(mode_headers[execution_mode])
 
     docs = store.list_documents()
     if not docs:
@@ -302,18 +386,51 @@ def render_agent_workbench(cfg: AppConfig, store: SQLiteStore, agent: LocalStudy
         format_func=lambda k: doc_options[k],
     )
 
-    c1, c2 = st.columns(2)
+    # Explicit privacy & upload-scope disclosure banner
+    if execution_mode == "local":
+        st.info(
+            "**当前为完全本地模式（默认离线）**：仅调用本地 Ollama 与本地向量索引，"
+            "云端预算硬锁定为 0 次 / ¥0.00，绝不向外部发起任何网络请求。"
+        )
+    else:
+        scope_text = (
+            "、".join(doc_options[d] for d in selected_doc_ids)
+            if selected_doc_ids
+            else f"全部已入库 {len(docs)} 份文档（仅发送检索命中的必要片段）"
+        )
+        key_ok = bool(resolve_cloud_api_key())
+        exp_sum = exp_ledger.summary()
+        st.warning(
+            f"**云端协同数据边界提示（`{execution_mode}` 模式 · 模型 `{cfg.cloud_model.model_id}`）**：\n"
+            f"- **将上传的必要资料范围**：仅在触发升级（`hybrid`）或当前推理步骤（`cloud`）时，发送本步检索选中的最多 **{cfg.cloud_model.max_context_chunks_to_cloud} 个分块片段**，绝不上传完整资料库。当前检索文档范围：{scope_text}。\n"
+            f"- **预算与调用硬约束**：单任务最多 **{max_cloud_calls} 次**云端调用、费用上限 **¥{max_task_budget_cny:.2f}**；"
+            f"本次会话实验账本已用 **¥{exp_sum['spent_cny']:.4f} / ¥{exp_sum['max_experiment_budget_cny']:.2f}**"
+            f"（价格表日期 `{cfg.cloud_model.pricing.price_date}`，输入 ¥{cfg.cloud_model.pricing.input_per_1m_cny}/M、输出 ¥{cfg.cloud_model.pricing.output_per_1m_cny}/M）。\n"
+            + (
+                "- **API 密钥状态**：已检测到环境变量密钥（日志与界面绝不输出明文密钥）。"
+                if key_ok
+                else "- **API 密钥状态**：未检测到 `CLOUD_API_KEY` / `DASHSCOPE_API_KEY`，若触发云端调用将明确报错且不产生泄露。"
+            )
+        )
+
+    c1, c2, c3 = st.columns(3)
     enable_export = c1.checkbox("完成后自动导出 Markdown 至 runs/exports/", value=True)
     inject_fault = c2.checkbox(
-        "演练故障恢复（注入 search_documents 首次瞬时超时）",
+        "演练工具故障恢复（search 首次超时）",
         value=False,
-        help="用于复现 PR2 错误恢复：首次检索触发 transient_timeout，Agent 自动重试 1 次后恢复完成。",
+        help="注入 search_documents 首次 transient_timeout，验证有界重试 1 次恢复。",
+    )
+    inject_local_t3 = c3.checkbox(
+        "演练路由 v1 升级（模拟本地校验失败 T3）",
+        value=False,
+        disabled=(execution_mode != "hybrid"),
+        help="仅 hybrid 模式可用：模拟本地生成及修复输出虚假引用，复现“本地失败→T3升级→云端校验→完成”。",
     )
 
     presets = [
+        "根据注意力机制讲义编写 2 道概念练习题，每题给出题干、正确答案、简短解析并标注引用。",
         "比较已导入讲义对 Transformer 注意力机制（自注意力、掩码自注意力与多头注意力）的解释重点，标明来源。",
         "根据课程讲义整理智能体三种经典范式（ReAct、Plan-and-Solve、Reflection）的复习提纲并标注来源。",
-        "根据注意力机制讲义编写 3 道概念练习题，每题给出题干、正确答案、简短解析并标注引用。",
         "依据 Transformer 与 RAG 讲义制定一份 2 天复习计划，每天包含学习主题与自测任务，并标明来源。",
         "请根据已导入课程资料查出 2026 年秋季学期本课程期末考试的教室号与座次表。",
     ]
@@ -325,8 +442,13 @@ def render_agent_workbench(cfg: AppConfig, store: SQLiteStore, agent: LocalStudy
     is_running = bool(job is not None and not job.done)
 
     btn_col1, btn_col2 = st.columns([1, 1])
+    run_label = {
+        "local": "运行本地 Agent 任务（对照组 B）",
+        "hybrid": "运行混合协同任务（对照组 C · 路由 v1）",
+        "cloud": "运行云端参照任务（对照组 D）",
+    }[execution_mode]
     start_clicked = btn_col1.button(
-        "运行本地 Agent 任务",
+        run_label,
         type="primary",
         disabled=is_running or not query.strip(),
     )
@@ -341,21 +463,36 @@ def render_agent_workbench(cfg: AppConfig, store: SQLiteStore, agent: LocalStudy
         st.warning("已发送取消信号，将在当前步骤边界立即停止所有后续模型与工具调用...")
 
     if start_clicked and query.strip():
-        new_job = AgentJobState(query=query.strip())
+        new_job = AgentJobState(query=query.strip(), execution_mode=execution_mode)
         fault_spec = (
             {"tool": "search_documents", "fail_times": 1, "error_type": "transient_timeout"}
             if inject_fault
             else None
         )
+        local_fault_spec = (
+            {"stage": "generating", "fail_times": 2, "error_type": "invalid_citation"}
+            if (inject_local_t3 and execution_mode == "hybrid")
+            else None
+        )
         run_docs = list(selected_doc_ids) if selected_doc_ids else None
+        task_budget = TaskBudget(
+            max_steps=cfg.agent.max_steps,
+            max_retries_per_step=cfg.agent.max_retries_per_step,
+            max_model_calls=cfg.agent.max_model_calls,
+            max_cloud_calls=0 if execution_mode == "local" else int(max_cloud_calls),
+            max_cost_cny=0.0 if execution_mode == "local" else float(max_task_budget_cny),
+        )
 
         def _worker() -> None:
             try:
                 resp = agent.run(
                     new_job.query,
                     doc_ids=run_docs,
+                    execution_mode=execution_mode,
+                    budget=task_budget,
                     export=enable_export,
                     fault_injection=fault_spec,
+                    local_fault_injection=local_fault_spec,
                     persist_task=True,
                     cancel_check=new_job.cancel_event.is_set,
                     on_progress=new_job.on_progress,
@@ -381,7 +518,7 @@ def render_agent_workbench(cfg: AppConfig, store: SQLiteStore, agent: LocalStudy
         cur_state, live_steps, done, resp, err, elapsed = job.snapshot()
         if not done:
             st.info(
-                f"正在执行任务：**{STATE_LABELS.get(cur_state, cur_state)}**（已耗时 {elapsed:.1f} s）"
+                f"正在执行任务（`{job.execution_mode}`）：**{STATE_LABELS.get(cur_state, cur_state)}**（已耗时 {elapsed:.1f} s）"
                 + (" · 正在响应取消请求..." if job.cancel_event.is_set() else "")
             )
             if live_steps:
@@ -408,7 +545,7 @@ def render_agent_workbench(cfg: AppConfig, store: SQLiteStore, agent: LocalStudy
 
 def render_rag_workbench(cfg: AppConfig, store: SQLiteStore, rag: PlainRAGPipeline) -> None:
     st.header("任务工作台（PR1 基线：普通 RAG · 对照组 A）")
-    st.caption("单次检索 + 结构化生成基线，保留用于与 PR2 多步 Agent（对照组 B）对比。")
+    st.caption("单次检索 + 结构化生成基线，保留用于与多步 Agent（对照组 B/C/D）对比。")
 
     docs = store.list_documents()
     if not docs:
@@ -438,23 +575,38 @@ def render_rag_workbench(cfg: AppConfig, store: SQLiteStore, rag: PlainRAGPipeli
                     st.write(ev.quote)
 
 
-def render_logs_page(cfg: AppConfig, store: SQLiteStore) -> None:
+def render_logs_page(cfg: AppConfig, store: SQLiteStore, exp_ledger: ExperimentBudgetLedger) -> None:
     st.header("实验与调用记录")
     tasks = store.list_tasks(limit=30)
-    events = store.list_events(limit=150)
+    events = store.list_events(limit=200)
 
-    col1, col2, col3, col4 = st.columns(4)
+    cloud_events = [e for e in events if e.metadata.get("is_cloud", False) and not e.stage.endswith("budget_denied")]
+    total_cloud_cost = sum(e.cost_cny for e in cloud_events)
+    escalation_events = [e for e in events if e.stage == "router_v1_escalate"]
+
+    col1, col2, col3, col4, col5 = st.columns(5)
     col1.metric("已记录任务数", len(tasks))
-    col2.metric("本地调用/事件记录", len(events))
-    col3.metric("云端 API 调用次数", 0)
-    col4.metric("累计云端费用", "¥0.00")
+    col2.metric("运行事件总数", len(events))
+    col3.metric("云端 API 调用次数", len(cloud_events))
+    col4.metric("路由 v1 升级次数", len(escalation_events))
+    col5.metric("累计记录云端费用", f"¥{total_cloud_cost:.6f}")
+
+    exp_sum = exp_ledger.summary()
+    st.caption(
+        f"当前会话实验总预算账本：已用 ¥{exp_sum['spent_cny']:.6f} / 上限 ¥{exp_sum['max_experiment_budget_cny']:.2f}"
+        f"（已发调用 {exp_sum['calls_used']} 次，价格表日期 `{cfg.cloud_model.pricing.price_date}`）"
+    )
 
     if tasks:
         st.subheader("最近任务与执行轨迹（SQLite 持久化）")
         for t in tasks[:10]:
             t_steps = store.list_steps(t.task_id)
+            t_evts = store.list_events(limit=50, task_id=t.task_id)
+            t_cloud = [e for e in t_evts if e.metadata.get("is_cloud", False) and not e.stage.endswith("budget_denied")]
+            t_cost = sum(e.cost_cny for e in t_cloud)
+            src_tag = f"云端 {len(t_cloud)} 次 / ¥{t_cost:.5f}" if t_cloud else "纯本地完成 (0 云端)"
             with st.expander(
-                f"[{STATE_LABELS.get(t.status, t.status)}] {t.task_id} · {t.goal[:60]}（{len(t_steps)} 步）"
+                f"[{STATE_LABELS.get(t.status, t.status)}] {t.task_id} · {t.goal[:55]}（{len(t_steps)} 步 · {src_tag}）"
             ):
                 if t_steps:
                     st.dataframe(
@@ -491,7 +643,7 @@ def render_logs_page(cfg: AppConfig, store: SQLiteStore) -> None:
                 )
 
     if events:
-        st.subheader("最近运行事件（SQLite 持久化）")
+        st.subheader("最近运行事件（含升级原因、Token 与费用账本）")
         st.dataframe(
             [
                 {
@@ -499,50 +651,69 @@ def render_logs_page(cfg: AppConfig, store: SQLiteStore) -> None:
                     "任务 ID": e.task_id,
                     "阶段": e.stage,
                     "模型": e.model_id,
+                    "云端": "是" if e.metadata.get("is_cloud", False) else "否",
                     "工具": e.tool_name,
+                    "升级原因": e.escalation_reason or "",
                     "耗时(ms)": round(e.latency_ms, 1),
                     "输入Token": e.prompt_tokens,
                     "输出Token": e.completion_tokens,
+                    "费用(元)": round(e.cost_cny, 6),
                     "结束原因": e.done_reason or "",
                     "错误": e.error or "",
                 }
-                for e in events[:80]
+                for e in events[:100]
             ],
             use_container_width=True,
             hide_index=True,
         )
 
-    st.subheader("已保存的离线评测报告（PR1 / PR2）")
+    st.subheader("已保存的离线与云端评测报告（PR1 / PR2 / PR3）")
     reports_dir = PROJECT_ROOT / "reports"
     for fname in (
+        "eval_dev_abcd_comparison.json",
+        "pr3_escalation_verification.json",
+        "eval_dev_group_c.json",
+        "eval_dev_group_d.json",
         "eval_dev_ab_comparison.json",
         "eval_dev_group_b.json",
         "fault_recovery_verification.json",
         "eval_dev_group_a.json",
-        "probe_20_qwen3_8b.json",
     ):
         fpath = reports_dir / fname
         if fpath.exists():
             data = json.loads(fpath.read_text(encoding="utf-8"))
             with st.expander(f"报告文件：{fname}"):
                 summary_obj = (
-                    data.get("group_b_summary")
+                    data.get("group_c_summary")
+                    or data.get("group_d_summary")
+                    or data.get("group_b_summary")
                     or data.get("group_a_summary")
                     or data.get("summary")
-                    or {k: v for k, v in data.items() if k not in {"per_task_diff", "group_a_results", "group_b_results"}}
+                    or {
+                        k: v
+                        for k, v in data.items()
+                        if k
+                        not in {
+                            "per_task_diff",
+                            "group_a_results",
+                            "group_b_results",
+                            "group_c_results",
+                            "group_d_results",
+                        }
+                    }
                 )
                 st.json(summary_obj)
 
 
 def main() -> None:
-    st.set_page_config(page_title="LocalStudyAgent (PR2 / v0.2)", layout="wide")
+    st.set_page_config(page_title="LocalStudyAgent (PR3 / v0.3)", layout="wide")
 
     with st.sidebar:
         st.title("LocalStudyAgent")
-        st.caption("面向课程资料的本地优先学习助手 · v0.2")
+        st.caption("面向课程资料的本地优先学习助手 · v0.3 (PR3)")
 
         profile = st.selectbox(
-            "运行配置（支持热切换）",
+            "本地模型配置（支持热切换）",
             options=["configs/default.yaml", "configs/fast_4b.yaml"],
             format_func=lambda p: "默认主模型 (Qwen3-8B)" if "default" in p else "快速基线 (Qwen3-4B)",
         )
@@ -550,16 +721,64 @@ def main() -> None:
 
         engine_mode = st.radio(
             "执行引擎",
-            options=["agent_b", "rag_a"],
-            format_func=lambda m: "纯本地 Agent（对照组 B · PR2）" if m == "agent_b" else "普通 RAG（对照组 A · PR1）",
+            options=["agent", "rag_a"],
+            format_func=lambda m: "多步 Agent 状态机（B / C / D）" if m == "agent" else "普通 RAG 基线（对照组 A）",
         )
 
-        st.markdown("**协同模式**：`完全本地（离线优先）`")
+        # Explicit collaboration mode switcher — ALWAYS defaults to "local" (offline-first!)
+        execution_mode: AgentExecutionMode = "local"
+        max_cloud_calls = 0
+        max_task_budget_cny = 0.0
+        if engine_mode == "agent":
+            execution_mode = st.radio(
+                "协同模式（默认完全本地）",
+                options=["local", "hybrid", "cloud"],
+                index=0,
+                format_func=lambda m: {
+                    "local": "完全本地（local · 对照组 B · 默认）",
+                    "hybrid": "允许云端辅助（hybrid · 对照组 C · 路由 v1）",
+                    "cloud": "纯云端参照（cloud · 对照组 D）",
+                }[m],
+            )
+            if execution_mode == "hybrid":
+                max_cloud_calls = st.slider(
+                    "单任务云端调用上限（含重试）",
+                    min_value=0,
+                    max_value=4,
+                    value=cfg.cloud_model.max_requests_per_task,
+                )
+                max_task_budget_cny = st.number_input(
+                    "单任务云端预算上限（元）",
+                    min_value=0.0,
+                    max_value=5.0,
+                    value=float(cfg.cloud_model.max_budget_cny),
+                    step=0.1,
+                    format="%.2f",
+                )
+            elif execution_mode == "cloud":
+                max_cloud_calls = st.slider(
+                    "单任务云端调用上限",
+                    min_value=0,
+                    max_value=12,
+                    value=cfg.cloud_model.max_cloud_mode_requests_per_task,
+                )
+                max_task_budget_cny = st.number_input(
+                    "单任务云端预算上限（元）",
+                    min_value=0.0,
+                    max_value=5.0,
+                    value=float(cfg.cloud_model.max_budget_cny),
+                    step=0.1,
+                    format="%.2f",
+                )
+
         st.caption(
-            f"安全限制：最多 {cfg.agent.max_steps} 步 · 单步最多修复 {cfg.agent.max_retries_per_step} 次 · "
-            f"模型调用上限 {cfg.agent.max_model_calls} 次"
+            f"状态机上限：最多 {cfg.agent.max_steps} 步 · 单步修复 {cfg.agent.max_retries_per_step} 次 · "
+            f"模型总调用 {cfg.agent.max_model_calls} 次"
         )
-        st.caption("云端升级开关：默认关闭（PR3 启用预算约束路由）")
+        st.caption(
+            f"云端模型：`{cfg.cloud_model.model_id}` · 价格表 `{cfg.cloud_model.pricing.price_date}` · "
+            f"密钥：{'已配置' if resolve_cloud_api_key() else '未配置'}"
+        )
 
         page = st.radio("页面导航", ["资料库", "任务工作台", "实验与调用记录"])
 
@@ -572,17 +791,28 @@ def main() -> None:
         except Exception:
             st.error("本地 Ollama 未启动（请运行 ./scripts/start_local_model.sh）")
 
-    store, embedder, index, _retriever, _model, rag, agent = build_services(cfg)
+    enable_cloud_for_run = execution_mode in {"hybrid", "cloud"} and max_cloud_calls > 0 and max_task_budget_cny > 0.0
+    store, embedder, index, _retriever, _local_m, _cloud_m, rag, agent, exp_ledger = build_services(
+        cfg, enable_cloud_for_run=enable_cloud_for_run
+    )
 
     if page == "资料库":
         render_library_page(cfg, store, index, embedder)
     elif page == "任务工作台":
-        if engine_mode == "agent_b":
-            render_agent_workbench(cfg, store, agent)
+        if engine_mode == "agent":
+            render_agent_workbench(
+                cfg,
+                store,
+                agent,
+                execution_mode=execution_mode,
+                max_cloud_calls=max_cloud_calls,
+                max_task_budget_cny=max_task_budget_cny,
+                exp_ledger=exp_ledger,
+            )
         else:
             render_rag_workbench(cfg, store, rag)
     else:
-        render_logs_page(cfg, store)
+        render_logs_page(cfg, store, exp_ledger)
 
 
 if __name__ == "__main__":

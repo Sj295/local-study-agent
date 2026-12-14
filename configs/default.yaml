@@ -1,4 +1,4 @@
-# LocalStudyAgent default configuration (PR2 / v0.2)
+# LocalStudyAgent default configuration (PR3 / v0.3)
 profile: "default"
 
 paths:
@@ -26,12 +26,29 @@ local_model:
   unload_after_batch: true
 
 cloud_model:
-  enabled: false
-  provider: "openai-compatible"
-  base_url: ""
-  model_id: ""
-  max_requests_per_task: 0
-  max_budget_cny: 0.0
+  enabled: false  # Offline-first default; enable explicitly via CLI/UI or CLOUD_API_ENABLED=true
+  provider: "dashscope-openai-compatible"
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  model_id: "deepseek-v4.1-flash-1017"
+  api_version: "openai-chat-completions-v1"
+  temperature: 0.0
+  seed: 42
+  enable_thinking: false
+  max_tokens: 1500
+  timeout_seconds: 60
+  max_requests_per_task: 2
+  max_cloud_mode_requests_per_task: 10
+  max_budget_cny: 0.50
+  max_experiment_budget_cny: 50.0
+  max_input_tokens_per_call: 6000
+  max_context_chunks_to_cloud: 6
+  router_version: "v1"
+  pricing:
+    price_date: "2026-12-08"
+    currency: "CNY"
+    pricing_source: "阿里云百炼（DashScope）deepseek-v4.1-flash-1017 忙时保守按量标准价（缓存未命中：输入 ¥2.00/百万 tokens，输出 ¥8.00/百万 tokens；闲时 5 折）"
+    input_per_1m_cny: 2.0
+    output_per_1m_cny: 8.0
 
 embedding:
   backend: "bge"

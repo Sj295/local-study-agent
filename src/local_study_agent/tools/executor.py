@@ -385,11 +385,37 @@ def build_export_markdown(
     steps: list[Step],
     latency_ms: float,
     model_calls: int,
+    local_model_calls: int | None = None,
     cloud_calls: int = 0,
     cost_cny: float = 0.0,
+    cost_unknown: bool = False,
+    execution_mode: str = "local",
+    completion_source: str = "local_only",
+    cloud_model_id: str = "",
+    price_date: str = "",
+    escalation_summary: str = "",
 ) -> str:
     """Render a self-contained Markdown deliverable with task metadata, steps, and citations."""
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    mode_labels = {
+        "local": "完全本地（纯本地 Agent · 对照组 B）",
+        "hybrid": "本地优先 + 预算约束云端协同（路由 v1 · 对照组 C）",
+        "cloud": "云端参照 Agent（对照组 D）",
+    }
+    source_labels = {
+        "local_only": "本地独立完成",
+        "cloud_escalated": "云端升级完成",
+        "cloud_only": "纯云端完成",
+        "none": "未完成",
+    }
+    local_calls_val = (model_calls - cloud_calls) if local_model_calls is None else local_model_calls
+    cost_display = "费用未知（价格未配置）" if cost_unknown else f"¥{cost_cny:.4f}"
+    if price_date and cloud_calls > 0:
+        cost_display += f"（价格表日期：{price_date}）"
+    model_display = f"`{model_id}`"
+    if cloud_model_id and cloud_model_id != model_id and cloud_calls > 0:
+        model_display = f"`{model_id}` + 云端 `{cloud_model_id}`"
+
     lines = [
         f"# LocalStudyAgent 学习任务成果（{task_id}）",
         "",
@@ -399,22 +425,28 @@ def build_export_markdown(
         "| --- | --- |",
         f"| 任务 ID | `{task_id}` |",
         f"| 任务类型 | `{task_type}` |",
-        f"| 任务状态 | `{status}` |",
-        f"| 推理模式 | 完全本地（纯本地 Agent · 对照组 B） |",
-        f"| 模型标识 | `{model_id}` |",
-        f"| 本地模型调用 / 云端调用 | {model_calls} / {cloud_calls} |",
-        f"| 总耗时 / 云端费用 | {latency_ms:.0f} ms / ¥{cost_cny:.2f} |",
+        f"| 任务状态 | `{status}`（{source_labels.get(completion_source, completion_source)}） |",
+        f"| 推理模式 | {mode_labels.get(execution_mode, execution_mode)} |",
+        f"| 模型标识 | {model_display} |",
+        f"| 本地模型调用 / 云端调用 | {local_calls_val} / {cloud_calls}（总计 {model_calls}） |",
+        f"| 总耗时 / 云端费用 | {latency_ms:.0f} ms / {cost_display} |",
         f"| 生成时间 | {now_iso} |",
-        "",
-        "## 用户目标",
-        "",
-        f"> {query}",
-        "",
-        "## 执行结果",
-        "",
-        answer.strip(),
-        "",
     ]
+    if escalation_summary:
+        lines.append(f"| 云端升级说明 | {escalation_summary} |")
+    lines.extend(
+        [
+            "",
+            "## 用户目标",
+            "",
+            f"> {query}",
+            "",
+            "## 执行结果",
+            "",
+            answer.strip(),
+            "",
+        ]
+    )
 
     if evidence:
         lines.extend(["## 可定位参考来源", ""])

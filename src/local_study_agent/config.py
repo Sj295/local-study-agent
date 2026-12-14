@@ -4,11 +4,20 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import yaml
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
+
+
+def resolve_cloud_api_key() -> str:
+    """Resolve cloud API key from environment without ever storing it in AppConfig."""
+    for env_name in ("CLOUD_API_KEY", "DASHSCOPE_API_KEY"):
+        val = os.getenv(env_name, "").strip()
+        if val:
+            return val
+    return ""
 
 
 class PathsConfig(BaseModel):
@@ -37,13 +46,42 @@ class LocalModelConfig(BaseModel):
     unload_after_batch: bool = True
 
 
+class CloudPricingConfig(BaseModel):
+    """Recorded pricing table with explicit date; None rates mark cost_unknown=True."""
+
+    price_date: str = "2026-12-08"
+    currency: str = "CNY"
+    pricing_source: str = (
+        "阿里云百炼（DashScope）deepseek-v4.1-flash-1017 忙时保守按量标准价"
+        "（缓存未命中：输入 ¥2.00/百万 tokens，输出 ¥8.00/百万 tokens；闲时 5 折）"
+    )
+    input_per_1m_cny: float | None = Field(default=2.0, ge=0.0)
+    output_per_1m_cny: float | None = Field(default=8.0, ge=0.0)
+
+    @property
+    def is_known(self) -> bool:
+        return self.input_per_1m_cny is not None and self.output_per_1m_cny is not None
+
+
 class CloudModelConfig(BaseModel):
     enabled: bool = False
-    provider: str = "openai-compatible"
-    base_url: str = ""
-    model_id: str = ""
-    max_requests_per_task: int = Field(default=0, ge=0)
-    max_budget_cny: float = Field(default=0.0, ge=0.0)
+    provider: str = "dashscope-openai-compatible"
+    base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model_id: str = "deepseek-v4.1-flash-1017"
+    api_version: str = "openai-chat-completions-v1"
+    temperature: float = Field(default=0.0, ge=0.0, le=2.0)
+    seed: int = 42
+    enable_thinking: bool = False
+    max_tokens: int = Field(default=1500, ge=64, le=8192)
+    timeout_seconds: int = Field(default=60, ge=5, le=300)
+    max_requests_per_task: int = Field(default=2, ge=0, le=20)
+    max_cloud_mode_requests_per_task: int = Field(default=10, ge=0, le=30)
+    max_budget_cny: float = Field(default=0.50, ge=0.0)
+    max_experiment_budget_cny: float = Field(default=50.0, ge=0.0)
+    max_input_tokens_per_call: int = Field(default=6000, ge=256, le=32768)
+    max_context_chunks_to_cloud: int = Field(default=6, ge=1, le=12)
+    router_version: Literal["v1", "v2"] = "v1"
+    pricing: CloudPricingConfig = Field(default_factory=CloudPricingConfig)
 
 
 class EmbeddingConfig(BaseModel):
@@ -110,7 +148,7 @@ class AppConfig(BaseModel):
     def safe_dict(self) -> dict[str, Any]:
         """Return a serializable config dict guaranteed not to contain secrets."""
         data = self.model_dump()
-        data["cloud_model"]["api_key_configured"] = bool(os.getenv("CLOUD_API_KEY", "").strip())
+        data["cloud_model"]["api_key_configured"] = bool(resolve_cloud_api_key())
         return data
 
 
@@ -178,6 +216,30 @@ def load_config(
     cloud_model_id = os.getenv("CLOUD_MODEL_ID", "").strip()
     if cloud_model_id:
         raw.setdefault("cloud_model", {})["model_id"] = cloud_model_id
+
+    cloud_max_req = os.getenv("CLOUD_MAX_REQUESTS_PER_TASK", "").strip()
+    if cloud_max_req.isdigit():
+        raw.setdefault("cloud_model", {})["max_requests_per_task"] = int(cloud_max_req)
+
+    cloud_max_budget = os.getenv("CLOUD_MAX_BUDGET_CNY", "").strip()
+    if cloud_max_budget:
+        try:
+            raw.setdefault("cloud_model", {})["max_budget_cny"] = float(cloud_max_budget)
+        except ValueError:
+            pass
+
+    cloud_exp_budget = os.getenv("CLOUD_MAX_EXPERIMENT_BUDGET_CNY", "").strip()
+    if cloud_exp_budget:
+        try:
+            raw.setdefault("cloud_model", {})["max_experiment_budget_cny"] = float(cloud_exp_budget)
+        except ValueError:
+            pass
+
+    cloud_thinking_env = os.getenv("CLOUD_ENABLE_THINKING", "").strip().lower()
+    if cloud_thinking_env in {"true", "1", "yes"}:
+        raw.setdefault("cloud_model", {})["enable_thinking"] = True
+    elif cloud_thinking_env in {"false", "0", "no"}:
+        raw.setdefault("cloud_model", {})["enable_thinking"] = False
 
     raw["project_root"] = str(root)
     return AppConfig.model_validate(raw)

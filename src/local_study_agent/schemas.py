@@ -195,12 +195,17 @@ AgentState = Literal[
     "generating",
     "validating_result",
     "repairing",
+    "escalating",
     "exporting",
     "completed",
     "insufficient_evidence",
     "failed",
     "cancelled",
 ]
+
+AgentExecutionMode = Literal["local", "hybrid", "cloud"]
+
+CompletionSource = Literal["local_only", "cloud_escalated", "cloud_only", "none"]
 
 
 class AgentPlanStep(BaseModel):
@@ -391,10 +396,35 @@ class ExportArtifact(BaseModel):
     size_bytes: int = Field(ge=0)
 
 
+class EscalationRecord(BaseModel):
+    """Audit record for every Router v1/v2 escalation decision (attempted, succeeded, or denied)."""
+
+    trigger_code: str
+    stage: str
+    reason: str
+    escalated: bool = False
+    denied_reason: str | None = None
+    cloud_model_id: str = ""
+    uploaded_chunk_ids: list[str] = Field(default_factory=list)
+    uploaded_doc_ids: list[str] = Field(default_factory=list)
+    uploaded_chars: int = 0
+    cost_cny: float = 0.0
+    cost_unknown: bool = False
+    succeeded: bool = False
+    error: str | None = None
+
+
 class AgentResponse(BaseModel):
     task_id: str
     query: str
-    mode: Literal["local_agent_group_b"] = "local_agent_group_b"
+    mode: Literal[
+        "local_agent_group_b",
+        "hybrid_agent_group_c",
+        "cloud_agent_group_d",
+    ] = "local_agent_group_b"
+    execution_mode: AgentExecutionMode = "local"
+    router_version: str = "v1"
+    completion_source: CompletionSource = "none"
     task_type: TaskCategory = "general_study"
     status: TaskStatus
     final_state: AgentState
@@ -413,13 +443,21 @@ class AgentResponse(BaseModel):
     export_artifact: ExportArtifact | None = None
     truncated: bool = False
     model_id: str = ""
+    cloud_model_id: str = ""
     model_calls: int = 0
+    local_model_calls: int = 0
     tool_calls: int = 0
     tool_calls_valid: int = 0
     retry_count: int = 0
     repair_count: int = 0
     cloud_calls: int = 0
     cost_cny: float = 0.0
+    cost_unknown: bool = False
+    price_date: str = ""
+    escalations: list[EscalationRecord] = Field(default_factory=list)
+    cloud_uploaded_chunks: list[str] = Field(default_factory=list)
+    cloud_uploaded_chars: int = 0
+    budget_summary: dict[str, Any] = Field(default_factory=dict)
     latency_ms: float = 0.0
     failure_reason: str | None = None
     run_events: list[RunEvent] = Field(default_factory=list)

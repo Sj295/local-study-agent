@@ -1,0 +1,222 @@
+{
+  "mock_mode": false,
+  "cloud_model": "deepseek-v4.1-flash-1017",
+  "price_date": "2026-12-08",
+  "experiment_budget": {
+    "max_experiment_budget_cny": 50.0,
+    "spent_cny": 0.025378,
+    "reserved_cny": 0,
+    "remaining_cny": 49.974622,
+    "calls_used": 2,
+    "max_total_calls": null,
+    "price_date": "2026-12-08",
+    "entries_count": 2
+  },
+  "scenarios": [
+    {
+      "scenario_id": "demo_01_local_independent",
+      "title": "hybrid 模式本地独立完成（0 次云端调用）",
+      "mock_mode": false,
+      "status": "completed",
+      "completion_source": "local_only",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "local_model_calls": 3,
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "price_date": "2026-12-08",
+      "cloud_uploaded_chunks": [],
+      "cloud_uploaded_chars": 0,
+      "escalations": [],
+      "exported": "task_d7a1e98bbe6d.md",
+      "failure_reason": null,
+      "latency_ms": 47036.19
+    },
+    {
+      "scenario_id": "demo_02_t3_validation_escalation",
+      "title": "本地校验失败（含虚假引用）→ 路由 v1 T3 升级云端 → 云端输出通过校验 → 导出 Markdown",
+      "mock_mode": false,
+      "status": "completed",
+      "completion_source": "cloud_escalated",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "repairing",
+        "validating_result",
+        "escalating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "local_model_calls": 4,
+      "cloud_calls": 1,
+      "cost_cny": 0.00692,
+      "price_date": "2026-12-08",
+      "cloud_uploaded_chunks": [
+        "happy_ch02_transformer__c0012",
+        "happy_ch02_transformer__c0015",
+        "happy_ch02_transformer__c0062",
+        "hello_ch03_llm_basics__c0055",
+        "hello_ch03_llm_basics__c0034",
+        "hello_ch03_llm_basics__c0028"
+      ],
+      "cloud_uploaded_chars": 3650,
+      "escalations": [
+        {
+          "trigger_code": "v1_T3_validation_failed",
+          "stage": "validating_result",
+          "reason": "触发器 3（输出未满足可检验约束，如题量/天数/引用 ID 校验修复后仍失败）：存在无法解析的无效引用 ID：['fabricated_local__c9999']，只能从已检索分块 ID 列表中选取。；缺少有效来源引用（cited_chunk_ids 为空），请至少标注一个已检索 chunk_id。；题目数量不符：要求 2 道练习题，实际生成 1 道。；第 1 题缺少有效引用 chunk_id。",
+          "escalated": true,
+          "denied_reason": null,
+          "cloud_model_id": "deepseek-v4.1-flash-1017",
+          "uploaded_chunk_ids": [
+            "happy_ch02_transformer__c0012",
+            "happy_ch02_transformer__c0015",
+            "happy_ch02_transformer__c0062",
+            "hello_ch03_llm_basics__c0055",
+            "hello_ch03_llm_basics__c0034",
+            "hello_ch03_llm_basics__c0028"
+          ],
+          "uploaded_doc_ids": [
+            "happy_ch02_transformer",
+            "hello_ch03_llm_basics"
+          ],
+          "uploaded_chars": 3650,
+          "cost_cny": 0.00692,
+          "cost_unknown": false,
+          "succeeded": true,
+          "error": null
+        }
+      ],
+      "exported": "task_4c29f4bca40c.md",
+      "failure_reason": null,
+      "latency_ms": 33939.42
+    },
+    {
+      "scenario_id": "demo_03_zero_budget_block",
+      "title": "预算为 ¥0.00 时拦截云端升级（0 次网络请求）",
+      "mock_mode": false,
+      "status": "failed",
+      "completion_source": "none",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "repairing",
+        "validating_result",
+        "failed"
+      ],
+      "local_model_calls": 4,
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "price_date": "2026-12-08",
+      "cloud_uploaded_chunks": [],
+      "cloud_uploaded_chars": 0,
+      "escalations": [
+        {
+          "trigger_code": "v1_T3_validation_failed",
+          "stage": "validating_result",
+          "reason": "存在无法解析的无效引用 ID：['fabricated_local__c9999']，只能从已检索分块 ID 列表中选取。；缺少有效来源引用（cited_chunk_ids 为空），请至少标注一个已检索 chunk_id。（未升级：任务云端预算为 ¥0.00，禁止发起云端请求）",
+          "escalated": false,
+          "denied_reason": "zero_budget",
+          "cloud_model_id": "deepseek-v4.1-flash-1017",
+          "uploaded_chunk_ids": [],
+          "uploaded_doc_ids": [],
+          "uploaded_chars": 0,
+          "cost_cny": 0.0,
+          "cost_unknown": false,
+          "succeeded": false,
+          "error": null
+        }
+      ],
+      "exported": null,
+      "failure_reason": "本地修复后仍失败且未升级云端（zero_budget）：存在无法解析的无效引用 ID：['fabricated_local__c9999']，只能从已检索分块 ID 列表中选取。；缺少有效来源引用（cited_chunk_ids 为空），请至少标注一个已检索 chunk_id。（未升级：任务云端预算为 ¥0.00，禁止发起云端请求）",
+      "latency_ms": 32183.38
+    },
+    {
+      "scenario_id": "demo_04_cloud_timeout_conservative_cost",
+      "title": "云端超时后保守费用入账并明确终止（不无限重试）",
+      "mock_mode": false,
+      "status": "failed",
+      "completion_source": "none",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "repairing",
+        "escalating",
+        "failed"
+      ],
+      "local_model_calls": 4,
+      "cloud_calls": 1,
+      "cost_cny": 0.018458,
+      "price_date": "2026-12-08",
+      "cloud_uploaded_chunks": [
+        "llm_fund_ch04_transformer__c0024",
+        "llm_fund_ch04_transformer__c0023",
+        "course_study_guide_llm_core__c0001",
+        "happy_ch02_transformer__c0035",
+        "happy_ch02_transformer__c0015",
+        "hello_ch03_llm_basics__c0050"
+      ],
+      "cloud_uploaded_chars": 4015,
+      "escalations": [
+        {
+          "trigger_code": "v1_T1_structured_output_invalid",
+          "stage": "generating",
+          "reason": "触发器 1（结构化输出不合法，本地修复后仍失败）：本地结构化生成及修复后仍失败：注入本地故障（第 2/2 次）：结构化 JSON 解析失败（invalid_json）",
+          "escalated": true,
+          "denied_reason": null,
+          "cloud_model_id": "deepseek-v4.1-flash-1017",
+          "uploaded_chunk_ids": [
+            "llm_fund_ch04_transformer__c0024",
+            "llm_fund_ch04_transformer__c0023",
+            "course_study_guide_llm_core__c0001",
+            "happy_ch02_transformer__c0035",
+            "happy_ch02_transformer__c0015",
+            "hello_ch03_llm_basics__c0050"
+          ],
+          "uploaded_doc_ids": [
+            "course_study_guide_llm_core",
+            "happy_ch02_transformer",
+            "hello_ch03_llm_basics",
+            "llm_fund_ch04_transformer"
+          ],
+          "uploaded_chars": 4015,
+          "cost_cny": 0.018458,
+          "cost_unknown": false,
+          "succeeded": false,
+          "error": "云端 API 请求超时（>60s，按保守预留费用入账）：Simulated cloud read timeout"
+        }
+      ],
+      "exported": null,
+      "failure_reason": "云端升级调用失败（timeout）：云端 API 请求超时（>60s，按保守预留费用入账）：Simulated cloud read timeout",
+      "latency_ms": 22194.19
+    }
+  ]
+}
