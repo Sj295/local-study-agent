@@ -1,13 +1,16 @@
-# Evaluation configuration for PR1 (Group A), PR2 (Group B + A/B), and PR3 (Group C/D + A/B/C/D)
+# Evaluation configuration for PR1 (A), PR2 (B), PR3 (C/D), and PR4 (support checker + Router v1/v2 dev30)
 base_config: "configs/default.yaml"
 
 corpus_dir: "data/corpus"
 dev_benchmark_path: "benchmarks/dev_tasks_30.json"
+support_benchmark_path: "benchmarks/support_eval_dev_100.json"
 output_path: "reports/eval_dev_group_a.json"
 ab_comparison_path: "reports/eval_dev_ab_comparison.json"
 abcd_comparison_path: "reports/eval_dev_abcd_comparison.json"
 fault_recovery_path: "reports/fault_recovery_verification.json"
 escalation_verification_path: "reports/pr3_escalation_verification.json"
+support_eval_path: "reports/pr4_support_checker_eval.json"
+router_v2_verification_path: "reports/pr4_router_v2_verification.json"
 
 # Small bounded retrieval parameter sweep on dev set (no unbounded search)
 retrieval_sweep:
@@ -81,3 +84,21 @@ group_d:
   max_experiment_budget_cny: 50.0
   output_path: "reports/eval_dev_group_d.json"
   task_ids_key: "dev_subset_12_ids"
+
+# PR4 full 30-task dev comparison: Group B (PR4) vs C-v1 (Router v1) vs C-v2 (Router v2)
+pr4_dev_comparison:
+  chunk_size_chars: 450
+  chunk_overlap_chars: 60
+  top_k: 5
+  local_model_name: "qwen3:8b"
+  cloud_model_id: "deepseek-v4.1-flash-1017"
+  max_cloud_calls_per_task: 2
+  max_task_budget_cny: 0.50
+  max_experiment_budget_cny: 50.0
+  low_retrieval_score_threshold: 0.65
+  support_check_mode: "single"
+  support_max_claims: 3
+  output_group_b: "reports/eval_dev_pr4_group_b.json"
+  output_group_c_v1: "reports/eval_dev_pr4_group_c_v1.json"
+  output_group_c_v2: "reports/eval_dev_pr4_group_c_v2.json"
+  output_comparison: "reports/eval_dev_pr4_v1_v2_comparison.json"

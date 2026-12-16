@@ -194,6 +194,7 @@ AgentState = Literal[
     "checking_evidence",
     "generating",
     "validating_result",
+    "checking_support",
     "repairing",
     "escalating",
     "exporting",
@@ -202,6 +203,8 @@ AgentState = Literal[
     "failed",
     "cancelled",
 ]
+
+SupportVerdict = Literal["supported", "unsupported", "uncertain"]
 
 AgentExecutionMode = Literal["local", "hybrid", "cloud"]
 
@@ -396,6 +399,65 @@ class ExportArtifact(BaseModel):
     size_bytes: int = Field(ge=0)
 
 
+class SupportJudgePayload(BaseModel):
+    """Structured local-model verdict for one (claim, cited chunks) pair."""
+
+    model_config = ConfigDict(
+        json_schema_extra={"required": ["verdict", "reason", "evidence_quote"]}
+    )
+
+    verdict: SupportVerdict
+    reason: str = Field(min_length=1, description="不超过40字的简短中文判定理由")
+    evidence_quote: str = Field(default="", description="若支持则摘录原文关键短句，否则为空字符串")
+
+
+class BatchSupportJudgeItem(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={"required": ["claim_index", "verdict", "reason"]}
+    )
+
+    claim_index: int = Field(ge=1)
+    verdict: SupportVerdict
+    reason: str = Field(min_length=1)
+
+
+class BatchSupportJudgePayload(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"required": ["results"]})
+
+    results: list[BatchSupportJudgeItem] = Field(min_length=1)
+
+
+class QueryRewritePayload(BaseModel):
+    """Compact query rewrite output for low-confidence or support-recovery re-search."""
+
+    model_config = ConfigDict(json_schema_extra={"required": ["rewritten_query", "reason"]})
+
+    rewritten_query: str = Field(min_length=1, description="改写后的精简中文或中英混合检索查询")
+    reason: str = Field(min_length=1, description="改写理由")
+
+
+class ClaimSupportResult(BaseModel):
+    claim: str
+    chunk_ids: list[str] = Field(default_factory=list)
+    verdict: SupportVerdict
+    reason: str = ""
+    evidence_quote: str = ""
+    latency_ms: float = 0.0
+    model_id: str = ""
+
+
+class SupportCheckReport(BaseModel):
+    passed: bool
+    checked_claims: int = 0
+    supported_count: int = 0
+    unsupported_count: int = 0
+    uncertain_count: int = 0
+    items: list[ClaimSupportResult] = Field(default_factory=list)
+    unsupported_reasons: list[str] = Field(default_factory=list)
+    model_calls: int = 0
+    latency_ms: float = 0.0
+
+
 class EscalationRecord(BaseModel):
     """Audit record for every Router v1/v2 escalation decision (attempted, succeeded, or denied)."""
 
@@ -440,12 +502,16 @@ class AgentResponse(BaseModel):
     evidence: list[Evidence] = Field(default_factory=list)
     retrieved_chunks: list[RetrievedChunk] = Field(default_factory=list)
     validation: ValidationReport | None = None
+    support_check: SupportCheckReport | None = None
     export_artifact: ExportArtifact | None = None
     truncated: bool = False
     model_id: str = ""
     cloud_model_id: str = ""
     model_calls: int = 0
     local_model_calls: int = 0
+    support_check_calls: int = 0
+    support_check_latency_ms: float = 0.0
+    low_retrieval_triggered: bool = False
     tool_calls: int = 0
     tool_calls_valid: int = 0
     retry_count: int = 0

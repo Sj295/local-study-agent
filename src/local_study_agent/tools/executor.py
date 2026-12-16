@@ -6,15 +6,17 @@ import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Callable, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from local_study_agent.retrieval.retriever import Retriever
 from local_study_agent.schemas import (
+    Chunk,
     Evidence,
     ExportArtifact,
     Step,
+    SupportCheckReport,
     ToolExecutionResult,
     ValidationReport,
 )
@@ -160,6 +162,55 @@ class ValidateResultArgs(BaseModel):
     expected_days: int | None = Field(default=None, ge=1, le=30)
     min_sources: int = Field(default=1, ge=1, le=10)
     structured_output: dict[str, Any] | None = None
+
+
+class CheckSupportClaimSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    claim: str = Field(min_length=1, max_length=2000)
+    chunk_ids: list[str] = Field(min_length=1, max_length=12)
+
+    @field_validator("claim", mode="before")
+    @classmethod
+    def _validate_claim(cls, v: Any) -> str:
+        if not isinstance(v, str) or not v.strip():
+            raise ValueError("claim 必须为非空字符串")
+        return v.strip()
+
+    @field_validator("chunk_ids", mode="before")
+    @classmethod
+    def _validate_chunk_ids(cls, v: Any) -> list[str]:
+        if not isinstance(v, list) or not v:
+            raise ValueError("chunk_ids 必须为非空字符串列表")
+        cleaned: list[str] = []
+        seen: set[str] = set()
+        for item in v:
+            if not isinstance(item, str) or not item.strip():
+                raise ValueError("chunk_ids 中的元素必须为非空字符串")
+            cid = item.strip().strip("[]").strip()
+            if cid and cid not in seen:
+                seen.add(cid)
+                cleaned.append(cid)
+        if not cleaned:
+            raise ValueError("chunk_ids 不能为空")
+        return cleaned
+
+
+class CheckSupportArgs(BaseModel):
+    """Accepts either single (claim, chunk_ids) or batch claims=[{claim, chunk_ids}, ...]."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    claim: str | None = Field(default=None, max_length=2000)
+    chunk_ids: list[str] | None = Field(default=None, max_length=12)
+    claims: list[CheckSupportClaimSpec] | None = Field(default=None, max_length=8)
+
+    def resolved_specs(self) -> list[CheckSupportClaimSpec]:
+        if self.claims:
+            return list(self.claims)
+        if self.claim and self.chunk_ids:
+            return [CheckSupportClaimSpec(claim=self.claim, chunk_ids=self.chunk_ids)]
+        raise ValueError("check_support 需要提供 (claim, chunk_ids) 或非空 claims 列表")
 
 
 class ExportMarkdownArgs(BaseModel):
@@ -393,13 +444,15 @@ def build_export_markdown(
     completion_source: str = "local_only",
     cloud_model_id: str = "",
     price_date: str = "",
+    router_version: str = "v1",
     escalation_summary: str = "",
+    support_summary: str = "",
 ) -> str:
     """Render a self-contained Markdown deliverable with task metadata, steps, and citations."""
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     mode_labels = {
         "local": "完全本地（纯本地 Agent · 对照组 B）",
-        "hybrid": "本地优先 + 预算约束云端协同（路由 v1 · 对照组 C）",
+        "hybrid": f"本地优先 + 预算约束云端协同（路由 {router_version} · 对照组 C）",
         "cloud": "云端参照 Agent（对照组 D）",
     }
     source_labels = {
@@ -434,6 +487,8 @@ def build_export_markdown(
     ]
     if escalation_summary:
         lines.append(f"| 云端升级说明 | {escalation_summary} |")
+    if support_summary:
+        lines.append(f"| 引用支持性校验 | {support_summary} |")
     lines.extend(
         [
             "",
@@ -484,10 +539,16 @@ class ToolExecutor:
         retriever: Retriever,
         export_dir: Path,
         fault_injector: FaultInjector | None = None,
+        support_evaluator: Callable[
+            [list[tuple[str, list[str], list[Chunk]]], str],
+            tuple[SupportCheckReport, list[Any]],
+        ]
+        | None = None,
     ) -> None:
         self.retriever = retriever
         self.export_dir = Path(export_dir).resolve()
         self.fault_injector = fault_injector or FaultInjector()
+        self.support_evaluator = support_evaluator
 
     def execute(
         self,
@@ -525,6 +586,9 @@ class ToolExecutor:
                 parsed_args = ReadChunksArgs.model_validate(arguments)
             elif tool_name == "validate_result":
                 parsed_args = ValidateResultArgs.model_validate(arguments)
+            elif tool_name == "check_support":
+                parsed_args = CheckSupportArgs.model_validate(arguments)
+                parsed_args.resolved_specs()
             elif tool_name == "export_markdown":
                 parsed_args = ExportMarkdownArgs.model_validate(arguments)
             else:
@@ -541,6 +605,14 @@ class ToolExecutor:
                 ok=False,
                 tool_name=tool_name,
                 error=f"工具参数校验失败（{tool_name}）：{first_err}",
+                retryable=False,
+                latency_ms=(time.monotonic() - t0) * 1000.0,
+            )
+        except ValueError as exc:
+            return ToolExecutionResult(
+                ok=False,
+                tool_name=tool_name,
+                error=f"工具参数校验失败（{tool_name}）：{exc}",
                 retryable=False,
                 latency_ms=(time.monotonic() - t0) * 1000.0,
             )
@@ -564,9 +636,11 @@ class ToolExecutor:
                 return self._run_read_chunks(parsed_args, t0=t0)
             if isinstance(parsed_args, ValidateResultArgs):
                 return self._run_validate_result(parsed_args, t0=t0)
+            if isinstance(parsed_args, CheckSupportArgs):
+                return self._run_check_support(parsed_args, task_id=task_id, t0=t0)
             if isinstance(parsed_args, ExportMarkdownArgs):
                 return self._run_export_markdown(parsed_args, t0=t0)
-        except PathTraversalError as exc:
+        except (PathTraversalError, ValueError) as exc:
             return ToolExecutionResult(
                 ok=False,
                 tool_name=tool_name,
@@ -676,6 +750,54 @@ class ToolExecutor:
             ok=True,
             tool_name="validate_result",
             data={"report": report},
+            summary=summary,
+            latency_ms=(time.monotonic() - t0) * 1000.0,
+        )
+
+    def _run_check_support(
+        self,
+        args: CheckSupportArgs,
+        *,
+        task_id: str,
+        t0: float,
+    ) -> ToolExecutionResult:
+        if self.support_evaluator is None:
+            return ToolExecutionResult(
+                ok=False,
+                tool_name="check_support",
+                error="未配置引用支持性校验器（support_evaluator is None）",
+                retryable=False,
+                latency_ms=(time.monotonic() - t0) * 1000.0,
+            )
+        specs = args.resolved_specs()
+        all_cids: list[str] = []
+        seen: set[str] = set()
+        for sp in specs:
+            for cid in sp.chunk_ids:
+                if cid not in seen:
+                    seen.add(cid)
+                    all_cids.append(cid)
+        chunks_by_id = {c.chunk_id: c for c in self.retriever.read_chunks(all_cids)}
+        resolved: list[tuple[str, list[str], list[Chunk]]] = []
+        for sp in specs:
+            found_chunks = [chunks_by_id[cid] for cid in sp.chunk_ids if cid in chunks_by_id]
+            resolved.append((sp.claim, list(sp.chunk_ids), found_chunks))
+
+        report, events = self.support_evaluator(resolved, task_id)
+        if report.passed:
+            summary = (
+                f"支持性校验通过：检查 {report.checked_claims} 条断言"
+                f"（支持 {report.supported_count} / 不确定 {report.uncertain_count} / 不支持 0）"
+            )
+        else:
+            summary = (
+                f"支持性校验检出 {report.unsupported_count} 条不支持断言"
+                f"（共检查 {report.checked_claims} 条，支持 {report.supported_count} / 不确定 {report.uncertain_count}）"
+            )
+        return ToolExecutionResult(
+            ok=True,
+            tool_name="check_support",
+            data={"report": report, "events": events},
             summary=summary,
             latency_ms=(time.monotonic() - t0) * 1000.0,
         )

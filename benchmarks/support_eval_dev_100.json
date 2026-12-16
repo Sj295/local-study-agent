@@ -1,0 +1,2966 @@
+{
+  "schema_version": "1.0",
+  "split": "dev_support_eval_100",
+  "created_at": "2026-12-14T03:35:14.096424+00:00",
+  "corpus_chunking": "c450_o60",
+  "description": "100 real claim-citation pairs extracted exclusively from PR1–PR3 development-set outputs (Group A/B/D on dev_tasks_30.json; zero synthetic perturbations, zero test_tasks_60 leakage) and audited word-for-word against verbatim corpus chunk texts for check_support evaluation.",
+  "positive_class_for_metrics": "unsupported",
+  "summary": {
+    "total_pairs": 100,
+    "label_counts": {
+      "unsupported": 38,
+      "uncertain": 12,
+      "supported": 50
+    },
+    "category_counts": {
+      "factual_qa": 15,
+      "review_outline": 38,
+      "quiz_generation": 16,
+      "constrained_plan": 13,
+      "cross_doc_compare": 18
+    },
+    "source_group_counts": {
+      "A": 31,
+      "B": 63,
+      "D": 6
+    },
+    "error_subtype_counts": {
+      "wrong_chunk_cited": 15,
+      "factual_or_formula_error": 6,
+      "parametric_padding": 16,
+      "cross_doc_misattribution": 1,
+      "partial_support": 12
+    },
+    "unique_dev_tasks_covered": 25
+  },
+  "items": [
+    {
+      "pair_id": "sup_dev_001",
+      "source_group": "A",
+      "task_id": "dev_03_kv_cache_speculative",
+      "category": "factual_qa",
+      "slot": "sent_1",
+      "claim": "KV Cache 的作用是存储已生成 token 的键（Key）和值（Value），以便在后续计算中复用，避免重复计算，从而节省显存和计算资源。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0014"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch06_inference__c0014",
+          "doc_id": "llm_fund_ch06_inference",
+          "doc_title": "《大语言模型基础》第6章 推理优化（KV Cache与投机解码，PDF）",
+          "location": "第6页",
+          "text": "6.\n3.\nSPECULATIVE DECODING / 投机解码\nSpeculative Decoding / 投机解码\nSpeculative Decoding（投机解码） 是近年来最优雅的推理加速技术之一。\n它利用decode\n阶段 GPU 有空闲计算这一事实，在不改变输出分布的前提下实现 2–4× 加速。\nCore Idea / 核心思想\n核心要点 (Key Point)\nSpeculative decoding 的核心观察：decode 是 memory-bound 的，GPU 有大量闲置\n计算能力。\n如果能提前准备好多个候选 token，让 target 模型一次 forward pass 并行\n打分，就能把多个 token 的生成摊到一次内存读取中。\n算法分三步：\n1.\n用小 draft 模型 q（例如 1B 辅助 70B）快速生成 K 个候选 token ˜xt+1, .\n.\n.\n,˜xt+K；\n2."
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "断言解释 KV Cache 作用且错误声称“节省显存”，而引用分块 llm_fund_ch06_inference__c0014 仅介绍投机解码，未提及 KV Cache。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_002",
+      "source_group": "A",
+      "task_id": "dev_04_rag_triad",
+      "category": "factual_qa",
+      "slot": "sent_1",
+      "claim": "RAG 评估三元组包含 **检索相关性**、**生成质量** 和 **响应评估** 三个核心维度。",
+      "chunk_ids": [
+        "rag_ch06_evaluation__c0003"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch06_evaluation__c0003",
+          "doc_id": "rag_ch06_evaluation",
+          "doc_title": "All-in-RAG 第六章 RAG系统评估",
+          "location": "第一节 评估介绍 > 一、RAG评估三元组 (段落11)",
+          "text": "性则更关注模型是否直接、完整且有效地回答了问题。\n\n通过对这三个维度进行评估，可以初步判断问题主要来自检索还是生成环节。\n\n> **需要注意：** RAG三元组是一种诊断视角，并不是完整的评估清单。实际项目通常还需要关注答案正确性与完整性、不可回答问题的拒答能力、鲁棒性，以及延迟、吞吐量和调用成本等系统指标。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "annotation_rationale": "断言编造三元组维度名称（检索相关性、生成质量、响应评估），引用分块 rag_ch06_evaluation__c0003 并未列出这些维度名称。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_003",
+      "source_group": "A",
+      "task_id": "dev_04_rag_triad",
+      "category": "factual_qa",
+      "slot": "sent_2",
+      "claim": "其中，检索相关性评估检索环节的质量，生成质量评估生成环节的质量，响应评估则覆盖忠实度和答案相关性，评估最终输出质量 。",
+      "chunk_ids": [
+        "rag_ch06_evaluation__c0003"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch06_evaluation__c0003",
+          "doc_id": "rag_ch06_evaluation",
+          "doc_title": "All-in-RAG 第六章 RAG系统评估",
+          "location": "第一节 评估介绍 > 一、RAG评估三元组 (段落11)",
+          "text": "性则更关注模型是否直接、完整且有效地回答了问题。\n\n通过对这三个维度进行评估，可以初步判断问题主要来自检索还是生成环节。\n\n> **需要注意：** RAG三元组是一种诊断视角，并不是完整的评估清单。实际项目通常还需要关注答案正确性与完整性、不可回答问题的拒答能力、鲁棒性，以及延迟、吞吐量和调用成本等系统指标。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "断言逐项解释编造的三元组名称，而引用分块 rag_ch06_evaluation__c0003 仅含末尾半句与注意事项，无此定义。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_004",
+      "source_group": "A",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sent_2",
+      "claim": "RMSNorm 是一种归一化方法，它通过计算每个位置的均方根来对输入进行归一化，相较于传统的 LayerNorm，RMSNorm 在训练和推理过程中具有更高的效率和稳定性 。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "course_study_guide_llm_core__c0001",
+          "doc_id": "course_study_guide_llm_core",
+          "doc_title": "课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT）",
+          "location": "一、注意力机制与 Transformer 核心要点 (段落2)",
+          "text": "一、注意力机制与 Transformer 核心要点\n1. 自注意力（Self-Attention）通过查询向量 Q、键向量 K 与值向量 V 的点积计算序列内任意两位置的相关权重，并除以根号 d_k 进行缩放以缓解 softmax 梯度消失问题。\n2. 多头注意力（Multi-Head Attention）将输入映射到多个子空间并行计算注意力，最后拼接并做线性投影，从而在不同表示子空间捕获句法、语义和长距离依赖特征。\n3. 位置编码（Positional Encoding）为无循环结构的 Transformer 注入序列顺序信息；现代大语言模型常采用旋转位置编码（RoPE）以提升外推与长上下文建模能力。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言定义 RMSNorm 并对比 LayerNorm，但引用分块 course_study_guide_llm_core__c0001 未提及 RMSNorm 或 LayerNorm。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_005",
+      "source_group": "A",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sent_3",
+      "claim": "SwiGLU 是一种激活函数，它结合了 Swish 函数和 GLU（Gated Linear Unit）的特性，能够增强模型的非线性表达能力 。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "course_study_guide_llm_core__c0001",
+          "doc_id": "course_study_guide_llm_core",
+          "doc_title": "课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT）",
+          "location": "一、注意力机制与 Transformer 核心要点 (段落2)",
+          "text": "一、注意力机制与 Transformer 核心要点\n1. 自注意力（Self-Attention）通过查询向量 Q、键向量 K 与值向量 V 的点积计算序列内任意两位置的相关权重，并除以根号 d_k 进行缩放以缓解 softmax 梯度消失问题。\n2. 多头注意力（Multi-Head Attention）将输入映射到多个子空间并行计算注意力，最后拼接并做线性投影，从而在不同表示子空间捕获句法、语义和长距离依赖特征。\n3. 位置编码（Positional Encoding）为无循环结构的 Transformer 注入序列顺序信息；现代大语言模型常采用旋转位置编码（RoPE）以提升外推与长上下文建模能力。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言定义 SwiGLU 结合 Swish 与 GLU，但引用分块 course_study_guide_llm_core__c0001 未提及 SwiGLU。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_006",
+      "source_group": "A",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "slot": "sent_2",
+      "claim": "适用于需要动态调整策略的场景，如智能家居控制助手 [chunk_id=hello_ch04_agent_paradigms__c0001]。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0001"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch04_agent_paradigms__c0001",
+          "doc_id": "hello_ch04_agent_paradigms",
+          "doc_title": "Hello-Agents 第四章 智能体经典范式构建",
+          "location": "第四章 智能体经典范式构建 (段落4)",
+          "text": "思考”与“行动”过程，业界涌现出了多种经典的架构范式。在本章中，我们将聚焦于其中最具代表性的三种，并一步步从零实现它们：\n\n- **ReAct (Reasoning and Acting)：** 一种将“思考”和“行动”紧密结合的范式，让智能体边想边做，动态调整。\n- **Plan-and-Solve：** 一种“三思而后行”的范式，智能体首先生成一个完整的行动计划，然后严格执行。\n- **Reflection：** 一种赋予智能体“反思”能力的范式，通过自我批判和修正来优化结果。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言举例“智能家居控制助手”，但引用分块 hello_ch04_agent_paradigms__c0001 未出现该应用场景。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_007",
+      "source_group": "A",
+      "task_id": "dev_14_outline_context_engineering",
+      "category": "review_outline",
+      "slot": "sent_2",
+      "claim": "它强调上下文作为有限资源，具有边际收益递减的特性，因此需要谨慎管理。",
+      "chunk_ids": [
+        "hello_ch09_context_engineering__c0004"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch09_context_engineering__c0004",
+          "doc_id": "hello_ch09_context_engineering",
+          "doc_title": "Hello-Agents 第九章 上下文工程",
+          "location": "第九章 上下文工程 > 9.1 什么是上下文工程 (段落11)",
+          "text": "往需要“在上下文中思考”——也就是说：在任何一次调用时，都要审视 LLM 可见的整体状态，并预判这种状态可能诱发的行为。\n\n<div align=\"center\">\n\n<p>图 9.1 Prompt engineering vs Context engineering</p>\n</div>\n\n本节将探讨正在兴起的上下文工程，并给出一个用于构建<strong>可调控、有效</strong>智能体的精炼心智模型。\n\n<strong>上下文工程 vs. 提示工程</strong>\n\n如图9.1所示，在现在前沿模型厂商的视角中，上下文工程是提示工程的自然演进。提示工程关注如何编写与组织 LLM 的指令以获得更优结果（例如系统提示的写法与结构化策略）；而上下文工程则是<strong>在推理阶段，如何策划与维护“最优的信息集合（tokens）”</strong>，其中不仅包含提示本身，还包含其他会进入上下文窗口的一切信息。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言称上下文“具有边际收益递减的特性”，但引用分块 hello_ch09_context_engineering__c0004 未提及边际收益递减。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_008",
+      "source_group": "A",
+      "task_id": "dev_16_quiz_attention",
+      "category": "quiz_generation",
+      "slot": "sent_1",
+      "claim": "1. 缩放点积注意力机制中，为了防止注意力权重过大，通常会对点积结果进行缩放，其缩放因子是查询向量维度的平方根。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0024",
+        "happy_ch02_transformer__c0018",
+        "hello_ch03_llm_basics__c0038"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0024",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第8页",
+          "text": "# residual connection\n其中缩放点积注意力的核心实现为：\nListing 4.\n5: 缩放点积注意力\n1 def scaled_dot_product_attention(q, k, v, mask):\n2 \"\"\"\n3 q, k: (batch_size , .\n.\n.\n, seq_len , d_k)\n4 v: (batch_size , .\n.\n.\n, seq_len , d_v)\n5 returns : (batch_size , .\n.\n.\n, seq_len , d_v)\n6 \"\"\"\n7 d_k = q.\nshape[-1]\n72 github.\ncom/ZiwayZhao"
+        },
+        {
+          "chunk_id": "happy_ch02_transformer__c0018",
+          "doc_id": "happy_ch02_transformer",
+          "doc_title": "Happy-LLM 第二章 Transformer架构",
+          "location": "第二章 Transformer 架构 > 2.1 注意力机制 > 2.1.5 掩码自注意力 (段落48)",
+          "text": "掩码自注意力，即 Mask Self-Attention，是指使用注意力掩码的自注意力机制。掩码的作用是遮蔽一些特定位置的 token，模型在学习的过程中，会忽略掉被遮蔽的 token。\n\n使用注意力掩码的核心动机是让模型只能使用历史信息进行预测而不能看到未来信息。使用注意力机制的 Transformer 模型也是通过类似于 n-gram 的语言模型任务来学习的，也就是对一个文本序列，不断根据之前的 token 来预测下一个 token，直到将整个文本序列补全。\n\n例如，如果待学习的文本序列是 【BOS】I like you【EOS】，那么，模型会按如下顺序进行预测和学习：\n\nStep 1：输入 【BOS】，输出 I\nStep 2：输入 【BOS】I，输出 like\nStep 3：输入 【BOS】I like，输出 you\nStep 4：输入 【BOS】I like you，输出 【EOS】"
+        },
+        {
+          "chunk_id": "hello_ch03_llm_basics__c0038",
+          "doc_id": "hello_ch03_llm_basics",
+          "doc_title": "Hello-Agents 第三章 大语言模型基础",
+          "location": "3.1 语言模型与 Transformer 架构 > 3.1.2 Transformer 架构解析 (段落69)",
+          "text": "系（如指代关系、时态关系、从属关系等）。多头注意力机制应运而生。它的思想很简单：把一次做完变成分成几组，分开做，再合并。\n\n它将原始的 Q, K, V 向量在维度上切分成 h 份（h 就是“头”数），每一份都独立地进行一次单头注意力的计算。这就好比让 h 个不同的“专家”从不同的角度去审视句子，每个专家都能捕捉到一种不同的特征关系。最后，将这 h 个专家的“意见”（即输出向量）拼接起来，再通过一个线性变换进行整合，就得到了最终的输出。\n\n<div align=\"center\">\n\n<p>图 3.5 多头注意力机制</p>\n</div>\n\n如图3.5所示，这种设计让模型能够共同关注来自不同位置、不同表示子空间的信息，极大地增强了模型的表达能力。以下是多头注意力的简单实现可供参考。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "断言解释缩放点积除以根号 d_k 防止注意力权重过大，但所引三个分块仅含函数签名、掩码自注意力与多头注意力，均未解释缩放原因。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_009",
+      "source_group": "A",
+      "task_id": "dev_25_plan_2day_inference_eval",
+      "category": "constrained_plan",
+      "slot": "sent_2",
+      "claim": "第2天学习大模型与智能体性能评估：参考 Hello-Agents 第十二章 智能体性能评估，包括评估方法、GAIA 评估实现、评估报告生成等内容 。",
+      "chunk_ids": [
+        "hello_ch12_agent_evaluation__c0220"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch12_agent_evaluation__c0220",
+          "doc_id": "hello_ch12_agent_evaluation",
+          "doc_title": "Hello-Agents 第十二章 智能体性能评估",
+          "location": "第十二章 智能体性能评估 > 12.5 本章小结 (段落353)",
+          "text": "估。\n\n<strong>恭喜你完成了第十二章的学习！</strong> 🎉\n\n评估是智能体开发的重要环节，它让我们能够：\n\n- 客观衡量智能体的能力\n- 发现和修复问题\n- 持续改进系统\n\n在下一章中，我们将探讨如何将 HelloAgents 框架应用于实际项目中。\n\n<strong>继续加油！</strong> 💪"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "断言声称参考内容含“GAIA 评估实现、评估报告生成”，但引用分块 hello_ch12_agent_evaluation__c0220 仅为泛泛的章节祝贺小结。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_010",
+      "source_group": "B",
+      "task_id": "dev_03_kv_cache_speculative",
+      "category": "factual_qa",
+      "slot": "sent_1",
+      "claim": "KV Cache 是自回归解码的核心缓存机制，通过预分配固定大小的张量存储已计算的 K/V 值，避免重复计算，将总解码成本从 O(T²·dmodel) 降到 O(T·dmodel)，显著降低显存占用和计算开销 [chunk_id:llm_fund_ch06_inference__c0023]。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0023",
+        "llm_fund_ch06_inference__c0014"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch06_inference__c0023",
+          "doc_id": "llm_fund_ch06_inference",
+          "doc_title": "《大语言模型基础》第6章 推理优化（KV Cache与投机解码，PDF）",
+          "location": "第8页",
+          "text": "cache，K/V 只算一次就存起来；每步只需增量计算新 token 的 K/V 。\n核心要点 (Key Point)\nKV cache 将总解码成本从 O(T 2· dmodel) 降到 O(T· dmodel)——降一个数量级。\n107 github.\ncom/ZiwayZhao"
+        },
+        {
+          "chunk_id": "llm_fund_ch06_inference__c0014",
+          "doc_id": "llm_fund_ch06_inference",
+          "doc_title": "《大语言模型基础》第6章 推理优化（KV Cache与投机解码，PDF）",
+          "location": "第6页",
+          "text": "6.\n3.\nSPECULATIVE DECODING / 投机解码\nSpeculative Decoding / 投机解码\nSpeculative Decoding（投机解码） 是近年来最优雅的推理加速技术之一。\n它利用decode\n阶段 GPU 有空闲计算这一事实，在不改变输出分布的前提下实现 2–4× 加速。\nCore Idea / 核心思想\n核心要点 (Key Point)\nSpeculative decoding 的核心观察：decode 是 memory-bound 的，GPU 有大量闲置\n计算能力。\n如果能提前准备好多个候选 token，让 target 模型一次 forward pass 并行\n打分，就能把多个 token 的生成摊到一次内存读取中。\n算法分三步：\n1.\n用小 draft 模型 q（例如 1B 辅助 70B）快速生成 K 个候选 token ˜xt+1, .\n.\n.\n,˜xt+K；\n2."
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "annotation_rationale": "断言声称 KV Cache“预分配固定大小张量”并“显著降低显存占用”，而引用分块 c0023 仅说明其降低解码计算复杂度，且 KV Cache 实际增加显存占用。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_011",
+      "source_group": "B",
+      "task_id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "slot": "dim_2",
+      "claim": "多头注意力机制的实现与优势：Happy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0018）提到多头注意力通过将 Q, K, V 向量切分，让多个专家从不同角度审视句子；Hello-Agents 第三章大语言模型基础（chunk_id=hello_ch03_llm_basics__c0038）进一步说明多头注意力通过不同子空间的信息关注，增强模型表达能力。",
+      "chunk_ids": [
+        "happy_ch02_transformer__c0018",
+        "hello_ch03_llm_basics__c0038"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch02_transformer__c0018",
+          "doc_id": "happy_ch02_transformer",
+          "doc_title": "Happy-LLM 第二章 Transformer架构",
+          "location": "第二章 Transformer 架构 > 2.1 注意力机制 > 2.1.5 掩码自注意力 (段落48)",
+          "text": "掩码自注意力，即 Mask Self-Attention，是指使用注意力掩码的自注意力机制。掩码的作用是遮蔽一些特定位置的 token，模型在学习的过程中，会忽略掉被遮蔽的 token。\n\n使用注意力掩码的核心动机是让模型只能使用历史信息进行预测而不能看到未来信息。使用注意力机制的 Transformer 模型也是通过类似于 n-gram 的语言模型任务来学习的，也就是对一个文本序列，不断根据之前的 token 来预测下一个 token，直到将整个文本序列补全。\n\n例如，如果待学习的文本序列是 【BOS】I like you【EOS】，那么，模型会按如下顺序进行预测和学习：\n\nStep 1：输入 【BOS】，输出 I\nStep 2：输入 【BOS】I，输出 like\nStep 3：输入 【BOS】I like，输出 you\nStep 4：输入 【BOS】I like you，输出 【EOS】"
+        },
+        {
+          "chunk_id": "hello_ch03_llm_basics__c0038",
+          "doc_id": "hello_ch03_llm_basics",
+          "doc_title": "Hello-Agents 第三章 大语言模型基础",
+          "location": "3.1 语言模型与 Transformer 架构 > 3.1.2 Transformer 架构解析 (段落69)",
+          "text": "系（如指代关系、时态关系、从属关系等）。多头注意力机制应运而生。它的思想很简单：把一次做完变成分成几组，分开做，再合并。\n\n它将原始的 Q, K, V 向量在维度上切分成 h 份（h 就是“头”数），每一份都独立地进行一次单头注意力的计算。这就好比让 h 个不同的“专家”从不同的角度去审视句子，每个专家都能捕捉到一种不同的特征关系。最后，将这 h 个专家的“意见”（即输出向量）拼接起来，再通过一个线性变换进行整合，就得到了最终的输出。\n\n<div align=\"center\">\n\n<p>图 3.5 多头注意力机制</p>\n</div>\n\n如图3.5所示，这种设计让模型能够共同关注来自不同位置、不同表示子空间的信息，极大地增强了模型的表达能力。以下是多头注意力的简单实现可供参考。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "cross_doc_misattribution",
+      "annotation_rationale": "断言将“切分 QKV 让多个专家审视句子”错误归因于 Happy-LLM 的 happy_ch02_transformer__c0018（该块讲掩码自注意力），原文实出自 Hello-Agents 的 c0038。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_012",
+      "source_group": "B",
+      "task_id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "slot": "dim_4",
+      "claim": "注意力机制的代码实现：Happy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0012）提供注意力机制的 PyTorch 实现代码片段；而其他讲义未提及具体代码实现，仅讨论理论与结构。",
+      "chunk_ids": [
+        "happy_ch02_transformer__c0012"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch02_transformer__c0012",
+          "doc_id": "happy_ch02_transformer",
+          "doc_title": "Happy-LLM 第二章 Transformer架构",
+          "location": "第二章 Transformer 架构 > 2.1 注意力机制 > 2.1.3 注意力机制的实现 (段落40)",
+          "text": "基于上文，我们可以很简单地使用 Pytorch 来实现注意力机制的代码："
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言声称“其他讲义未提及具体代码实现，仅讨论理论与结构”，仅引用 happy_ch02_transformer__c0012 一句话，无法支撑对其他讲义的否定结论。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_013",
+      "source_group": "B",
+      "task_id": "dev_08_compare_sparse_dense_hybrid",
+      "category": "cross_doc_compare",
+      "slot": "dim_3",
+      "claim": "计算复杂度：稀疏向量检索计算简单，适合大规模数据；密集向量检索依赖深度学习模型，计算复杂度高，需要大量算力。",
+      "chunk_ids": [
+        "rag_ch04_hybrid_search__c0004",
+        "rag_ch03_vector_db__c0002"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch04_hybrid_search__c0004",
+          "doc_id": "rag_ch04_hybrid_search",
+          "doc_title": "All-in-RAG 第四章 混合检索",
+          "location": "第一节 混合检索 > 一、稀疏向量 vs 密集向量 > 1.2 密集向量 (段落8)",
+          "text": "密集向量，也常被称为“语义向量”，是通过深度学习模型学习到的数据（如文本、图像）的低维、稠密的浮点数表示。这些向量旨在将原始数据映射到一个连续的、充满意义的“语义空间”中来捕捉“语义”或“概念”。在理想的语义空间中，向量之间的距离和方向代表了它们所表示概念之间的关系。一个经典的例子是 `vector('国王') - vector('男人') + vector('女人')` 的计算结果在向量空间中非常接近 `vector('女王')`，这表明模型学会了“性别”和“皇室”这两个维度的抽象概念。它的代表包括 Word2Vec、GloVe、以及所有基于 Transformer 的模型（如 BERT、GPT）生成的嵌入（Embeddings）。\n\n其主要优点是能够理解同义词、近义词和上下文关系，泛化能力强，在语义搜索任务中表现卓越。但缺点也同样明显：可解释性差（向量中的每个维度通常没有具体的物理意义），需要大量数据和算力进行模型训练，且对于未登录词（OOV）[^1]的处理相对困难。"
+        },
+        {
+          "chunk_id": "rag_ch03_vector_db__c0002",
+          "doc_id": "rag_ch03_vector_db",
+          "doc_title": "All-in-RAG 第三章 向量数据库",
+          "location": "第三节 向量数据库 > 一、向量数据库的作用 > 1.1 向量数据库主要功能 (段落7)",
+          "text": "向量数据库通常采用分布式架构，具备良好的水平扩展能力和容错性，能够通过增加节点来应对数据量的增长，并确保服务的稳定可靠。\n\n- **数据与模型生态集成**：与主流的 AI 框架（如 LangChain, LlamaIndex）和机器学习工作流无缝集成，简化了从模型训练到向量检索的应用开发流程。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "断言称“稀疏向量检索计算简单，适合大规模数据”，但所引两个分块分别讲密集向量和向量数据库分布式架构，均未提及稀疏向量计算简单。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_014",
+      "source_group": "B",
+      "task_id": "dev_10_compare_mcp_a2a_anp",
+      "category": "cross_doc_compare",
+      "slot": "dim_4",
+      "claim": "推荐选择：MCP 适用于小规模协作场景；A2A 适用于小规模协作场景；ANP 适用于大规模网络场景。",
+      "chunk_ids": [
+        "hello_ch10_protocols__c0181",
+        "hello_ch10_protocols__c0129"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch10_protocols__c0181",
+          "doc_id": "hello_ch10_protocols",
+          "doc_title": "Hello-Agents 第十章 智能体通信协议",
+          "location": "第十章 智能体通信协议 > 10.6 本章总结 (段落283)",
+          "text": "- 根据系统规模选择合适的协议：小规模协作场景推荐使用 A2A，大规模网络场景则应采用 ANP。\n\n完成本章后，建议你：\n\n1. <strong>动手实践</strong>：\n- 构建自己的 MCP 服务器\n- 利用协议创建多 Agent 协作系统\n- MCP、A2A 与 ANP 的组合应用策略\n2. <strong>深入学习</strong>：\n- 阅读 MCP 官方文档：https://modelcontextprotocol.io\n- 阅读 A2A 官方文档：https://a2a-protocol.org/latest/\n- 阅读 ANP 官方文档：https://agent-network-protocol.com/guide/\n3. <strong>参与社区</strong>：\n- 向社区贡献新的 MCP 服务\n- 分享个人开发的智能体实现案例\n- 参与相关协议的技术标准讨论，也可以在 Issue 提问或是直接帮助 Helloagents 支持新的 example 案例"
+        },
+        {
+          "chunk_id": "hello_ch10_protocols__c0129",
+          "doc_id": "hello_ch10_protocols",
+          "doc_title": "Hello-Agents 第十章 智能体通信协议",
+          "location": "第十章 智能体通信协议 > 10.4 ANP 协议实战 (段落204)",
+          "text": "在 MCP 协议解决了工具调用、A2A 协议解决点对点智能体协作之后，ANP 协议则专注于解决大规模、开放网络环境下的智能体管理问题。\n\n在 10.2 和 10.3 节中，我们学习了 MCP（工具访问）和 A2A（智能体协作）。现在，让我们学习 ANP（Agent Network Protocol）协议，它专注于构建<strong>大规模、开放的智能体网络</strong>。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "annotation_rationale": "断言称“MCP 适用于小规模协作场景”，但引用分块 hello_ch10_protocols__c0181 明确指出小规模协作推荐使用 A2A，MCP 面向工具调用。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_015",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sec_1_pt_3",
+      "claim": "1. 旋转位置编码（RoPE）：RoPE 通过旋转操作为模型提供位置信息，使模型能够理解序列的相对位置关系。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "course_study_guide_llm_core__c0001",
+          "doc_id": "course_study_guide_llm_core",
+          "doc_title": "课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT）",
+          "location": "一、注意力机制与 Transformer 核心要点 (段落2)",
+          "text": "一、注意力机制与 Transformer 核心要点\n1. 自注意力（Self-Attention）通过查询向量 Q、键向量 K 与值向量 V 的点积计算序列内任意两位置的相关权重，并除以根号 d_k 进行缩放以缓解 softmax 梯度消失问题。\n2. 多头注意力（Multi-Head Attention）将输入映射到多个子空间并行计算注意力，最后拼接并做线性投影，从而在不同表示子空间捕获句法、语义和长距离依赖特征。\n3. 位置编码（Positional Encoding）为无循环结构的 Transformer 注入序列顺序信息；现代大语言模型常采用旋转位置编码（RoPE）以提升外推与长上下文建模能力。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言解释 RoPE“通过旋转操作使模型理解序列相对位置关系”，而引用分块 course_study_guide_llm_core__c0001 仅提及其提升外推与长上下文能力，未说明旋转操作或相对位置。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_016",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sec_2_pt_2",
+      "claim": "2. RMSNorm：在现代 Transformer 架构中，RMSNorm 通常应用于残差连接前，以减少梯度消失问题。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0013",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第5页",
+          "text": "X(ℓ)← X(ℓ) + Oproj (4.\n18)\n¯X(ℓ)∈ RB×S×D\nWQ WK WV\nRoPE RoPE\nQ ∈ RB×N ×T ×H K ∈ RB×K×S×H\nV ∈ RB×K×S×H\nScaled Dot-Product\nAttention\nWO Output Projection\nOproj∈ RB×T ×D\nPre-FFN RMSNorm\n对更新后的 X(ℓ) 再次应用 RMSNorm（使用独立的缩放参数） ：\n¯X(ℓ) = X(ℓ)\nRMS(X(ℓ)) + ϵ⊙ γ(ℓ)ﬀn (4.\n19)\nSwiGLU FFN / SwiGLU 前馈网络\nSwiGLU（SwiGLU 激活） 前馈网络使用两个并行投影 （gate 和 up） ， 然后是一个down 投\n影。\n69 github.\ncom/ZiwayZhao"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "annotation_rationale": "断言称 RMSNorm“通常应用于残差连接前，以减少梯度消失问题”，但引用分块 llm_fund_ch04_transformer__c0013 仅展示残差更新后的 Pre-FFN RMSNorm，未提及减少梯度消失。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_017",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sec_2_pt_3",
+      "claim": "2. RMSNorm：RMSNorm 的公式为：$ \bar{X}^{(ℓ)} = X^{(ℓ)} \text{RMS}(X^{(ℓ)}) + \text{ϵ} \times \text{γ}^{(ℓ)} $。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0013",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第5页",
+          "text": "X(ℓ)← X(ℓ) + Oproj (4.\n18)\n¯X(ℓ)∈ RB×S×D\nWQ WK WV\nRoPE RoPE\nQ ∈ RB×N ×T ×H K ∈ RB×K×S×H\nV ∈ RB×K×S×H\nScaled Dot-Product\nAttention\nWO Output Projection\nOproj∈ RB×T ×D\nPre-FFN RMSNorm\n对更新后的 X(ℓ) 再次应用 RMSNorm（使用独立的缩放参数） ：\n¯X(ℓ) = X(ℓ)\nRMS(X(ℓ)) + ϵ⊙ γ(ℓ)ﬀn (4.\n19)\nSwiGLU FFN / SwiGLU 前馈网络\nSwiGLU（SwiGLU 激活） 前馈网络使用两个并行投影 （gate 和 up） ， 然后是一个down 投\n影。\n69 github.\ncom/ZiwayZhao"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "annotation_rationale": "断言将 RMSNorm 公式误写为乘法形式 X * RMS(X) + eps * gamma，丢失了原文分式结构中的除法，构成明显公式错误。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_018",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sec_2_pt_5",
+      "claim": "2. RMSNorm：RMSNorm 与 LayerNorm 相比，更适用于大语言模型的训练和推理。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0013",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第5页",
+          "text": "X(ℓ)← X(ℓ) + Oproj (4.\n18)\n¯X(ℓ)∈ RB×S×D\nWQ WK WV\nRoPE RoPE\nQ ∈ RB×N ×T ×H K ∈ RB×K×S×H\nV ∈ RB×K×S×H\nScaled Dot-Product\nAttention\nWO Output Projection\nOproj∈ RB×T ×D\nPre-FFN RMSNorm\n对更新后的 X(ℓ) 再次应用 RMSNorm（使用独立的缩放参数） ：\n¯X(ℓ) = X(ℓ)\nRMS(X(ℓ)) + ϵ⊙ γ(ℓ)ﬀn (4.\n19)\nSwiGLU FFN / SwiGLU 前馈网络\nSwiGLU（SwiGLU 激活） 前馈网络使用两个并行投影 （gate 和 up） ， 然后是一个down 投\n影。\n69 github.\ncom/ZiwayZhao"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言将 RMSNorm 与 LayerNorm 对比，但引用分块 llm_fund_ch04_transformer__c0013 从未提及 LayerNorm。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_019",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sec_3_pt_3",
+      "claim": "3. SwiGLU 前馈网络：SwiGLU 能够提升模型的表达能力，同时减少计算复杂度。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0013",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第5页",
+          "text": "X(ℓ)← X(ℓ) + Oproj (4.\n18)\n¯X(ℓ)∈ RB×S×D\nWQ WK WV\nRoPE RoPE\nQ ∈ RB×N ×T ×H K ∈ RB×K×S×H\nV ∈ RB×K×S×H\nScaled Dot-Product\nAttention\nWO Output Projection\nOproj∈ RB×T ×D\nPre-FFN RMSNorm\n对更新后的 X(ℓ) 再次应用 RMSNorm（使用独立的缩放参数） ：\n¯X(ℓ) = X(ℓ)\nRMS(X(ℓ)) + ϵ⊙ γ(ℓ)ﬀn (4.\n19)\nSwiGLU FFN / SwiGLU 前馈网络\nSwiGLU（SwiGLU 激活） 前馈网络使用两个并行投影 （gate 和 up） ， 然后是一个down 投\n影。\n69 github.\ncom/ZiwayZhao"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言称 SwiGLU“同时减少计算复杂度”，但引用分块 llm_fund_ch04_transformer__c0013 仅说明其包含 gate/up/down 三个投影，未提及降低计算复杂度。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_020",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sec_3_pt_5",
+      "claim": "3. SwiGLU 前馈网络：SwiGLU 与传统的 FFN 相比，具有更高的效率和更好的性能表现。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0013",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第5页",
+          "text": "X(ℓ)← X(ℓ) + Oproj (4.\n18)\n¯X(ℓ)∈ RB×S×D\nWQ WK WV\nRoPE RoPE\nQ ∈ RB×N ×T ×H K ∈ RB×K×S×H\nV ∈ RB×K×S×H\nScaled Dot-Product\nAttention\nWO Output Projection\nOproj∈ RB×T ×D\nPre-FFN RMSNorm\n对更新后的 X(ℓ) 再次应用 RMSNorm（使用独立的缩放参数） ：\n¯X(ℓ) = X(ℓ)\nRMS(X(ℓ)) + ϵ⊙ γ(ℓ)ﬀn (4.\n19)\nSwiGLU FFN / SwiGLU 前馈网络\nSwiGLU（SwiGLU 激活） 前馈网络使用两个并行投影 （gate 和 up） ， 然后是一个down 投\n影。\n69 github.\ncom/ZiwayZhao"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言称 SwiGLU 与传统 FFN 相比“具有更高效率和更好性能”，但引用分块 llm_fund_ch04_transformer__c0013 未做此比较。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_021",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sec_4_pt_1",
+      "claim": "4. 分组查询注意力（GQA）：GQA 是一种优化多头注意力（MHA）的机制，通过减少键（K）和值（V）的副本数量来降低计算复杂度。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0057"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0057",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第20页",
+          "text": "64，缓存为 2.\n68× 64/8 = 21 .\n47 GB——增大 8 倍\n3.\nMQA：K = 1，缓存为 2.\n68× 1/8 = 0 .\n34 GB——减小 8 倍\nGQA-8 在 KV 缓存上比 MHA 节省 8 倍，同时几乎不损失模型质量。\nSummary / 本章总结\n本章要点回顾\n1.\n架构：现代 Transformer LM = T oken Embedding → L× (Pre-RMSNorm→ GQA\nAttention + RoPE + Residual → Pre-RMSNorm→ SwiGLU FFN + Residual) →\nFinal RMSNorm→ Unembedding\n2.\n参数量：P≈ 2V D + 12LD2，FFN 占约 60%\n3.\n激活值：每层 14BSD + BN S2（Flash Attention 将 S2 降为 S）\n4.\nFLOPs：前向≈ 2× tokens× P ；训练一步≈ 6× tokens× P （6ND 公式）"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言定义 GQA 通过减少 K/V 副本降低计算复杂度，而引用分块 llm_fund_ch04_transformer__c0057 仅列出 GQA-8 节省 8 倍 KV 缓存的数值，未展开该原理定义。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_022",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sec_4_pt_2",
+      "claim": "4. 分组查询注意力（GQA）：GQA 的实现方式包括将键和值的副本数量减少到一个或多个，从而节省内存和计算资源。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0057"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0057",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第20页",
+          "text": "64，缓存为 2.\n68× 64/8 = 21 .\n47 GB——增大 8 倍\n3.\nMQA：K = 1，缓存为 2.\n68× 1/8 = 0 .\n34 GB——减小 8 倍\nGQA-8 在 KV 缓存上比 MHA 节省 8 倍，同时几乎不损失模型质量。\nSummary / 本章总结\n本章要点回顾\n1.\n架构：现代 Transformer LM = T oken Embedding → L× (Pre-RMSNorm→ GQA\nAttention + RoPE + Residual → Pre-RMSNorm→ SwiGLU FFN + Residual) →\nFinal RMSNorm→ Unembedding\n2.\n参数量：P≈ 2V D + 12LD2，FFN 占约 60%\n3.\n激活值：每层 14BSD + BN S2（Flash Attention 将 S2 降为 S）\n4.\nFLOPs：前向≈ 2× tokens× P ；训练一步≈ 6× tokens× P （6ND 公式）"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言称 GQA 将 K/V 副本减少到一个或多个以节省内存和计算资源，引用分块 c0057 未作此实现机制说明。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_023",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sec_4_pt_5",
+      "claim": "4. 分组查询注意力（GQA）：GQA 适用于大语言模型的训练和推理，尤其在处理长上下文时表现优异。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0057"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0057",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第20页",
+          "text": "64，缓存为 2.\n68× 64/8 = 21 .\n47 GB——增大 8 倍\n3.\nMQA：K = 1，缓存为 2.\n68× 1/8 = 0 .\n34 GB——减小 8 倍\nGQA-8 在 KV 缓存上比 MHA 节省 8 倍，同时几乎不损失模型质量。\nSummary / 本章总结\n本章要点回顾\n1.\n架构：现代 Transformer LM = T oken Embedding → L× (Pre-RMSNorm→ GQA\nAttention + RoPE + Residual → Pre-RMSNorm→ SwiGLU FFN + Residual) →\nFinal RMSNorm→ Unembedding\n2.\n参数量：P≈ 2V D + 12LD2，FFN 占约 60%\n3.\n激活值：每层 14BSD + BN S2（Flash Attention 将 S2 降为 S）\n4.\nFLOPs：前向≈ 2× tokens× P ；训练一步≈ 6× tokens× P （6ND 公式）"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言称 GQA“尤其在处理长上下文时表现优异”，但引用分块 llm_fund_ch04_transformer__c0057 未提及长上下文场景。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_024",
+      "source_group": "B",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "slot": "sec_1_pt_3",
+      "claim": "一、为何分块并非越大越好：过大的块可能造成“Lost in the Middle”问题，即中间部分信息无法被有效检索或处理。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0002",
+        "rag_ch02_text_chunking__c0001"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0002",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 二、文本分块重要性 > 2.2 为何“块”不是越大越好 (段落6)",
+          "text": "假设嵌入模型最多能处理 8192 个 token，是否应该把块切得尽可能大（比如8000个token）呢？答案是否定的。**块的大小并非越大越好**，过大的块会严重影响RAG系统的性能。"
+        },
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0001",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 二、文本分块重要性 > 2.1 满足模型上下文限制 (段落2)",
+          "text": "将文本分块的首要原因，是为了适应 RAG 系统中两个核心组件的硬性限制：\n\n- **嵌入模型 (Embedding Model)**: 负责将文本块转换为向量。这类模型有严格的输入长度上限。例如，许多常用的嵌入模型（如 `bge-base-zh-v1.5`）的上下文窗口为512个token。任何超出此限制的文本块在输入时都会被截断，导致信息丢失，生成的向量也无法完整代表原文的语义。因此，文本块的大小**必须**小于等于嵌入模型的上下文窗口。\n\n- **大语言模型 (LLM)**: 负责根据检索到的上下文生成答案。LLM同样有上下文窗口限制（尽管通常比嵌入模型大得多，从几千到上百万token不等）。检索到的所有文本块，连同用户问题和提示词，都必须能被放入这个窗口中。如果单个块过大，可能会导致只能容纳少数几个相关的块，限制了LLM回答问题时可参考的信息广度。\n\n因此，分块是确保文本能够被两个模型完整、有效处理的基础。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "断言提及“Lost in the Middle”问题，但所引分块 rag_ch02_text_chunking__c0002 与 c0001 均未出现 Lost in the Middle。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_025",
+      "source_group": "B",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "slot": "sec_2_pt_1",
+      "claim": "二、常见基础分块策略：基于字符的分块：将文本按字符数切分，适用于通用文本。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0030",
+        "rag_ch02_text_chunking__c0033",
+        "rag_ch02_text_chunking__c0039"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0030",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 三、基础分块策略 > 3.4 基于文档结构的分块 > 以 Markdown 结构分块为例 (段落62)",
+          "text": "标\"}`。这种元数据为每个块提供了精确的“地址”，极大地增强了上下文的准确性，让大模型能更好地理解信息片段的来源和背景。\n\n- **局限性与组合使用**: 单纯按标题分割可能会导致一个问题：某个章节下的内容可能非常长，远超模型能处理的上下文窗口。为了解决这个问题，`MarkdownHeaderTextSplitter` 可以与其它分块器（如 `RecursiveCharacterTextSplitter`）**组合使用**。具体流程是：\n- 第一步，使用 `MarkdownHeaderTextSplitter` 将文档按标题分割成若干个大的、带有元数据的逻辑块。\n- 第二步，对这些逻辑块再应用 `RecursiveCharacterTextSplitter`，将其进一步切分为符合 `chunk_size` 要求的小块。由于这个过程是在第一步之后进行的，所有最终生成的小块都会**继承**来自第一步的标题元数据。"
+        },
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0033",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 四、其他开源框架中的分块策略 > 4.1 Unstructured：基于文档元素的智能分块 (段落66)",
+          "text": "（2）**分块 (Chunking)**: 该功能建立在**分区**的结果之上。分块功能不是对纯文本进行操作，而是将分区产生的“元素”列表作为输入，进行智能组合。Unstructured 提供了两种主要的分块方法：\n- **`basic`**: 这是默认方法。这种方法会连续地组合文档元素（如段落、列表项），直到达到 `max_characters` 上限，尽可能地填满每个块。如果单个元素超过上限，则会对其进行文本分割。\n- **`by_title`**: 该方法在 `basic` 方法的基础上，增加了对“章节”的感知。该方法将 `Title` 元素视为一个新章节的开始，并强制在此处开始一个新的块，确保同一个块内不会包含来自不同章节的内容。这在处理报告、书籍等结构化文档时非常有用，效果类似于 LangChain 的 `MarkdownHeaderTextSplitter`，但适用范围更广。"
+        },
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0039",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 四、其他开源框架中的分块策略 > 4.3 ChunkViz：简易的可视化分块工具 (段落73)",
+          "text": "在本文开头部分展示的分块图就是通过 [**ChunkViz**](https://chunkviz.up.railway.app/) 生成的。可以将你的文档、分块配置作为输入，用不同的颜色块展示每个 chunk 的边界和重叠部分，方便快速理解分块逻辑。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "断言介绍“基于字符的分块适用于通用文本”，但所引三个分块仅讨论 Markdown 标题组合分块、Unstructured 元素分块与 ChunkViz，未提及基础字符分块。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_026",
+      "source_group": "B",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "slot": "sec_2_pt_2",
+      "claim": "二、常见基础分块策略：基于段落的分块：按段落切分，适合结构化文档。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0030",
+        "rag_ch02_text_chunking__c0033",
+        "rag_ch02_text_chunking__c0039"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0030",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 三、基础分块策略 > 3.4 基于文档结构的分块 > 以 Markdown 结构分块为例 (段落62)",
+          "text": "标\"}`。这种元数据为每个块提供了精确的“地址”，极大地增强了上下文的准确性，让大模型能更好地理解信息片段的来源和背景。\n\n- **局限性与组合使用**: 单纯按标题分割可能会导致一个问题：某个章节下的内容可能非常长，远超模型能处理的上下文窗口。为了解决这个问题，`MarkdownHeaderTextSplitter` 可以与其它分块器（如 `RecursiveCharacterTextSplitter`）**组合使用**。具体流程是：\n- 第一步，使用 `MarkdownHeaderTextSplitter` 将文档按标题分割成若干个大的、带有元数据的逻辑块。\n- 第二步，对这些逻辑块再应用 `RecursiveCharacterTextSplitter`，将其进一步切分为符合 `chunk_size` 要求的小块。由于这个过程是在第一步之后进行的，所有最终生成的小块都会**继承**来自第一步的标题元数据。"
+        },
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0033",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 四、其他开源框架中的分块策略 > 4.1 Unstructured：基于文档元素的智能分块 (段落66)",
+          "text": "（2）**分块 (Chunking)**: 该功能建立在**分区**的结果之上。分块功能不是对纯文本进行操作，而是将分区产生的“元素”列表作为输入，进行智能组合。Unstructured 提供了两种主要的分块方法：\n- **`basic`**: 这是默认方法。这种方法会连续地组合文档元素（如段落、列表项），直到达到 `max_characters` 上限，尽可能地填满每个块。如果单个元素超过上限，则会对其进行文本分割。\n- **`by_title`**: 该方法在 `basic` 方法的基础上，增加了对“章节”的感知。该方法将 `Title` 元素视为一个新章节的开始，并强制在此处开始一个新的块，确保同一个块内不会包含来自不同章节的内容。这在处理报告、书籍等结构化文档时非常有用，效果类似于 LangChain 的 `MarkdownHeaderTextSplitter`，但适用范围更广。"
+        },
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0039",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 四、其他开源框架中的分块策略 > 4.3 ChunkViz：简易的可视化分块工具 (段落73)",
+          "text": "在本文开头部分展示的分块图就是通过 [**ChunkViz**](https://chunkviz.up.railway.app/) 生成的。可以将你的文档、分块配置作为输入，用不同的颜色块展示每个 chunk 的边界和重叠部分，方便快速理解分块逻辑。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "断言介绍“基于段落的分块适合结构化文档”，但所引三个分块均未定义基于段落的基础分块策略。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_027",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "slot": "sec_1_pt_2",
+      "claim": "ReAct 范式：ReAct 通过正则表达式解析大语言模型的输出，如 `Thought` 和 `Action`。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0012",
+        "hello_ch10_protocols__c0001",
+        "course_study_guide_llm_core__c0004"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch04_agent_paradigms__c0012",
+          "doc_id": "hello_ch04_agent_paradigms",
+          "doc_title": "Hello-Agents 第四章 智能体经典范式构建",
+          "location": "第四章 智能体经典范式构建 > 4.2 ReAct (段落16)",
+          "text": "在准备好LLM客户端后，我们将构建第一个，也是最经典的一个智能体范式<strong>ReAct (Reason + Act)</strong>。ReAct由Shunyu Yao于2022年提出<sup>[1]</sup>，其核心思想是模仿人类解决问题的方式，将<strong>推理 (Reasoning)</strong> 与<strong>行动 (Acting)</strong> 显式地结合起来，形成一个“思考-行动-观察”的循环。"
+        },
+        {
+          "chunk_id": "hello_ch10_protocols__c0001",
+          "doc_id": "hello_ch10_protocols",
+          "doc_title": "Hello-Agents 第十章 智能体通信协议",
+          "location": "第十章 智能体通信协议 > 10.1 智能体通信协议基础 > 10.1.1 为何需要通信协议 (段落4)",
+          "text": "回顾我们在第七章构建的 ReAct 智能体，它已经具备了强大的推理和工具调用能力。让我们看一个典型的使用场景：\n\n```python\nfrom hello_agents import ReActAgent, HelloAgentsLLM\nfrom hello_agents.tools import CalculatorTool, SearchTool\n\nllm = HelloAgentsLLM()\nagent = ReActAgent(name=\"AI助手\", llm=llm)\nagent.add_tool(CalculatorTool())\nagent.add_tool(SearchTool())\n\n# 智能体可以独立完成任务\nresponse = agent.run(\"搜索最新的AI新闻，并计算相关公司的市值总和\")\n```"
+        },
+        {
+          "chunk_id": "course_study_guide_llm_core__c0004",
+          "doc_id": "course_study_guide_llm_core",
+          "doc_title": "课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT）",
+          "location": "四、大语言模型智能体（Agent）核心范式 (段落5)",
+          "text": "四、大语言模型智能体（Agent）核心范式\n1. 经典智能体范式包括 ReAct（推理与行动交替）、Plan-and-Solve（先规划后分步执行）以及 Reflection（执行后自省并修正）。\n2. 智能体系统需要明确的工具白名单、参数校验、有界重试机制与记忆/上下文管理策略，防止小模型陷入无限循环或幻觉式调用。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "断言称 ReAct 通过正则表达式解析 Thought 和 Action，但所引三个分块均未提及正则表达式或 Thought/Action 解析。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_028",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "slot": "sec_1_pt_3",
+      "claim": "ReAct 范式：ReAct 适用于需要逐步推理并执行具体操作的场景，如智能家居控制助手。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0012",
+        "hello_ch10_protocols__c0001",
+        "course_study_guide_llm_core__c0004"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch04_agent_paradigms__c0012",
+          "doc_id": "hello_ch04_agent_paradigms",
+          "doc_title": "Hello-Agents 第四章 智能体经典范式构建",
+          "location": "第四章 智能体经典范式构建 > 4.2 ReAct (段落16)",
+          "text": "在准备好LLM客户端后，我们将构建第一个，也是最经典的一个智能体范式<strong>ReAct (Reason + Act)</strong>。ReAct由Shunyu Yao于2022年提出<sup>[1]</sup>，其核心思想是模仿人类解决问题的方式，将<strong>推理 (Reasoning)</strong> 与<strong>行动 (Acting)</strong> 显式地结合起来，形成一个“思考-行动-观察”的循环。"
+        },
+        {
+          "chunk_id": "hello_ch10_protocols__c0001",
+          "doc_id": "hello_ch10_protocols",
+          "doc_title": "Hello-Agents 第十章 智能体通信协议",
+          "location": "第十章 智能体通信协议 > 10.1 智能体通信协议基础 > 10.1.1 为何需要通信协议 (段落4)",
+          "text": "回顾我们在第七章构建的 ReAct 智能体，它已经具备了强大的推理和工具调用能力。让我们看一个典型的使用场景：\n\n```python\nfrom hello_agents import ReActAgent, HelloAgentsLLM\nfrom hello_agents.tools import CalculatorTool, SearchTool\n\nllm = HelloAgentsLLM()\nagent = ReActAgent(name=\"AI助手\", llm=llm)\nagent.add_tool(CalculatorTool())\nagent.add_tool(SearchTool())\n\n# 智能体可以独立完成任务\nresponse = agent.run(\"搜索最新的AI新闻，并计算相关公司的市值总和\")\n```"
+        },
+        {
+          "chunk_id": "course_study_guide_llm_core__c0004",
+          "doc_id": "course_study_guide_llm_core",
+          "doc_title": "课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT）",
+          "location": "四、大语言模型智能体（Agent）核心范式 (段落5)",
+          "text": "四、大语言模型智能体（Agent）核心范式\n1. 经典智能体范式包括 ReAct（推理与行动交替）、Plan-and-Solve（先规划后分步执行）以及 Reflection（执行后自省并修正）。\n2. 智能体系统需要明确的工具白名单、参数校验、有界重试机制与记忆/上下文管理策略，防止小模型陷入无限循环或幻觉式调用。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "断言称 ReAct 适用于“智能家居控制助手”，但所引三个分块均未提及智能家居控制助手。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_029",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "slot": "sec_3_pt_2",
+      "claim": "Reflection 范式：Reflection 适用于需要对已有结果进行反思和修正的场景，如复杂决策或长期任务。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0085",
+        "course_study_guide_llm_core__c0004"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch04_agent_paradigms__c0085",
+          "doc_id": "hello_ch04_agent_paradigms",
+          "doc_title": "Hello-Agents 第四章 智能体经典范式构建",
+          "location": "第四章 智能体经典范式构建 > 4.4 Reflection (段落122)",
+          "text": "在我们已经实现的 ReAct 和 Plan-and-Solve 范式中，智能体一旦完成了任务，其工作流程便告结束。然而，它们生成的初始答案，无论是行动轨迹还是最终结果，都可能存在谬误或有待改进之处。Reflection 机制的核心思想，正是为智能体引入一种<strong>事后（post-hoc）的自我校正循环</strong>，使其能够像人类一样，审视自己的工作，发现不足，并进行迭代优化。"
+        },
+        {
+          "chunk_id": "course_study_guide_llm_core__c0004",
+          "doc_id": "course_study_guide_llm_core",
+          "doc_title": "课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT）",
+          "location": "四、大语言模型智能体（Agent）核心范式 (段落5)",
+          "text": "四、大语言模型智能体（Agent）核心范式\n1. 经典智能体范式包括 ReAct（推理与行动交替）、Plan-and-Solve（先规划后分步执行）以及 Reflection（执行后自省并修正）。\n2. 智能体系统需要明确的工具白名单、参数校验、有界重试机制与记忆/上下文管理策略，防止小模型陷入无限循环或幻觉式调用。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言称 Reflection 适用于“复杂决策或长期任务”，但引用分块 hello_ch04_agent_paradigms__c0085 与 c0004 均未提及该适用场景。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_030",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "slot": "sec_3_pt_3",
+      "claim": "Reflection 范式：Reflection 可以与 ReAct 或 Plan-and-Solve 范式结合使用，形成混合范式架构。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0085",
+        "course_study_guide_llm_core__c0004"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch04_agent_paradigms__c0085",
+          "doc_id": "hello_ch04_agent_paradigms",
+          "doc_title": "Hello-Agents 第四章 智能体经典范式构建",
+          "location": "第四章 智能体经典范式构建 > 4.4 Reflection (段落122)",
+          "text": "在我们已经实现的 ReAct 和 Plan-and-Solve 范式中，智能体一旦完成了任务，其工作流程便告结束。然而，它们生成的初始答案，无论是行动轨迹还是最终结果，都可能存在谬误或有待改进之处。Reflection 机制的核心思想，正是为智能体引入一种<strong>事后（post-hoc）的自我校正循环</strong>，使其能够像人类一样，审视自己的工作，发现不足，并进行迭代优化。"
+        },
+        {
+          "chunk_id": "course_study_guide_llm_core__c0004",
+          "doc_id": "course_study_guide_llm_core",
+          "doc_title": "课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT）",
+          "location": "四、大语言模型智能体（Agent）核心范式 (段落5)",
+          "text": "四、大语言模型智能体（Agent）核心范式\n1. 经典智能体范式包括 ReAct（推理与行动交替）、Plan-and-Solve（先规划后分步执行）以及 Reflection（执行后自省并修正）。\n2. 智能体系统需要明确的工具白名单、参数校验、有界重试机制与记忆/上下文管理策略，防止小模型陷入无限循环或幻觉式调用。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言称 Reflection 可与 ReAct/Plan-and-Solve 组合形成“混合范式架构”，但引用分块 c0085 与 c0004 未提及混合范式架构。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_031",
+      "source_group": "B",
+      "task_id": "dev_15_outline_llm_eval_challenges",
+      "category": "review_outline",
+      "slot": "sec_1_pt_4",
+      "claim": "1. 数据污染（Data Contamination）：验证数据污染的方法包括检查模型在 MMLU 等基准上的异常高分，并通过数据溯源确认是否训练数据包含评测数据。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0031",
+        "llm_fund_ch13_evaluation__c0041"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch13_evaluation__c0031",
+          "doc_id": "llm_fund_ch13_evaluation",
+          "doc_title": "《大语言模型基础》第13章 大模型评估（困惑度、基准与污染，PDF）",
+          "location": "第12页",
+          "text": "13.\n6.\nCHALLENGES OF EVALUATION / 评估的挑战\nLLM 评估面临多重根本性挑战。\n理解这些挑战对于正确解读评估结果至关重要。\nData Contamination / 数据污染\nDeﬁnition / 定义 13.\n9.\nData Contamination / 数据污染\nData contamination （数据污染）是指评估数据（测试题）在训练过程中被模型 “见\n过”——模型记住了答案而非学会了能力。\n这使得评估结果失效：高分可能只反映记忆\n力而非推理力。\n污染来源：\n• Common Crawl 中包含 MMLU 题目的网页副本\n• GitHub 上存在以 JSON 格式存储的 benchmark 数据集\n• 部分开发者有意将评测数据混入训练集（评测作弊）\n训练数据\nCommon Crawl\nGitHub\n书籍 / 论文\nLLM 评测数据\nMMLU\nGSM8K\nHumanEval\n训练 评测\n数据泄露!\n?\n评测题出现在训练数据中"
+        },
+        {
+          "chunk_id": "llm_fund_ch13_evaluation__c0041",
+          "doc_id": "llm_fund_ch13_evaluation",
+          "doc_title": "《大语言模型基础》第13章 大模型评估（困惑度、基准与污染，PDF）",
+          "location": "第15页",
+          "text": "位置、 自\n夸三大偏见。\n5.\n人类评估：Arena ELO 是最贴近真实偏好的评估方式，但成本高昂且不可复现。\n6.\n评估挑战：数据污染、刷榜、基准饱和、计算公平性是当前评估体系面临的核心问\n题。\nExercise / 练习 13.\n1.\nEvaluation Design / 评估设计\n假设你训练了一个新的 7B 参数语言模型，需要全面评估其能力。\n1.\n设计一个评估方案，列出你会使用的 5 个 benchmark 及每个的评估方法（zero-shot/few-shot/CoT） 。\n2.\n解释为什么不能只用 PPL 来评估这个模型。\n3.\n如果你的模型在 MMLU 上得分异常高（超过同规模模型 15 个百分点） ，你会如何验证这不是数据污染？\n4.\n你会如何公平地将你的模型与一个使用 CoT 长推理的推理模型进行比较？\nSolution / 解答\n1.\n评估方案：\n• MMLU (5-shot, log-likelihood) ：知识广度"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言称验证数据污染的方法包括“通过数据溯源确认”，而引用分块 llm_fund_ch13_evaluation__c0041 仅在习题中提问如何验证，并未给出数据溯源解答。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_032",
+      "source_group": "B",
+      "task_id": "dev_15_outline_llm_eval_challenges",
+      "category": "review_outline",
+      "slot": "sec_3_pt_1",
+      "claim": "3. 刷榜（Benchmark Gaming）：刷榜指通过特定策略或数据污染手段在评测中获得高分，而非真实能力体现。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0039"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch13_evaluation__c0039",
+          "doc_id": "llm_fund_ch13_evaluation",
+          "doc_title": "《大语言模型基础》第13章 大模型评估（困惑度、基准与污染，PDF）",
+          "location": "第14页",
+          "text": "速基准饱和；刷榜和计算不匹配使得排名解读更加复杂。\nChapter Summary / 本章小结\n235 github.\ncom/ZiwayZhao"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "断言完整定义“刷榜”概念，但引用分块 llm_fund_ch13_evaluation__c0039 仅为一句残句“速基准饱和；刷榜和计算不匹配使得排名解读更加复杂”，不含刷榜定义。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_033",
+      "source_group": "B",
+      "task_id": "dev_15_outline_llm_eval_challenges",
+      "category": "review_outline",
+      "slot": "sec_3_pt_3",
+      "claim": "3. 刷榜（Benchmark Gaming）：刷榜行为可能掩盖模型实际能力，需通过多基准、多方法交叉验证。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0039"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch13_evaluation__c0039",
+          "doc_id": "llm_fund_ch13_evaluation",
+          "doc_title": "《大语言模型基础》第13章 大模型评估（困惑度、基准与污染，PDF）",
+          "location": "第14页",
+          "text": "速基准饱和；刷榜和计算不匹配使得排名解读更加复杂。\nChapter Summary / 本章小结\n235 github.\ncom/ZiwayZhao"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "annotation_rationale": "断言提出“需通过多基准、多方法交叉验证”应对刷榜，但引用分块 c0039 仅有一句小结残句，毫无此内容。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_034",
+      "source_group": "B",
+      "task_id": "dev_16_quiz_attention",
+      "category": "quiz_generation",
+      "slot": "quiz_1",
+      "claim": "问题：缩放点积注意力机制中，为何需要对点积结果进行缩放？ 答案：为了防止点积结果过大导致 softmax 函数的梯度消失问题。 解析：缩放点积注意力通过除以 $ d_k $ 的平方根来降低点积结果的数值范围，使得 softmax 函数的输出更稳定。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0024"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0024",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第8页",
+          "text": "# residual connection\n其中缩放点积注意力的核心实现为：\nListing 4.\n5: 缩放点积注意力\n1 def scaled_dot_product_attention(q, k, v, mask):\n2 \"\"\"\n3 q, k: (batch_size , .\n.\n.\n, seq_len , d_k)\n4 v: (batch_size , .\n.\n.\n, seq_len , d_v)\n5 returns : (batch_size , .\n.\n.\n, seq_len , d_v)\n6 \"\"\"\n7 d_k = q.\nshape[-1]\n72 github.\ncom/ZiwayZhao"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "练习题答案与解析解释除以根号 d_k 缓解 softmax 梯度消失，但唯一引用分块 llm_fund_ch04_transformer__c0024 仅含 7 行函数签名与参数注释，完全不含缩放原因。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_035",
+      "source_group": "B",
+      "task_id": "dev_19_quiz_agent_memory",
+      "category": "quiz_generation",
+      "slot": "quiz_2",
+      "claim": "问题：智能体的记忆系统采用了怎样的架构设计？请简要说明。 答案：智能体的记忆系统采用了四层架构设计，包括工作记忆、情景记忆、语义记忆和感知记忆。其中，工作记忆用于短期存储交互信息，情景记忆用于长期存储具体事件，语义记忆用于存储抽象知识，感知记忆用于处理多模态信息。 解析：根据课程资料，智能体的记忆系统采用了四层架构设计，包括工作记忆、情景记忆、语义记忆和感知记忆。这四层分别用于短期存储交互信息、长期存储具体事件、存储抽象知识以及处理多模态信息。",
+      "chunk_ids": [
+        "hello_ch08_memory_retrieval__c0008",
+        "hello_ch08_memory_retrieval__c0030"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch08_memory_retrieval__c0008",
+          "doc_id": "hello_ch08_memory_retrieval",
+          "doc_title": "Hello-Agents 第八章 记忆与检索",
+          "location": "第八章 记忆与检索 > 8.1 从认知科学到智能体记忆 > 8.1.3 记忆与RAG系统架构设计 (段落19)",
+          "text": "基于第七章建立的框架基础和认知科学的启发，我们设计了一个分层的记忆与RAG系统架构，如图8.2所示。这个架构不仅借鉴了人类记忆系统的层次结构，还充分考虑了工程实现的可扩展性。在实现上，我们将记忆和RAG设计为两个独立的工具：`memory_tool`负责存储和维护对话过程中的交互信息，`rag_tool`则负责从用户提供的知识库中检索相关信息作为上下文，并可将重要的检索结果自动存储到记忆系统中。\n<div align=\"center\">\n\n<p>图 8.2 HelloAgents记忆与RAG系统整体架构</p>\n</div>\n\n记忆系统采用了四层架构设计："
+        },
+        {
+          "chunk_id": "hello_ch08_memory_retrieval__c0030",
+          "doc_id": "hello_ch08_memory_retrieval",
+          "doc_title": "Hello-Agents 第八章 记忆与检索",
+          "location": "第八章 记忆与检索 > 8.2 记忆系统：让智能体拥有记忆 > 8.2.1 记忆系统的工作流程 (段落46)",
+          "text": "文信息。为确保高速访问和响应，其容量被有意限制（例如，默认50条），并且生命周期与单个会话绑定，会话结束后便会自动清理。\n\n其次是<strong>情景记忆 (Episodic Memory)</strong>，它负责长期存储具体的交互事件和智能体的学习经历。与工作记忆不同，情景记忆包含了丰富的上下文信息，并支持按时间序列或主题进行回顾式检索，是智能体“复盘”和学习过往经验的基础。\n\n与具体事件相对应的是<strong>语义记忆 (Semantic Memory)</strong>，它存储的是更为抽象的知识、概念和规则。例如，通过对话了解到的用户偏好、需要长期遵守的指令或领域知识点，都适合存放在这里。这部分记忆具有高度的持久性和重要性，是智能体形成“知识体系”和进行关联推理的核心。"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "练习题答案列出“感知记忆用于处理多模态信息”等四层记忆，但所引分块 c0008 与 c0030 均未出现“感知记忆”或“多模态信息”。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_036",
+      "source_group": "B",
+      "task_id": "dev_20_quiz_eval_metrics",
+      "category": "quiz_generation",
+      "slot": "quiz_2",
+      "claim": "问题：在 Chatbot Arena 的 ELO 评分系统中，若模型 A 的当前评分 RA = 1200，模型 B 的当前评分 RB = 1300，K = 32，且用户选择模型 A 胜出，计算模型 A 的新评分 R′A。 答案：R′A = 1200 + 32 × (1 - (11 + 10 × (1300 - 1200)/400)) 解析：ELO 评分系统根据模型当前评分和胜负结果更新评分。公式为 R′A = RA + K × (SA - EA)，其中 EA = 11 + 10 × (RB - RA)/400。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0028"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch13_evaluation__c0028",
+          "doc_id": "llm_fund_ch13_evaluation",
+          "doc_title": "《大语言模型基础》第13章 大模型评估（困惑度、基准与污染，PDF）",
+          "location": "第11页",
+          "text": "CHAPTER 13.\nEVALUATION / 评估\n用户输入\nprompt\n模型 A\n(匿名)\n模型 B\n(匿名)\n用户选择\nA 胜 / B 胜 / 平局\nELO 评分更新\nR′A = RA + K(SA− EA)\nEA = 11+10(RB −RA )/400\nK: 灵敏度常数\nSA: 实际结果（1/0.\n5/0）\nFigure 13.\n4: Chatbot Arena 的 ELO 评分流程。\n用户盲选更好的回答，系统根据胜负结果\n更新模型的 ELO 评分。\n评分差距反映相对能力：差 100 分约等于 64% 的预期胜率。\nTheorem / 定理 13.\n1.\nELO Rating System / ELO 评分系统\nELO 评分系统源自国际象棋排名。\n对于两个模型 A 和 B，模型 A 的预期胜率为：\nEA = 11 + 10(RB−RA)/400\n其中 RA, RB 分别是两个模型的当前评分。\n每场对局后，评分按如下方式更新：\nR′A = RA + K· (SA− EA)"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "annotation_rationale": "练习题答案与解析将 ELO 预期胜率公式误写为 EA = 11 + 10 × (RB - RA)/400，错把原文 PDF 抽取的分式 1 / (1 + 10^((RB-RA)/400)) 当作 11 + 10 乘积。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_037",
+      "source_group": "B",
+      "task_id": "dev_22_plan_3day_rag",
+      "category": "constrained_plan",
+      "slot": "day_3",
+      "claim": "第3天（RAG评估与Agentic RAG）：RAG系统通过检索与生成结合，缓解大语言模型的幻觉问题。；Agentic RAG具备自主决策能力，包括查询规划、检索决策、质量自评和迭代改写。；Agentic RAG通过动态推理和多轮迭代提升答案质量。；RAG评估体系需关注检索质量、生成准确性和系统效率。",
+      "chunk_ids": [
+        "happy_ch07_llm_applications__c0014",
+        "rag_ch07_agentic_rag__c0004"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch07_llm_applications__c0014",
+          "doc_id": "happy_ch07_llm_applications",
+          "doc_title": "Happy-LLM 第七章 大模型应用（RAG与Agent）",
+          "location": "大模型应用 > 7.2 RAG > 7.2.1 RAG 的基本原理 (段落29)",
+          "text": "中，从而指导和优化语言模型的输出。这一流程不仅极大地提升了内容生成的准确性和相关性，还使得生成的内容更加符合实时性要求。\n\nRAG 的核心原理在于将“检索”与“生成”结合：当用户提出查询时，系统首先通过检索模块找到与问题相关的文本片段，然后将这些片段作为附加信息传递给语言模型，模型据此生成更为精准和可靠的回答。通过这种方式，RAG 有效缓解了大语言模型的“幻觉”问题，因为生成的内容建立在真实文档的基础上，使得答案更具可追溯性和可信度。同时，由于引入了最新的信息源，RAG 技术大大加快了知识更新速度，使得系统可以及时吸收和反映最新的领域动态。"
+        },
+        {
+          "chunk_id": "rag_ch07_agentic_rag__c0004",
+          "doc_id": "rag_ch07_agentic_rag",
+          "doc_title": "All-in-RAG 第七章 Agentic RAG",
+          "location": "第二节 Agentic RAG：让 RAG 具备自主决策能力 > 一、从传统RAG到Agentic RAG：范式跃迁 > 1.2 Agent范式引入：检索成为Agent手中的工具 (段落12)",
+          "text": "检索策略、评估检索质量、并根据反馈进行多轮迭代检索与推理，最终生成高质量答案。\n\nAgentic RAG的四个核心能力：\n\n1. **查询规划（Plan）**：面对复杂问题，Agent将其拆解为多个子问题，决定检索顺序。是第4章多查询分解的升级版——不仅分解，还决定**先查哪个、后查哪个**。\n2. **检索决策（Decide）**：Agent自主判断何时检索、用什么工具、如何组织参数。超越第4章的预定义Router——Agent基于当前状态和历史做**动态推理**。\n3. **质量自评（Critique）**：检索完成后，Agent评估结果的相关性和充分性。传统pipeline对检索结果\"照单全收\"，Agent会问：\"信息够不够回答问题？\"\n4. **迭代改写（Refine）**：质量不足时，Agent分析**失败原因**后针对性改写。与第4章\"盲猜式改写\"不同——这是**诊断式改写**。\n\n---"
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "第 3 天计划声称“RAG 评估体系需关注检索质量、生成准确性和系统效率”，但所引两个分块仅讲 RAG 基本原理与 Agentic RAG 能力，未涉及 RAG 评估体系或系统效率。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_038",
+      "source_group": "B",
+      "task_id": "dev_25_plan_2day_inference_eval",
+      "category": "constrained_plan",
+      "slot": "day_1",
+      "claim": "第1天（KV Cache 与投机解码）：KV Cache 的定义与作用：通过缓存 Key 和 Value 来减少重复计算，降低解码成本。；KV Cache 的显存占用公式：KV cache (bytes) = 2· L· T· dmodel· b，其中 L 为层数，T 为序列长度，dmodel 为隐藏维度，b 为每个元素的字节数。；投机解码（Speculative Decoding）的原理与优势：通过预测未来 token 来加速解码过程，减少计算延迟。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0023",
+        "llm_fund_ch06_inference__c0024"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch06_inference__c0023",
+          "doc_id": "llm_fund_ch06_inference",
+          "doc_title": "《大语言模型基础》第6章 推理优化（KV Cache与投机解码，PDF）",
+          "location": "第8页",
+          "text": "cache，K/V 只算一次就存起来；每步只需增量计算新 token 的 K/V 。\n核心要点 (Key Point)\nKV cache 将总解码成本从 O(T 2· dmodel) 降到 O(T· dmodel)——降一个数量级。\n107 github.\ncom/ZiwayZhao"
+        },
+        {
+          "chunk_id": "llm_fund_ch06_inference__c0024",
+          "doc_id": "llm_fund_ch06_inference",
+          "doc_title": "《大语言模型基础》第6章 推理优化（KV Cache与投机解码，PDF）",
+          "location": "第9页",
+          "text": "CHAPTER 6.\nINFERENCE OPTIMIZATION / 推理优化\nKV Cache 工作原理（生成第 t 个 token）\n已缓存的 K/V（不重新计算）\nK1\nV1\nK2\nV2\nK3\nV3\nK4\nV4\nK5\nV5\nK6\nV6\nKt\nVt\n新计算\nQt\n仅 1 个 Q\nAttention(Qt,K 1:t,V 1:t)\nK\nV\nKV Cache Memory Formula / KV 缓存显存公式\nDeﬁnition / 定义 6.\n8.\nKV Cache Size / KV 缓存大小\n对于标准多头注意力（MHA） ，KV cache 的显存占用为：\nKV cache (bytes) = 2· L· T· dmodel· b\n其中 L 为层数，T 为序列长度， dmodel 为隐藏维度， b 为每个元素的字节数（ bf16 时\nb = 2） ，因子2 来自 Key 和 Value 各一份。\nExample / 例题 6.\n3."
+        }
+      ],
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "annotation_rationale": "第 1 天计划包含“投机解码通过预测未来 token 加速解码”，但仅引用了讲 KV Cache 的 c0023 和 c0024，两块均未提及投机解码。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_039",
+      "source_group": "A",
+      "task_id": "dev_07_compare_rag_vs_finetune",
+      "category": "cross_doc_compare",
+      "slot": "sent_1",
+      "claim": "RAG 与微调在是否更新模型权重、动态知识更新和适用场景上的核心区别如下：RAG 不更新模型权重，而是通过检索外部知识库动态更新知识，适用于需要实时或外部知识的场景；而微调会更新模型权重，适用于改变模型行为或风格的场景。",
+      "chunk_ids": [
+        "rag_ch01_intro__c0010"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch01_intro__c0010",
+          "doc_id": "rag_ch01_intro",
+          "doc_title": "All-in-RAG 第一章 RAG简介",
+          "location": "第一节 RAG 简介 > 二、为什么要使用 RAG？ > 2.1 技术选型：RAG vs. 微调 (段落12)",
+          "text": "在选择具体的技术路径时，一个重要的考量是成本与效益的平衡。通常，我们应优先选择对模型改动最小、成本最低的方案，所以技术选型路径往往遵循的顺序是**提示词工程（Prompt Engineering） -> 检索增强生成 -> 微调（Fine-tuning）**。\n\n我们可以从两个维度来理解这些技术的区别。如图 1-3 所示，**横轴代表“LLM 优化”**，即对模型本身进行多大程度的修改。从左到右，优化的程度越来越深，其中提示工程和 RAG 完全不改变模型权重，而微调则直接修改模型参数。**纵轴代表“上下文优化”**，是对输入给模型的信息进行多大程度的增强。从下到上，增强的程度越来越高，其中提示工程只是优化提问方式，而 RAG 则通过引入外部知识库，极大地丰富了上下文信息。\n\n<div align=\"center\">\n\n<p>图 1-3 选型路径图</p>\n</div>"
+        }
+      ],
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "annotation_rationale": "引用分块 rag_ch01_intro__c0010 明确支持“RAG 不改权重引入外部知识库、微调修改参数”，但未显式写出“实时知识”及微调用于“行为或风格”。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_040",
+      "source_group": "A",
+      "task_id": "dev_19_quiz_agent_memory",
+      "category": "quiz_generation",
+      "slot": "sent_2",
+      "claim": "记忆系统可以让智能体在对话中保持上下文连贯性，并基于历史信息进行更准确的响应。",
+      "chunk_ids": [
+        "hello_ch08_memory_retrieval__c0003"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch08_memory_retrieval__c0003",
+          "doc_id": "hello_ch08_memory_retrieval",
+          "doc_title": "Hello-Agents 第八章 记忆与检索",
+          "location": "第八章 记忆与检索 > 8.1 从认知科学到智能体记忆 > 8.1.2 为何智能体需要记忆与RAG (段落7)",
+          "text": "借鉴人类记忆系统的设计，我们可以理解为什么智能体也需要类似的记忆能力。人类智能的一个重要特征就是能够记住过去的经历，从中学习，并将这些经验应用到新的情况中。同样，一个真正智能的智能体也需要具备记忆能力。对于基于LLM的智能体而言，通常面临两个根本性局限：<strong>对话状态的遗忘</strong>和<strong>内置知识的局限</strong>。\n\n（1）局限一：无状态导致的对话遗忘\n\n当前的大语言模型虽然强大，但设计上是<strong>无状态的</strong>。这意味着，每一次用户请求（或API调用）都是一次独立的、无关联的计算。模型本身不会自动“记住”上一次对话的内容。这带来了几个问题："
+        }
+      ],
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "annotation_rationale": "引用分块 hello_ch08_memory_retrieval__c0003 说明 LLM 无状态导致对话遗忘，可间接推知记忆有助于连贯性，但原文未直接陈述“基于历史信息进行更准确响应”。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_041",
+      "source_group": "A",
+      "task_id": "dev_19_quiz_agent_memory",
+      "category": "quiz_generation",
+      "slot": "sent_3",
+      "claim": "此外，记忆系统还能帮助智能体存储和检索知识，支持更复杂的推理和决策。",
+      "chunk_ids": [
+        "hello_ch08_memory_retrieval__c0003"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch08_memory_retrieval__c0003",
+          "doc_id": "hello_ch08_memory_retrieval",
+          "doc_title": "Hello-Agents 第八章 记忆与检索",
+          "location": "第八章 记忆与检索 > 8.1 从认知科学到智能体记忆 > 8.1.2 为何智能体需要记忆与RAG (段落7)",
+          "text": "借鉴人类记忆系统的设计，我们可以理解为什么智能体也需要类似的记忆能力。人类智能的一个重要特征就是能够记住过去的经历，从中学习，并将这些经验应用到新的情况中。同样，一个真正智能的智能体也需要具备记忆能力。对于基于LLM的智能体而言，通常面临两个根本性局限：<strong>对话状态的遗忘</strong>和<strong>内置知识的局限</strong>。\n\n（1）局限一：无状态导致的对话遗忘\n\n当前的大语言模型虽然强大，但设计上是<strong>无状态的</strong>。这意味着，每一次用户请求（或API调用）都是一次独立的、无关联的计算。模型本身不会自动“记住”上一次对话的内容。这带来了几个问题："
+        }
+      ],
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "annotation_rationale": "引用分块 c0003 提到“内置知识的局限”，但未展开说明记忆系统“支持更复杂的推理和决策”。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_042",
+      "source_group": "A",
+      "task_id": "dev_21_plan_2day_transformer",
+      "category": "constrained_plan",
+      "slot": "sent_2",
+      "claim": "自测任务：理解预训练语言模型（PLM）的训练任务，如 MLM 和 NSP，并掌握其训练数据来源与核心要求。",
+      "chunk_ids": [
+        "happy_ch03_plm__c0017",
+        "happy_ch06_training_practice__c0020"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch03_plm__c0017",
+          "doc_id": "happy_ch03_plm",
+          "doc_title": "Happy-LLM 第三章 预训练语言模型",
+          "location": "第三章 预训练语言模型 > 3.1 Encoder-only PLM > 3.1.1 BERT > （3）预训练任务——MLM + NSP (段落30)",
+          "text": "，使用海量的预训练语料来让模型拟合潜在语义与底层知识，从而让模型通过长时间、大规模的预训练获得强大的语言理解和生成能力。\n\n因此，预训练数据的核心要求即是需要极大的数据规模（数亿 token）。毫无疑问，通过人工标注产出的全监督数据很难达到这个规模。因此，预训练数据一定是从无监督的语料中获取。这也是为什么传统的预训练任务都是 LM 的原因——LM 使用上文预测下文的方式可以直接应用到任何文本中，对于任意文本，我们只需要将下文遮蔽将上文输入模型要求其预测就可以实现 LM 训练，因此互联网上所有文本语料都可以被用于预训练。"
+        },
+        {
+          "chunk_id": "happy_ch06_training_practice__c0020",
+          "doc_id": "happy_ch06_training_practice",
+          "doc_title": "Happy-LLM 第六章 大模型训练流程实践",
+          "location": "第六章 大模型训练流程实践 > 6.1 模型预训练 > 6.1.4 使用 Trainer 进行训练 (段落45)",
+          "text": "接下来，我们使用 transformers 提供的 Trainer 类进行训练。Trainer 封装了模型的训练逻辑，且做了较好的效率优化、可视化等工作，可以高效、便捷地完成 LLM 的训练。\n\n首先我们需要配置训练的超参数，使用 TrainingArguments 类来实例化一个参数对象："
+        }
+      ],
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "annotation_rationale": "引用分块 c0017 标题含 MLM + NSP 且正文讨论海量无监督预训练数据要求，但正文未具体展开 MLM 和 NSP 任务机制。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_043",
+      "source_group": "B",
+      "task_id": "dev_01_attention_scale",
+      "category": "factual_qa",
+      "slot": "sent_2",
+      "claim": "这一操作在多头注意力机制中被明确提及 。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "course_study_guide_llm_core__c0001",
+          "doc_id": "course_study_guide_llm_core",
+          "doc_title": "课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT）",
+          "location": "一、注意力机制与 Transformer 核心要点 (段落2)",
+          "text": "一、注意力机制与 Transformer 核心要点\n1. 自注意力（Self-Attention）通过查询向量 Q、键向量 K 与值向量 V 的点积计算序列内任意两位置的相关权重，并除以根号 d_k 进行缩放以缓解 softmax 梯度消失问题。\n2. 多头注意力（Multi-Head Attention）将输入映射到多个子空间并行计算注意力，最后拼接并做线性投影，从而在不同表示子空间捕获句法、语义和长距离依赖特征。\n3. 位置编码（Positional Encoding）为无循环结构的 Transformer 注入序列顺序信息；现代大语言模型常采用旋转位置编码（RoPE）以提升外推与长上下文建模能力。"
+        }
+      ],
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "annotation_rationale": "引用分块 course_study_guide_llm_core__c0001 在“1. 自注意力”中提及除以根号 d_k，而非在“2. 多头注意力”中明确提及。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_044",
+      "source_group": "B",
+      "task_id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "slot": "dim_1",
+      "claim": "自注意力机制的定义与作用：Happy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0035）强调自注意力机制是 Transformer 的核心组件，用于处理 Seq2Seq 任务；Hello-Agents 第三章大语言模型基础（chunk_id=hello_ch03_llm_basics__c0059）则指出掩码自注意力在 Decoder-Only 架构中的关键作用，用于防止模型‘偷看’未来信息。",
+      "chunk_ids": [
+        "happy_ch02_transformer__c0035",
+        "hello_ch03_llm_basics__c0059"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch02_transformer__c0035",
+          "doc_id": "happy_ch02_transformer",
+          "doc_title": "Happy-LLM 第二章 Transformer架构",
+          "location": "第二章 Transformer 架构 > 2.2 Encoder-Decoder (段落73)",
+          "text": "在上一节，我们详细介绍了 Transformer 的核心——注意力机制。在《Attention is All You Need》一文中，作者通过仅使用注意力机制而抛弃传统的 RNN、CNN 架构搭建出 Transformer 模型，从而带来了 NLP 领域的大变革。在 Transformer 中，使用注意力机制的是其两个核心组件——Encoder（编码器）和 Decoder（解码器）。事实上，后续基于 Transformer 架构而来的预训练语言模型基本都是对 Encoder-Decoder 部分进行改进来构建新的模型架构，例如只使用 Encoder 的 BERT、只使用 Decoder 的 GPT 等。\n\n在本节中，我们将以上一节所介绍的 注意力机制为基础，从 Transformer 所针对的 Seq2Seq 任务出发，解析 Transformer 的 Encoder-Decoder 结构。"
+        },
+        {
+          "chunk_id": "hello_ch03_llm_basics__c0059",
+          "doc_id": "hello_ch03_llm_basics",
+          "doc_title": "Hello-Agents 第三章 大语言模型基础",
+          "location": "3.1 语言模型与 Transformer 架构 > 3.1.3 Decoder-Only 架构 (段落101)",
+          "text": "会问，在训练时模型通常会一次性拿到完整文本，那么它是如何保证学习预测第 `t+1` 个词时，不去“偷看”更后面的答案呢？\n\n答案就是<strong>掩码自注意力 (Masked Self-Attention)</strong> 。在 Decoder-Only 架构中，这个机制变得至关重要。它的工作原理非常巧妙：\n\n在训练阶段，虽然一段文本可以被并行送入模型，但在自注意力机制计算出注意力分数矩阵（即每个词对其他所有词的关注度得分）之后、进行 Softmax 归一化之前，模型会应用一个“因果掩码”。这个掩码会将所有位于当前位置之后的词元对应的分数替换为一个非常大的负数。当这个带有负无穷分数的矩阵经过 Softmax 函数时，这些位置的概率就会变为 0。这样一来，模型在计算任意位置的表示时，都从数学上被阻止了去关注它后面的信息。"
+        }
+      ],
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "annotation_rationale": "后半句对 Hello-Agents c0059 掩码自注意力的描述完全准确，但前半句将 Happy-LLM c0035 中的“注意力机制”窄化为“自注意力机制”。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_045",
+      "source_group": "B",
+      "task_id": "dev_10_compare_mcp_a2a_anp",
+      "category": "cross_doc_compare",
+      "slot": "dim_2",
+      "claim": "设计哲学：MCP 强调上下文共享，允许智能体和工具之间共享丰富的上下文信息；A2A 强调对话式协作，支持智能体间的协商机制；ANP 强调网络拓扑，用于管理大规模智能体网络。",
+      "chunk_ids": [
+        "hello_ch10_protocols__c0008",
+        "hello_ch10_protocols__c0124",
+        "hello_ch10_protocols__c0129"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch10_protocols__c0008",
+          "doc_id": "hello_ch10_protocols",
+          "doc_title": "Hello-Agents 第十章 智能体通信协议",
+          "location": "第十章 智能体通信协议 > 10.1 智能体通信协议基础 > 10.1.2 三种协议设计理念比较 (段落17)",
+          "text": "个服务编写专门的适配器，这不仅工作量大，而且难以维护。MCP 通过定义统一的协议规范，让所有服务都能以相同的方式被访问。\n\nMCP 的设计哲学是\"上下文共享\"。它不仅仅是一个 RPC（远程过程调用）协议，更重要的是它允许智能体和工具之间共享丰富的上下文信息。如图 10.1 所示，当智能体访问一个代码仓库时，MCP 服务器不仅能提供文件内容，还能提供代码结构、依赖关系、提交历史等上下文信息，让智能体能够做出更智能的决策。\n\n<div align=\"center\">\n\n<p>图 10.1 MCP 设计思想</p>\n</div>\n\n<strong>（2）A2A：智能体间的对话</strong>"
+        },
+        {
+          "chunk_id": "hello_ch10_protocols__c0124",
+          "doc_id": "hello_ch10_protocols",
+          "doc_title": "Hello-Agents 第十章 智能体通信协议",
+          "location": "第十章 智能体通信协议 > 10.3 A2A 协议实战 > 10.3.4 在智能体中使用 A2A 工具 (段落201)",
+          "text": "<strong>（3）高级用法：Agent 间协商</strong>\n\nA2A 协议还支持 Agent 间的协商机制："
+        },
+        {
+          "chunk_id": "hello_ch10_protocols__c0129",
+          "doc_id": "hello_ch10_protocols",
+          "doc_title": "Hello-Agents 第十章 智能体通信协议",
+          "location": "第十章 智能体通信协议 > 10.4 ANP 协议实战 (段落204)",
+          "text": "在 MCP 协议解决了工具调用、A2A 协议解决点对点智能体协作之后，ANP 协议则专注于解决大规模、开放网络环境下的智能体管理问题。\n\n在 10.2 和 10.3 节中，我们学习了 MCP（工具访问）和 A2A（智能体协作）。现在，让我们学习 ANP（Agent Network Protocol）协议，它专注于构建<strong>大规模、开放的智能体网络</strong>。"
+        }
+      ],
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "annotation_rationale": "MCP 上下文共享与 A2A 协商机制均被 c0008/c0124 明确支持，但“ANP 强调网络拓扑”仅是对 c0129“大规模开放智能体网络”的模糊引申。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_046",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sec_2_pt_1",
+      "claim": "2. RMSNorm：RMSNorm 是一种归一化方法，用于稳定训练过程并提升模型性能。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0013",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第5页",
+          "text": "X(ℓ)← X(ℓ) + Oproj (4.\n18)\n¯X(ℓ)∈ RB×S×D\nWQ WK WV\nRoPE RoPE\nQ ∈ RB×N ×T ×H K ∈ RB×K×S×H\nV ∈ RB×K×S×H\nScaled Dot-Product\nAttention\nWO Output Projection\nOproj∈ RB×T ×D\nPre-FFN RMSNorm\n对更新后的 X(ℓ) 再次应用 RMSNorm（使用独立的缩放参数） ：\n¯X(ℓ) = X(ℓ)\nRMS(X(ℓ)) + ϵ⊙ γ(ℓ)ﬀn (4.\n19)\nSwiGLU FFN / SwiGLU 前馈网络\nSwiGLU（SwiGLU 激活） 前馈网络使用两个并行投影 （gate 和 up） ， 然后是一个down 投\n影。\n69 github.\ncom/ZiwayZhao"
+        }
+      ],
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "annotation_rationale": "引用分块 c0013 展示了 RMSNorm 公式与应用位置，可间接印证其为归一化方法，但未明言“稳定训练过程并提升模型性能”。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_047",
+      "source_group": "B",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "slot": "sec_1_pt_5",
+      "claim": "一、为何分块并非越大越好：块的大小需要在模型限制和信息完整性之间取得平衡。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0002",
+        "rag_ch02_text_chunking__c0001"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0002",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 二、文本分块重要性 > 2.2 为何“块”不是越大越好 (段落6)",
+          "text": "假设嵌入模型最多能处理 8192 个 token，是否应该把块切得尽可能大（比如8000个token）呢？答案是否定的。**块的大小并非越大越好**，过大的块会严重影响RAG系统的性能。"
+        },
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0001",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 二、文本分块重要性 > 2.1 满足模型上下文限制 (段落2)",
+          "text": "将文本分块的首要原因，是为了适应 RAG 系统中两个核心组件的硬性限制：\n\n- **嵌入模型 (Embedding Model)**: 负责将文本块转换为向量。这类模型有严格的输入长度上限。例如，许多常用的嵌入模型（如 `bge-base-zh-v1.5`）的上下文窗口为512个token。任何超出此限制的文本块在输入时都会被截断，导致信息丢失，生成的向量也无法完整代表原文的语义。因此，文本块的大小**必须**小于等于嵌入模型的上下文窗口。\n\n- **大语言模型 (LLM)**: 负责根据检索到的上下文生成答案。LLM同样有上下文窗口限制（尽管通常比嵌入模型大得多，从几千到上百万token不等）。检索到的所有文本块，连同用户问题和提示词，都必须能被放入这个窗口中。如果单个块过大，可能会导致只能容纳少数几个相关的块，限制了LLM回答问题时可参考的信息广度。\n\n因此，分块是确保文本能够被两个模型完整、有效处理的基础。"
+        }
+      ],
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "annotation_rationale": "引用分块 c0001/c0002 讨论了上下文窗口限制与截断信息丢失，隐含权衡思想，但未直接给出“在模型限制和信息完整性之间取得平衡”的概括。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_048",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "slot": "sec_2_pt_5",
+      "claim": "Plan-and-Solve 范式：Plan-and-Solve 适用于需要分步执行复杂任务的场景，如数学问题求解。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0061",
+        "hello_ch04_agent_paradigms__c0084"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch04_agent_paradigms__c0061",
+          "doc_id": "hello_ch04_agent_paradigms",
+          "doc_title": "Hello-Agents 第四章 智能体经典范式构建",
+          "location": "第四章 智能体经典范式构建 > 4.3 Plan-and-Solve > 4.3.1 Plan-and-Solve 的工作原理 (段落87)",
+          "text": "Plan-and-Solve Prompting 由 Lei Wang 在2023年提出<sup>[2]</sup>。其核心动机是为了解决思维链在处理多步骤、复杂问题时容易“偏离轨道”的问题。\n\n与 ReAct 将思考和行动融合在每一步不同，Plan-and-Solve 将整个流程解耦为两个核心阶段，如图4.2所示："
+        },
+        {
+          "chunk_id": "hello_ch04_agent_paradigms__c0084",
+          "doc_id": "hello_ch04_agent_paradigms",
+          "doc_title": "Hello-Agents 第四章 智能体经典范式构建",
+          "location": "第四章 智能体经典范式构建 > 4.3 Plan-and-Solve > 4.3.4 运行实例与分析 (段落120)",
+          "text": "从上面的输出日志中，我们可以清晰地看到 Plan-and-Solve 范式的工作流程：\n\n1. <strong>规划阶段</strong>： 智能体首先调用 `Planner`，成功地将复杂的应用题分解成了一个包含四个逻辑步骤的 Python 列表。这个结构化的计划为后续的执行奠定了基础。\n2. <strong>执行阶段</strong>： `Executor` 严格按照生成的计划，一步一步地向下执行。在每一步中，它都将历史结果作为上下文，确保了信息的正确传递（例如，步骤2正确地使用了步骤1的结果“15个”，步骤3也正确使用了步骤2的结果“30个”）。\n3. <strong>结果</strong>：整个过程逻辑清晰，步骤明确，最终智能体准确地得出了正确答案“70个”。"
+        }
+      ],
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "annotation_rationale": "引用分块 c0084 以数学应用题作为运行示例，部分支持该适用场景举例，但原文未将其总结为通用适用场景结论。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_049",
+      "source_group": "B",
+      "task_id": "dev_14_outline_context_engineering",
+      "category": "review_outline",
+      "slot": "sec_2_pt_3",
+      "claim": "2. GSSC 流水线的核心阶段：Compress 阶段使用 LLM 进行智能摘要，但截断或滑动窗口策略在某些场景下更合适。",
+      "chunk_ids": [
+        "hello_ch09_context_engineering__c0032",
+        "hello_ch09_context_engineering__c0197"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch09_context_engineering__c0032",
+          "doc_id": "hello_ch09_context_engineering",
+          "doc_title": "Hello-Agents 第九章 上下文工程",
+          "location": "第九章 上下文工程 > 9.3 在 Hello-Agents 中的实践：ContextBuilder > 9.3.3 GSSC 流水线详解 (段落54)",
+          "text": "ContextBuilder 的核心是 GSSC(Gather-Select-Structure-Compress)流水线，它将上下文构建过程分解为四个清晰的阶段。让我们深入了解每个阶段的实现细节。\n\n（1）Gather：多源信息汇集\n\n第一阶段是从多个来源汇集候选信息。这个阶段的关键在于容错性和灵活性。"
+        },
+        {
+          "chunk_id": "hello_ch09_context_engineering__c0197",
+          "doc_id": "hello_ch09_context_engineering",
+          "doc_title": "Hello-Agents 第九章 上下文工程",
+          "location": "第九章 上下文工程 > 习题 (段落243)",
+          "text": "2. GSSC（Gather-Select-Structure-Compress）流水线是本章的核心技术。请深入思考：\n\n> <strong>提示</strong>：这是一道动手实践题，建议实际操作\n\n- 在9.3节的ContextBuilder实现中，四个阶段各有不同的职责。请分析：如果某个阶段失效（如Select阶段选择了不相关的信息，或Compress阶段过度压缩导致信息丢失），会对最终的智能体表现产生什么影响？\n- 请基于9.3.4节的代码，为ContextBuilder添加一个\"上下文质量评估\"功能：在每次构建上下文后，自动评估上下文的信息密度、相关性和完整性，并给出优化建议。\n- GSSC流水线中的\"压缩\"阶段使用了LLM进行智能摘要。请思考：在什么情况下，简单的截断（truncation）或滑动窗口（sliding window）策略可能比LLM摘要更合适？设计一个混合压缩策略，结合多种压缩方法的优势。"
+        }
+      ],
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "annotation_rationale": "引用分块 c0197 确认 Compress 使用 LLM 摘要，但关于“截断或滑动窗口更合适”在原文中是开放思考题而非肯定断言。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_050",
+      "source_group": "B",
+      "task_id": "dev_23_plan_2day_agent",
+      "category": "constrained_plan",
+      "slot": "quiz_1",
+      "claim": "问题：请简述智能体的基本定义及其与环境的交互方式。 答案：智能体是能够感知环境、做出决策并执行行动的实体，其核心在于通过工具和提示工程实现与环境的交互。 解析：智能体通过感知环境、思考并执行行动来实现与环境的交互，这一过程是智能体运行的基本机制。",
+      "chunk_ids": [
+        "hello_ch01_intro_agents__c0000",
+        "hello_ch01_intro_agents__c0058"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch01_intro_agents__c0000",
+          "doc_id": "hello_ch01_intro_agents",
+          "doc_title": "Hello-Agents 第一章 初识智能体",
+          "location": "第一章 初识智能体 (段落1)",
+          "text": "欢迎来到智能体的世界！在人工智能浪潮席卷全球的今天，<strong>智能体（Agent）</strong>已成为驱动技术变革与应用创新的核心概念之一。无论你的志向是成为 AI 领域的研究者、工程师，还是希望深刻理解技术前沿的观察者，掌握智能体的本质，都将是你知识体系中不可或缺的一环。\n\n因此，在本章，让我们回到原点，一起探讨几个问题：智能体是什么？它有哪些主要的类型？它又是如何与我们所处的世界进行交互的？通过这些讨论，希望能为你未来的学习和探索打下坚实的基础。\n\n<div align=\"center\">\n\n<p>图 1.1 智能体与环境的基本交互循环</p>\n</div>"
+        },
+        {
+          "chunk_id": "hello_ch01_intro_agents__c0058",
+          "doc_id": "hello_ch01_intro_agents",
+          "doc_title": "Hello-Agents 第一章 初识智能体",
+          "location": "第一章 初识智能体 > 1.3 动手体验：5 分钟实现第一个智能体 > 1.3.3 执行行动循环 (段落101)",
+          "text": "通过以上步骤，我们构建了一个完整的、由真实 LLM 驱动的智能体。其核心在于“工具”和“提示工程”的结合，这正是当前主流智能体框架（如 LangChain、LlamaIndex 等）的设计精髓。"
+        }
+      ],
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "annotation_rationale": "引用分块 c0058 明确支持“核心在于工具和提示工程的结合”，但 c0000 仅提出问题与交互循环图题，未给出智能体定义。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_051",
+      "source_group": "A",
+      "task_id": "dev_01_attention_scale",
+      "category": "factual_qa",
+      "slot": "sent_1",
+      "claim": "在 Transformer 的缩放点积注意力机制中，计算 Q 和 K 转置的内积后需要除以根号 d_k，是为了缓解 softmax 梯度消失问题。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0012"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0012",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第5页",
+          "text": "4.\n2.\nARCHITECTURE / 整体架构\n为什么要除以\n√\nH\n如果不做缩放，当 H 较大时，QK⊤ 的元素方差约为 H（假设 Q 和 K 的每个分量独立\n且方差为 1） 。\n这意味着softmax 的输入值很大，导致分布极端集中在某一个位置——\n梯度几乎为零，模型难以学习。\n除以\n√\nH 将方差归一化到 O(1)。\nAttention Output / 注意力输出\n用注意力权重对 Value 做加权求和：\nO = AV∈ RB×N ×T ×H (4.\n15)\n将多头输出拼接回原始维度：\nO∈ RB×N ×T ×H→ RB×T ×D (4.\n16)\n应用输出投影 W(ℓ)O ∈ RD×D 以混合不同头的信息：\nOproj = OWO (4.\n17)\nResidual Connection (Attention) / 残差连接（注意力）\nX(ℓ)← X(ℓ) + Oproj (4.\n18)\n¯X(ℓ)∈ RB×S×D\nWQ WK WV\nRoPE RoPE"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 llm_fund_ch04_transformer__c0012 明确说明不做缩放会导致 softmax 梯度几乎为零，除以根号维度可缓解该问题。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_052",
+      "source_group": "A",
+      "task_id": "dev_01_attention_scale",
+      "category": "factual_qa",
+      "slot": "sent_2",
+      "claim": "这是因为当 d_k 较大时，QK^T 的元素方差会变得很大，导致 softmax 的输入值过大，从而使分布极端集中在某一个位置，梯度几乎为零，模型难以学习。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0012"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0012",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第5页",
+          "text": "4.\n2.\nARCHITECTURE / 整体架构\n为什么要除以\n√\nH\n如果不做缩放，当 H 较大时，QK⊤ 的元素方差约为 H（假设 Q 和 K 的每个分量独立\n且方差为 1） 。\n这意味着softmax 的输入值很大，导致分布极端集中在某一个位置——\n梯度几乎为零，模型难以学习。\n除以\n√\nH 将方差归一化到 O(1)。\nAttention Output / 注意力输出\n用注意力权重对 Value 做加权求和：\nO = AV∈ RB×N ×T ×H (4.\n15)\n将多头输出拼接回原始维度：\nO∈ RB×N ×T ×H→ RB×T ×D (4.\n16)\n应用输出投影 W(ℓ)O ∈ RD×D 以混合不同头的信息：\nOproj = OWO (4.\n17)\nResidual Connection (Attention) / 残差连接（注意力）\nX(ℓ)← X(ℓ) + Oproj (4.\n18)\n¯X(ℓ)∈ RB×S×D\nWQ WK WV\nRoPE RoPE"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 c0012 逐字说明维度较大时 QK^T 方差大导致 softmax 分布极端集中、梯度几乎为零、模型难以学习。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_053",
+      "source_group": "A",
+      "task_id": "dev_03_kv_cache_speculative",
+      "category": "factual_qa",
+      "slot": "sent_2",
+      "claim": "投机解码（Speculative Decoding）能无损加速生成，因为它利用 GPU 的空闲计算能力，通过小模型快速生成多个候选 token，并让主模型一次 forward pass 并行打分，将多个 token 的生成摊到一次内存读取中，从而提升推理速度 [chunk_id=llm_fund_ch06_inference__c0014]。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0014"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch06_inference__c0014",
+          "doc_id": "llm_fund_ch06_inference",
+          "doc_title": "《大语言模型基础》第6章 推理优化（KV Cache与投机解码，PDF）",
+          "location": "第6页",
+          "text": "6.\n3.\nSPECULATIVE DECODING / 投机解码\nSpeculative Decoding / 投机解码\nSpeculative Decoding（投机解码） 是近年来最优雅的推理加速技术之一。\n它利用decode\n阶段 GPU 有空闲计算这一事实，在不改变输出分布的前提下实现 2–4× 加速。\nCore Idea / 核心思想\n核心要点 (Key Point)\nSpeculative decoding 的核心观察：decode 是 memory-bound 的，GPU 有大量闲置\n计算能力。\n如果能提前准备好多个候选 token，让 target 模型一次 forward pass 并行\n打分，就能把多个 token 的生成摊到一次内存读取中。\n算法分三步：\n1.\n用小 draft 模型 q（例如 1B 辅助 70B）快速生成 K 个候选 token ˜xt+1, .\n.\n.\n,˜xt+K；\n2."
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 llm_fund_ch06_inference__c0014 完整支持投机解码利用 GPU 空闲算力、小草稿模型生成候选并由目标模型并行打分实现无损加速。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_054",
+      "source_group": "A",
+      "task_id": "dev_05_dpo_vs_rlhf",
+      "category": "factual_qa",
+      "slot": "sent_1",
+      "claim": "DPO（直接偏好优化）的核心思想是将 RLHF 的强化学习问题转化为监督学习来直接学习人类偏好，通过学习 DPO 所提出的优化目标，可以直接学习人类偏好，而无需再训练 RM 以及进行强化学习。",
+      "chunk_ids": [
+        "happy_ch04_llm__c0065",
+        "llm_fund_ch11_alignment__c0028"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch04_llm__c0065",
+          "doc_id": "happy_ch04_llm",
+          "doc_title": "Happy-LLM 第四章 大语言模型",
+          "location": "第四章 大语言模型 > 4.2 如何训练一个 LLM > 4.2.3 RLHF (段落108)",
+          "text": "当然，如此大的资源占用和复杂的训练过程，使 RLHF 成为一个门槛非常高的阶段。也有学者从监督学习的思路出发，提出了 DPO（Direct Preference Optimization，直接偏好优化），可以低门槛平替 RLHF。DPO 的核心思路是，将 RLHF 的强化学习问题转化为监督学习来直接学习人类偏好。DPO 通过使用奖励函数和最优策略间的映射，展示了约束奖励最大化问题完全可以通过单阶段策略训练进行优化，也就是说，通过学习 DPO 所提出的优化目标，可以直接学习人类偏好，而无需再训练 RM 以及进行强化学习。由于直接使用监督学习进行训练，DPO 只需要两个 LLM 即可完成训练，且训练过程相较 PPO 简单很多，是 RLHF 更简单易用的平替版本。DPO 所提出的优化目标为什么能够直接学习人类偏好，作者通过一系列的数学推导完成了证明，感兴趣的读者可以下来进一步阅读，此处就不再赘述了。\n\n接下来，我们将依次实现如何从零开始训练一个 LLM，包括预训练、SFT 和 RLHF。"
+        },
+        {
+          "chunk_id": "llm_fund_ch11_alignment__c0028",
+          "doc_id": "llm_fund_ch11_alignment",
+          "doc_title": "《大语言模型基础》第11章 后训练对齐（RLHF与DPO，PDF）",
+          "location": "第10页",
+          "text": "11.\n4.\nRLHF / 基于人类反馈的强化学习\n核心要点 (Key Point)\n裁剪是不对称的：它只在策略已经朝优势方向移动过多时激活， 但不阻止纠正错误。\n这\n让 PPO 既保守又不僵化。\nPPO 算法流程\nPPO 的训练循环：\n1.\n用当前策略 πθ 收集一批轨迹{τ (i)}；\n2.\n计算每个 token 的优势 ˆAt（需要价值网络 Vψ） ；\n3.\n在同一批数据上取多个梯度步，使用裁剪目标J CLIP；\n4.\n同时更新价值网络 Vψ（最小化∥Vψ(st)− R(τ )∥2） ；\n5.\n重复。\nPPO 的工程复杂度\nPPO 需要同时维护 4 个模型/副本：当前策略 πθ、旧策略 πθold、价值网络 Vψ、参考策\n略 πref（用于 RLHF 中的 KL 惩罚） 。\n这是PPO 在 LLM 领域被 DPO/GRPO 替代的重要\n原因之一。\nRLHF / 基于人类反馈的强化学习\nDeﬁnition / 定义 11.\n8.\nRLHF / 基于人类反馈的强化学习"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 happy_ch04_llm__c0065 逐字说明 DPO 将 RLHF 转化为监督学习直接学习偏好，无需训练 RM 与强化学习。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_055",
+      "source_group": "B",
+      "task_id": "dev_02_roberta_vs_bert",
+      "category": "factual_qa",
+      "slot": "sent_1",
+      "claim": "RoBERTa 相比原始 BERT 在预训练任务、训练数据与词表方面的主要优化包括：（1）去掉了 NSP 预训练任务，仅使用 MLM 任务，并采用动态遮蔽策略 ；（2）使用了更大规模的预训练数据和预训练步长，包括 CC-NEWS、OPENWEBTEXT、STORIES 等，共计 160GB 数据，十倍于 BERT ；（3）采用了更大的 BPE 词表，大小为 50K，优于 BERT 的 30K 。",
+      "chunk_ids": [
+        "happy_ch03_plm__c0032",
+        "happy_ch03_plm__c0033",
+        "happy_ch03_plm__c0036"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch03_plm__c0032",
+          "doc_id": "happy_ch03_plm",
+          "doc_title": "Happy-LLM 第三章 预训练语言模型",
+          "location": "第三章 预训练语言模型 > 3.1 Encoder-only PLM > 3.1.2 RoBERTa > （1）优化一：去掉 NSP 预训练任务 (段落54)",
+          "text": "且单文档的 MLM 组在下游任务上微调时性能最佳。因此，RoBERTa 在预训练中去掉了 NSP，只使用 MLM 任务。\n\n同时，RoBERTa 对 MLM 任务本身也做出了改进。在 BERT 中，Mask 的操作是在数据处理的阶段完成的，因此后期预训练时同一个 sample 待预测的 `<MASK>` 总是一致的。由于 BERT 共训练了 40 个 Epoch，为使模型的训练数据更加广泛，BERT 将数据进行了四次随机 Mask，也就是每 10个 Epoch 模型训练的数据是完全一致的。而 RoBERTa 将 Mask 操作放到了训练阶段，也就是动态遮蔽策略，从而让每一个 Epoch 的训练数据 Mask 的位置都不一致。在实验中，动态遮蔽仅有很微弱的优势优于静态遮蔽，但由于动态遮蔽更高效、易于实现，后续 MLM 任务基本都使用了动态遮蔽。"
+        },
+        {
+          "chunk_id": "happy_ch03_plm__c0033",
+          "doc_id": "happy_ch03_plm",
+          "doc_title": "Happy-LLM 第三章 预训练语言模型",
+          "location": "第三章 预训练语言模型 > 3.1 Encoder-only PLM > 3.1.2 RoBERTa > （2）优化二：更大规模的预训练数据和预训练步长 (段落55)",
+          "text": "RoBERTa 使用了更大量的无监督语料进行预训练，除去 BERT 所使用的 BookCorpus 和英文维基百科外，还使用了 CC-NEWS（CommonCrawl 数据集新闻领域的英文部分）、OPENWEBTEXT（英文网页）、STORIES（CommonCrawl 数据集故事风格子集），共计 160GB 的数据，十倍于 BERT。"
+        },
+        {
+          "chunk_id": "happy_ch03_plm__c0036",
+          "doc_id": "happy_ch03_plm",
+          "doc_title": "Happy-LLM 第三章 预训练语言模型",
+          "location": "第三章 预训练语言模型 > 3.1 Encoder-only PLM > 3.1.2 RoBERTa > （3）优化三：更大的 bpe 词表 (段落61)",
+          "text": "增加。\n\nBERT 原始的 BPE 词表大小为 30K，RoBERTa 选择了 50K 大小的词表来优化模型的编码能力。\n\n通过上述三个部分的优化，RoBERTa 成功地在 BERT 架构的基础上刷新了多个下游任务的 SOTA，也一度成为 BERT 系模型最热门的预训练模型。同时，RoBERTa 的成功也证明了更大的预训练数据、更大的预训练步长的重要意义，这也是 LLM 诞生的基础之一。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "三个引用分块 happy_ch03_plm__c0032/c0033/c0036 逐项精确支撑去掉 NSP 与动态遮蔽、160GB 语料（十倍于 BERT）及 50K BPE 词表。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_056",
+      "source_group": "B",
+      "task_id": "dev_03_kv_cache_speculative",
+      "category": "factual_qa",
+      "slot": "sent_2",
+      "claim": "投机解码通过利用 GPU 的空闲计算能力，用小 draft 模型快速生成多个候选 token，并在 target 模型中并行打分，将多个 token 的生成摊到一次内存读取中，实现 2–4× 加速，且保持输出分布无损 [chunk_id:llm_fund_ch06_inference__c0014]。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0023",
+        "llm_fund_ch06_inference__c0014"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch06_inference__c0023",
+          "doc_id": "llm_fund_ch06_inference",
+          "doc_title": "《大语言模型基础》第6章 推理优化（KV Cache与投机解码，PDF）",
+          "location": "第8页",
+          "text": "cache，K/V 只算一次就存起来；每步只需增量计算新 token 的 K/V 。\n核心要点 (Key Point)\nKV cache 将总解码成本从 O(T 2· dmodel) 降到 O(T· dmodel)——降一个数量级。\n107 github.\ncom/ZiwayZhao"
+        },
+        {
+          "chunk_id": "llm_fund_ch06_inference__c0014",
+          "doc_id": "llm_fund_ch06_inference",
+          "doc_title": "《大语言模型基础》第6章 推理优化（KV Cache与投机解码，PDF）",
+          "location": "第6页",
+          "text": "6.\n3.\nSPECULATIVE DECODING / 投机解码\nSpeculative Decoding / 投机解码\nSpeculative Decoding（投机解码） 是近年来最优雅的推理加速技术之一。\n它利用decode\n阶段 GPU 有空闲计算这一事实，在不改变输出分布的前提下实现 2–4× 加速。\nCore Idea / 核心思想\n核心要点 (Key Point)\nSpeculative decoding 的核心观察：decode 是 memory-bound 的，GPU 有大量闲置\n计算能力。\n如果能提前准备好多个候选 token，让 target 模型一次 forward pass 并行\n打分，就能把多个 token 的生成摊到一次内存读取中。\n算法分三步：\n1.\n用小 draft 模型 q（例如 1B 辅助 70B）快速生成 K 个候选 token ˜xt+1, .\n.\n.\n,˜xt+K；\n2."
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 llm_fund_ch06_inference__c0014 精确支撑投机解码利用空闲算力、小 draft 模型生成候选、target 并行打分实现 2–4× 无损加速。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_057",
+      "source_group": "B",
+      "task_id": "dev_04_rag_triad",
+      "category": "factual_qa",
+      "slot": "sent_1",
+      "claim": "RAG 评估三元组包含三个核心维度：上下文相关性（Context Relevance）、忠实度/可信度（Faithfulness / Groundedness）和答案相关性（Answer Relevance）。",
+      "chunk_ids": [
+        "rag_ch06_evaluation__c0001",
+        "rag_ch06_evaluation__c0014"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch06_evaluation__c0001",
+          "doc_id": "rag_ch06_evaluation",
+          "doc_title": "All-in-RAG 第六章 RAG系统评估",
+          "location": "第一节 评估介绍 > 一、RAG评估三元组 (段落5)",
+          "text": "该架构包含以下三个维度，并在 **TruLens** [^1]等工具中有深入的应用：\n\n（1）**上下文相关性 (Context Relevance)**\n- **评估目标：** 检索器（Retriever）的性能。\n- **核心问题：** 检索到的上下文内容，是否与用户的查询（Query）高度相关？\n- **重要性：** 检索是RAG应用在响应用户查询时的第一步。如果检索回来的上下文充满了噪声或无关信息，那么无论后续的生成模型多么强大，都没法做出正确答案。\n\n（2）**忠实度 / 可信度 (Faithfulness / Groundedness)**\n- **评估目标：** 生成器的可靠性。\n- **核心问题：** 生成的答案是否完全基于所提供的上下文信息？\n- **重要性：** 这个维度主要在于量化LLM的“幻觉”程度。一个高忠实度的回答意味着模型严格遵守了上下文，没有捏造或歪曲事实。如果忠实度得分低，说明LLM在回答时“自由发挥”过度，引入了外部知识或不实信息。"
+        },
+        {
+          "chunk_id": "rag_ch06_evaluation__c0014",
+          "doc_id": "rag_ch06_evaluation",
+          "doc_title": "All-in-RAG 第六章 RAG系统评估",
+          "location": "第一节 评估介绍 > 二、评估工作流 > 2.3 响应评估 (段落33)",
+          "text": "响应评估覆盖了RAG三元组中的 **忠实度** 和 **答案相关性**。此环节通常采用 **端到端** 的评估范式，因为它直接衡量用户感知的最终输出质量。无论采用何种评估方法，都主要围绕以下两个核心维度展开。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch06_evaluation__c0001 与 c0014 完整覆盖上下文相关性、忠实度/可信度与答案相关性三个核心维度。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_058",
+      "source_group": "B",
+      "task_id": "dev_05_dpo_vs_rlhf",
+      "category": "factual_qa",
+      "slot": "sent_3",
+      "claim": "相比传统基于 PPO 的 RLHF，DPO 在工程上有以下优势：1）模型数量从 4 个减为 2 个；2）无需在线采样，训练过程更简单；3）实现复杂度低，可使用 HuggingFace DPOTrainer [chunk_id=llm_fund_ch11_alignment__c0051]。",
+      "chunk_ids": [
+        "happy_ch04_llm__c0065",
+        "llm_fund_ch11_alignment__c0051"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch04_llm__c0065",
+          "doc_id": "happy_ch04_llm",
+          "doc_title": "Happy-LLM 第四章 大语言模型",
+          "location": "第四章 大语言模型 > 4.2 如何训练一个 LLM > 4.2.3 RLHF (段落108)",
+          "text": "当然，如此大的资源占用和复杂的训练过程，使 RLHF 成为一个门槛非常高的阶段。也有学者从监督学习的思路出发，提出了 DPO（Direct Preference Optimization，直接偏好优化），可以低门槛平替 RLHF。DPO 的核心思路是，将 RLHF 的强化学习问题转化为监督学习来直接学习人类偏好。DPO 通过使用奖励函数和最优策略间的映射，展示了约束奖励最大化问题完全可以通过单阶段策略训练进行优化，也就是说，通过学习 DPO 所提出的优化目标，可以直接学习人类偏好，而无需再训练 RM 以及进行强化学习。由于直接使用监督学习进行训练，DPO 只需要两个 LLM 即可完成训练，且训练过程相较 PPO 简单很多，是 RLHF 更简单易用的平替版本。DPO 所提出的优化目标为什么能够直接学习人类偏好，作者通过一系列的数学推导完成了证明，感兴趣的读者可以下来进一步阅读，此处就不再赘述了。\n\n接下来，我们将依次实现如何从零开始训练一个 LLM，包括预训练、SFT 和 RLHF。"
+        },
+        {
+          "chunk_id": "llm_fund_ch11_alignment__c0051",
+          "doc_id": "llm_fund_ch11_alignment",
+          "doc_title": "《大语言模型基础》第11章 后训练对齐（RLHF与DPO，PDF）",
+          "location": "第17页",
+          "text": "π,π ref\n3 stages\nonline sampling\ncomplex\n1 stage\nno sampling\n10× simpler\nFigure 11.\n7: DPO vs RLHF 对比：DPO 将三阶段流水线压缩为一步监督学习，模型数量从\n4 个减为 2 个。\nDPO 的工程优势\nRLHF (SFT+RM+PPO) DPO\n模型数量 4（π, πref, r, V ） 2（π, πref）\n是否在线采样 是（ rollout 代价高） 否（纯监督学习）\n训练阶段 3 个 1 个\n实现复杂度 高（需 RL 框架） 低（HuggingFace DPOTrainer）\nDPO 的局限\n1.\nOﬀ-policy 问题：DPO 用固定的 πref，不做 rollout。\n但偏好数据可能来自更老版本的\npolicy，形成 Distribution Shift （分布偏移） 。\n2."
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 llm_fund_ch11_alignment__c0051 对比表逐项列出模型数 4→2、无需在线采样、实现复杂度低及 HuggingFace DPOTrainer。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_059",
+      "source_group": "D",
+      "task_id": "dev_01_attention_scale",
+      "category": "factual_qa",
+      "slot": "sent_1",
+      "claim": "缩放点积注意力中除以 √d_k 是为了数值稳定与梯度可学习：若不缩放，当维度 H（即 d_k）较大时，QKᵀ 各元素方差约为 H（假设 Q、K 各分量独立且方差为 1），softmax 输入值过大，分布极端集中在某一位置，梯度几乎为零，模型难以学习；除以 √H 可将方差归一化到 O(1) 。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0012"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0012",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第5页",
+          "text": "4.\n2.\nARCHITECTURE / 整体架构\n为什么要除以\n√\nH\n如果不做缩放，当 H 较大时，QK⊤ 的元素方差约为 H（假设 Q 和 K 的每个分量独立\n且方差为 1） 。\n这意味着softmax 的输入值很大，导致分布极端集中在某一个位置——\n梯度几乎为零，模型难以学习。\n除以\n√\nH 将方差归一化到 O(1)。\nAttention Output / 注意力输出\n用注意力权重对 Value 做加权求和：\nO = AV∈ RB×N ×T ×H (4.\n15)\n将多头输出拼接回原始维度：\nO∈ RB×N ×T ×H→ RB×T ×D (4.\n16)\n应用输出投影 W(ℓ)O ∈ RD×D 以混合不同头的信息：\nOproj = OWO (4.\n17)\nResidual Connection (Attention) / 残差连接（注意力）\nX(ℓ)← X(ℓ) + Oproj (4.\n18)\n¯X(ℓ)∈ RB×S×D\nWQ WK WV\nRoPE RoPE"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 llm_fund_ch04_transformer__c0012 完整逐字支撑方差约 H、softmax 分布集中梯度近零及除以根号 H 归一化方差至 O(1)。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_060",
+      "source_group": "D",
+      "task_id": "dev_05_dpo_vs_rlhf",
+      "category": "factual_qa",
+      "slot": "sent_3",
+      "claim": "具体做法是推导 RLHF 目标的闭式最优解并代入 Bradley-Terry 损失，直接从偏好对 (yw, yl) 训练策略，无需显式奖励模型或在线采样 。",
+      "chunk_ids": [
+        "llm_fund_ch11_alignment__c0045"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch11_alignment__c0045",
+          "doc_id": "llm_fund_ch11_alignment",
+          "doc_title": "《大语言模型基础》第11章 后训练对齐（RLHF与DPO，PDF）",
+          "location": "第15页",
+          "text": "5，std = 0.\n433， 所以A(1) = A(2) = A(3) = 0.\n577，A(4) =−1.\n732。\n第二种情况中 std 更小，归一化放大效应更强——如果 G = 4 全部正确（ std = 0 ） ，\nGRPO 会遇到除以零的问题。\n这正是 Dr.\nGRPO 需要修正的场景。\nDPO / 直接偏好优化\nDeﬁnition / 定义 11.\n10.\nDPO / 直接偏好优化\nDirect Preference Optimization (DPO) （直接偏好优化） （Rafailov et al.\n, 2023 ）将\nRLHF 的 “RM + PPO” 两步压缩为 一步监督学习 。\n通过推导 RLHF 目标的闭式最优解\n并代入 Bradley-T erry损失，DPO 直接从偏好对 (yw, yl) 训练策略，无需显式奖励模型\n或在线采样。\nRLHF 最优解的闭式\n回忆 RLHF 目标：maxπ Ey∼π[r(y)]− β KL(π∥πref)。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 llm_fund_ch11_alignment__c0045 逐字支撑闭式最优解代入 Bradley-Terry 损失，从偏好对直接训练策略而无需显式 RM 或在线采样。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_061",
+      "source_group": "A",
+      "task_id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "slot": "sent_2",
+      "claim": "例如，多头注意力机制被强调为通过多次注意力计算来拟合不同层次的相关信息 [chunk_id:happy_ch02_transformer__c0024]。",
+      "chunk_ids": [
+        "happy_ch02_transformer__c0024",
+        "hello_ch03_llm_basics__c0034",
+        "happy_ch02_transformer__c0015"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch02_transformer__c0024",
+          "doc_id": "happy_ch02_transformer",
+          "doc_title": "Happy-LLM 第二章 Transformer架构",
+          "location": "第二章 Transformer 架构 > 2.1 注意力机制 > 2.1.6 多头注意力 (段落64)",
+          "text": "注意力机制可以实现并行化与长期依赖关系拟合，但一次注意力计算只能拟合一种相关关系，单一的注意力机制很难全面拟合语句序列里的相关关系。因此 Transformer 使用了多头注意力机制（Multi-Head Attention），即同时对一个语料进行多次注意力计算，每次注意力计算都能拟合不同的关系，将最后的多次结果拼接起来作为最后的输出，即可更全面深入地拟合语言信息。\n\n在原论文中，作者也通过实验证实，多头注意力计算中，每个不同的注意力头能够拟合语句中的不同信息，如图2.4所示：\n\n<div align=\"center\">\n\n<p>图2.4 多头注意力机制</p>\n</div>\n\n​上层与下层分别是两个注意力头对同一段语句序列进行自注意力计算的结果，可以看到，对于不同的注意力头，能够拟合不同层次的相关信息。通过多个注意力头同时计算，能够更全面地拟合语句关系。"
+        },
+        {
+          "chunk_id": "hello_ch03_llm_basics__c0034",
+          "doc_id": "hello_ch03_llm_basics",
+          "doc_title": "Hello-Agents 第三章 大语言模型基础",
+          "location": "3.1 语言模型与 Transformer 架构 > 3.1.2 Transformer 架构解析 (段落59)",
+          "text": "<strong>（2）从自注意力到多头注意力</strong>\n\n现在，我们来填充骨架中最关键的模块，注意力机制。\n\n想象一下我们阅读这个句子：“The agent learns because <strong>it</strong> is intelligent.”。当我们读到加粗的 \"<strong>it</strong>\" 时，为了理解它的指代，我们的大脑会不自觉地将更多的注意力放在前面的 \"agent\" 这个词上。<strong>自注意力 (Self-Attention)</strong> 机制就是对这种现象的数学建模。它允许模型在处理序列中的每一个词时，都能兼顾句子中的所有其他词，并为这些词分配不同的“注意力权重”。权重越高的词，代表其与当前词的关联性越强，其信息也应该在当前词的表示中占据更大的比重。\n\n为了实现上述过程，自注意力机制为每个输入的词元向量引入了三个可学习的角色："
+        },
+        {
+          "chunk_id": "happy_ch02_transformer__c0015",
+          "doc_id": "happy_ch02_transformer",
+          "doc_title": "Happy-LLM 第二章 Transformer架构",
+          "location": "第二章 Transformer 架构 > 2.1 注意力机制 > 2.1.4 自注意力 (段落43)",
+          "text": "根据上文的分析，我们可以发现，注意力机制的本质是对两段序列的元素依次进行相似度计算，寻找出一个序列的每个元素对另一个序列的每个元素的相关度，然后基于相关度进行加权，即分配注意力。而这两段序列即是我们计算过程中 Q、K、V 的来源。\n\n但是，在我们的实际应用中，我们往往只需要计算 Query 和 Key 之间的注意力结果，很少存在额外的真值 Value。也就是说，我们其实只需要拟合两个文本序列。​在经典的 注意力机制中，Q 往往来自于一个序列，K 与 V 来自于另一个序列，都通过参数矩阵计算得到，从而可以拟合这两个序列之间的关系。例如在 Transformer 的 Decoder 结构中，Q 来自于 Decoder 的输入，K 与 V 来自于 Encoder 的输出，从而拟合了编码信息与历史信息之间的关系，便于综合这两种信息实现未来的预测。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 happy_ch02_transformer__c0024 明确说明多头注意力通过多次注意力计算拟合不同层次相关信息。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_062",
+      "source_group": "A",
+      "task_id": "dev_08_compare_sparse_dense_hybrid",
+      "category": "cross_doc_compare",
+      "slot": "sent_1",
+      "claim": "稀疏向量检索具有精确匹配关键词的优势，但缺乏语义理解能力；密集向量检索能够理解语义，但可能忽略精确匹配的关键词。",
+      "chunk_ids": [
+        "rag_ch04_hybrid_search__c0000",
+        "rag_ch04_advanced_retrieval__c0001"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch04_hybrid_search__c0000",
+          "doc_id": "rag_ch04_hybrid_search",
+          "doc_title": "All-in-RAG 第四章 混合检索",
+          "location": "第一节 混合检索 (段落1)",
+          "text": "混合检索（Hybrid Search）是一种结合了 **稀疏向量（Sparse Vectors）** 和 **密集向量（Dense Vectors）** 优势的先进搜索技术。旨在同时利用稀疏向量的关键词精确匹配能力和密集向量的语义理解能力，以克服单一向量检索的局限性，从而在各种搜索场景下提供更准确、更鲁棒的检索结果。\n\n在本节中，我们将首先分析这两种核心向量的特性，然后讨论它们如何融合，最后通过milvus实现混合检索。"
+        },
+        {
+          "chunk_id": "rag_ch04_advanced_retrieval__c0001",
+          "doc_id": "rag_ch04_advanced_retrieval",
+          "doc_title": "All-in-RAG 第四章 检索进阶技术",
+          "location": "第五节 检索进阶 > 一、重排序 (Re-ranking) > 1.1 RRF (Reciprocal Rank Fusion) (段落2)",
+          "text": "我们在 [**混合检索章节**](./11_hybrid_search.md) 中已经接触过 RRF。它是一种简单而有效的**零样本**重排方法，不依赖于任何模型训练，而是纯粹基于文档在多个不同检索器（例如，一个稀疏检索器和一个密集检索器）结果列表中的**排名**来计算最终分数。\n\n一个文档如果在多个检索结果中都排名靠前，那么它很可能更重要。RRF 通过计算排名的倒数来为文档打分，有效融合了不同检索策略的优势。但是如果只考虑排名信息，会忽略原始的相似度分数，可能丢失部分有用信息。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch04_hybrid_search__c0000 明确说明结合稀疏向量的关键词精确匹配与密集向量的语义理解以克服单一检索局限。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_063",
+      "source_group": "A",
+      "task_id": "dev_08_compare_sparse_dense_hybrid",
+      "category": "cross_doc_compare",
+      "slot": "sent_3",
+      "claim": "RRF（倒数排序融合）通过计算文档在多个检索器结果中的排名倒数来打分，融合不同检索策略的优势，但可能忽略原始相似度分数 。",
+      "chunk_ids": [
+        "rag_ch04_advanced_retrieval__c0001"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch04_advanced_retrieval__c0001",
+          "doc_id": "rag_ch04_advanced_retrieval",
+          "doc_title": "All-in-RAG 第四章 检索进阶技术",
+          "location": "第五节 检索进阶 > 一、重排序 (Re-ranking) > 1.1 RRF (Reciprocal Rank Fusion) (段落2)",
+          "text": "我们在 [**混合检索章节**](./11_hybrid_search.md) 中已经接触过 RRF。它是一种简单而有效的**零样本**重排方法，不依赖于任何模型训练，而是纯粹基于文档在多个不同检索器（例如，一个稀疏检索器和一个密集检索器）结果列表中的**排名**来计算最终分数。\n\n一个文档如果在多个检索结果中都排名靠前，那么它很可能更重要。RRF 通过计算排名的倒数来为文档打分，有效融合了不同检索策略的优势。但是如果只考虑排名信息，会忽略原始的相似度分数，可能丢失部分有用信息。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch04_advanced_retrieval__c0001 逐字说明 RRF 按多检索器排名倒数打分且可能忽略原始相似度分数。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_064",
+      "source_group": "A",
+      "task_id": "dev_09_compare_traditional_agentic_rag",
+      "category": "cross_doc_compare",
+      "slot": "sent_3",
+      "claim": "Agentic RAG 的架构由决策层、工具层和数据层组成，通过 Plan → Retrieve → Critique → Generate/Refine 的循环实现自主决策 。",
+      "chunk_ids": [
+        "rag_ch07_agentic_rag__c0005"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch07_agentic_rag__c0005",
+          "doc_id": "rag_ch07_agentic_rag",
+          "doc_title": "All-in-RAG 第七章 Agentic RAG",
+          "location": "第二节 Agentic RAG：让 RAG 具备自主决策能力 > 二、Agentic RAG 核心架构 > 2.1 架构总览 (段落14)",
+          "text": "<div align=\"center\"></div>\n\n一个完整的Agentic RAG系统由三层构成：\n\n| 层级 | 组件 | 说明 |\n|------|------|------|\n| **决策层** | LLM Agent | 查询分析、工具选择、质量评估、答案合成 |\n| **工具层** | vector_search / web_search / kg_query | Agent按需调用，每个工具有明确适用场景 |\n| **数据层** | 向量数据库 / Web引擎 / 知识图谱 | 多种异构知识源，Agent自主路由 |\n\n**核心循环**：\n\n```\nPlan（规划查询） → Retrieve（执行检索） → Critique（评估质量）\n├── 足够 → Generate（生成答案）\n└── 不足 → Refine（诊断改写）→ Plan\n```"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch07_agentic_rag__c0005 架构表与核心循环图逐字对应决策层/工具层/数据层及 Plan→Retrieve→Critique→Generate/Refine。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_065",
+      "source_group": "A",
+      "task_id": "dev_10_compare_mcp_a2a_anp",
+      "category": "cross_doc_compare",
+      "slot": "sent_1",
+      "claim": "MCP 侧重解决智能体与工具之间的标准化通信问题，通过统一的接口让智能体访问各种外部服务，如文件系统、数据库等 [chunk_id=hello_ch10_protocols__c0007]。",
+      "chunk_ids": [
+        "hello_ch10_protocols__c0007",
+        "hello_ch10_protocols__c0179",
+        "hello_ch10_protocols__c0129"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch10_protocols__c0007",
+          "doc_id": "hello_ch10_protocols",
+          "doc_title": "Hello-Agents 第十章 智能体通信协议",
+          "location": "第十章 智能体通信协议 > 10.1 智能体通信协议基础 > 10.1.2 三种协议设计理念比较 (段落14)",
+          "text": "智能体通信协议并非单一的解决方案，而是针对不同通信场景设计的一系列标准。在本章以目前业界主流的三种协议 MCP、A2A 和 ANP 为例进行实践，下面是一个总览的比较。\n\n<strong>（1）MCP：智能体与工具的桥梁</strong>\n\nMCP（Model Context Protocol）由 Anthropic 团队提出<sup>[1]</sup>，其核心设计理念是<strong>标准化智能体与外部工具/资源的通信方式</strong>。想象一下，你的智能体需要访问文件系统、数据库、GitHub、Slack 等各种服务。传统做法是为每个服务编写专门的适配器，这不仅工作量大，而且难以维护。MCP 通过定义统一的协议规范，让所有服务都能以相同的方式被访问。"
+        },
+        {
+          "chunk_id": "hello_ch10_protocols__c0179",
+          "doc_id": "hello_ch10_protocols",
+          "doc_title": "Hello-Agents 第十章 智能体通信协议",
+          "location": "第十章 智能体通信协议 > 10.6 本章总结 (段落274)",
+          "text": "本章系统性地介绍了智能体通信的三种核心协议：MCP、A2A 与 ANP，并探讨了它们的设计理念、应用场景与实践方法。\n\n<strong>协议定位：</strong>\n\n- <strong>MCP (Model Context Protocol)</strong>: 作为智能体与工具之间的桥梁，提供统一的工具访问接口，适用于增强单个智能体的能力。\n- <strong>A2A (Agent-to-Agent Protocol)</strong>: 作为智能体之间的对话系统，支持直接通信与任务协商，适用于小规模团队的紧密协作。\n- <strong>ANP (Agent Network Protocol)</strong>: 作为智能体的“互联网”，提供服务发现、路由与负载均衡机制，适用于构建大规模、开放的智能体网络。\n\n<strong>HelloAgents 的集成方案</strong>"
+        },
+        {
+          "chunk_id": "hello_ch10_protocols__c0129",
+          "doc_id": "hello_ch10_protocols",
+          "doc_title": "Hello-Agents 第十章 智能体通信协议",
+          "location": "第十章 智能体通信协议 > 10.4 ANP 协议实战 (段落204)",
+          "text": "在 MCP 协议解决了工具调用、A2A 协议解决点对点智能体协作之后，ANP 协议则专注于解决大规模、开放网络环境下的智能体管理问题。\n\n在 10.2 和 10.3 节中，我们学习了 MCP（工具访问）和 A2A（智能体协作）。现在，让我们学习 ANP（Agent Network Protocol）协议，它专注于构建<strong>大规模、开放的智能体网络</strong>。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 hello_ch10_protocols__c0007 明确说明 MCP 标准化智能体与外部工具/服务（文件系统、数据库等）的统一访问接口。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_066",
+      "source_group": "B",
+      "task_id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "slot": "dim_3",
+      "claim": "掩码自注意力的实现与目的：Happy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0019）描述掩码自注意力通过遮蔽未来信息，使模型只能使用历史信息进行预测；Hello-Agents 第三章大语言模型基础（chunk_id=hello_ch03_llm_basics__c0059）进一步指出掩码自注意力在训练阶段通过因果掩码，将未来信息的注意力分数设为负无穷，从而阻止模型‘偷看’。",
+      "chunk_ids": [
+        "happy_ch02_transformer__c0019",
+        "hello_ch03_llm_basics__c0059"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch02_transformer__c0019",
+          "doc_id": "happy_ch02_transformer",
+          "doc_title": "Happy-LLM 第二章 Transformer架构",
+          "location": "第二章 Transformer 架构 > 2.1 注意力机制 > 2.1.5 掩码自注意力 (段落52)",
+          "text": "p 3：输入 【BOS】I like，输出 you\nStep 4：输入 【BOS】I like you，输出 【EOS】\n\n理论上来说，只要学习的语料足够多，通过上述的过程，模型可以学会任意一种文本序列的建模方式，也就是可以对任意的文本进行补全。\n\n但是，我们可以发现，上述过程是一个串行的过程，也就是需要先完成 Step 1，才能做 Step 2，接下来逐步完成整个序列的补全。我们在一开始就说过，Transformer 相对于 RNN 的核心优势之一即在于其可以并行计算，具有更高的计算效率。如果对于每一个训练语料，模型都需要串行完成上述过程才能完成学习，那么很明显没有做到并行计算，计算效率很低。\n\n针对这个问题，Transformer 就提出了掩码自注意力的方法。掩码自注意力会生成一串掩码，来遮蔽未来信息。例如，我们待学习的文本序列仍然是 【BOS】I like you【EOS】，我们使用的注意力掩码是【MASK】，那么模型的输入为："
+        },
+        {
+          "chunk_id": "hello_ch03_llm_basics__c0059",
+          "doc_id": "hello_ch03_llm_basics",
+          "doc_title": "Hello-Agents 第三章 大语言模型基础",
+          "location": "3.1 语言模型与 Transformer 架构 > 3.1.3 Decoder-Only 架构 (段落101)",
+          "text": "会问，在训练时模型通常会一次性拿到完整文本，那么它是如何保证学习预测第 `t+1` 个词时，不去“偷看”更后面的答案呢？\n\n答案就是<strong>掩码自注意力 (Masked Self-Attention)</strong> 。在 Decoder-Only 架构中，这个机制变得至关重要。它的工作原理非常巧妙：\n\n在训练阶段，虽然一段文本可以被并行送入模型，但在自注意力机制计算出注意力分数矩阵（即每个词对其他所有词的关注度得分）之后、进行 Softmax 归一化之前，模型会应用一个“因果掩码”。这个掩码会将所有位于当前位置之后的词元对应的分数替换为一个非常大的负数。当这个带有负无穷分数的矩阵经过 Softmax 函数时，这些位置的概率就会变为 0。这样一来，模型在计算任意位置的表示时，都从数学上被阻止了去关注它后面的信息。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 happy_ch02_transformer__c0019 与 hello_ch03_llm_basics__c0059 精确支撑各自对掩码遮蔽未来信息与因果掩码负无穷的说明。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_067",
+      "source_group": "B",
+      "task_id": "dev_07_compare_rag_vs_finetune",
+      "category": "cross_doc_compare",
+      "slot": "dim_1",
+      "claim": "是否更新模型权重：RAG 不更新模型权重，仅通过外部知识库提供上下文信息；微调则直接修改模型参数，如 LoRA、Adapter 等方法。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0003",
+        "rag_ch01_intro__c0010"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "course_study_guide_llm_core__c0003",
+          "doc_id": "course_study_guide_llm_core",
+          "doc_title": "课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT）",
+          "location": "三、参数高效微调（PEFT）与 RAG 的分工 (段落4)",
+          "text": "三、参数高效微调（PEFT）与 RAG 的分工\n1. RAG 适合动态更新外部事实知识与提供可追溯原文引用，无需修改模型权重；但在多跳推理或特定输出风格控制上仍受限于基座模型能力。\n2. 参数高效微调（如 LoRA、Adapter、Prefix-Tuning）通过冻结主干参数并训练少量附加或低秩参数，高效调整模型行为与领域风格，但不适合高频变动的实时事实存储。\n3. 在课程资料助手场景中，优先使用 RAG 保障证据可溯源，并结合结构化输出约束与工具调用状态机提升小模型执行稳定性。"
+        },
+        {
+          "chunk_id": "rag_ch01_intro__c0010",
+          "doc_id": "rag_ch01_intro",
+          "doc_title": "All-in-RAG 第一章 RAG简介",
+          "location": "第一节 RAG 简介 > 二、为什么要使用 RAG？ > 2.1 技术选型：RAG vs. 微调 (段落12)",
+          "text": "在选择具体的技术路径时，一个重要的考量是成本与效益的平衡。通常，我们应优先选择对模型改动最小、成本最低的方案，所以技术选型路径往往遵循的顺序是**提示词工程（Prompt Engineering） -> 检索增强生成 -> 微调（Fine-tuning）**。\n\n我们可以从两个维度来理解这些技术的区别。如图 1-3 所示，**横轴代表“LLM 优化”**，即对模型本身进行多大程度的修改。从左到右，优化的程度越来越深，其中提示工程和 RAG 完全不改变模型权重，而微调则直接修改模型参数。**纵轴代表“上下文优化”**，是对输入给模型的信息进行多大程度的增强。从下到上，增强的程度越来越高，其中提示工程只是优化提问方式，而 RAG 则通过引入外部知识库，极大地丰富了上下文信息。\n\n<div align=\"center\">\n\n<p>图 1-3 选型路径图</p>\n</div>"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 course_study_guide_llm_core__c0003 与 rag_ch01_intro__c0010 明确支撑 RAG 不改权重、微调/LoRA/Adapter 修改参数。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_068",
+      "source_group": "B",
+      "task_id": "dev_08_compare_sparse_dense_hybrid",
+      "category": "cross_doc_compare",
+      "slot": "dim_1",
+      "claim": "精确性与语义理解：稀疏向量检索基于词法匹配，擅长精确匹配（如产品型号、函数名），但无法理解语义；密集向量检索基于语义空间，能理解同义词和上下文关系，但可能忽略精确匹配。",
+      "chunk_ids": [
+        "rag_ch04_hybrid_search__c0009",
+        "rag_ch04_hybrid_search__c0004"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch04_hybrid_search__c0009",
+          "doc_id": "rag_ch04_hybrid_search",
+          "doc_title": "All-in-RAG 第四章 混合检索",
+          "location": "第一节 混合检索 > 二、混合检索 (段落20)",
+          "text": "通过上文可以看出稀疏向量和密集向量各有千秋，那么将它们结合起来，实现优势互补，就成了一个不错的选择。混合检索便是基于这个思路，通过结合多种搜索算法（最常见的是稀疏与密集检索）来提升搜索结果相关性和召回率。\n\n- **主要目标**：解决单一检索技术的局限性。例如，关键词检索无法理解语义，而向量检索则可能忽略掉必须精确匹配的关键词（如产品型号、函数名等）。混合检索旨在同时利用稀疏向量的**精确性**和密集向量的**泛化性**，以应对复杂多变的搜索需求。"
+        },
+        {
+          "chunk_id": "rag_ch04_hybrid_search__c0004",
+          "doc_id": "rag_ch04_hybrid_search",
+          "doc_title": "All-in-RAG 第四章 混合检索",
+          "location": "第一节 混合检索 > 一、稀疏向量 vs 密集向量 > 1.2 密集向量 (段落8)",
+          "text": "密集向量，也常被称为“语义向量”，是通过深度学习模型学习到的数据（如文本、图像）的低维、稠密的浮点数表示。这些向量旨在将原始数据映射到一个连续的、充满意义的“语义空间”中来捕捉“语义”或“概念”。在理想的语义空间中，向量之间的距离和方向代表了它们所表示概念之间的关系。一个经典的例子是 `vector('国王') - vector('男人') + vector('女人')` 的计算结果在向量空间中非常接近 `vector('女王')`，这表明模型学会了“性别”和“皇室”这两个维度的抽象概念。它的代表包括 Word2Vec、GloVe、以及所有基于 Transformer 的模型（如 BERT、GPT）生成的嵌入（Embeddings）。\n\n其主要优点是能够理解同义词、近义词和上下文关系，泛化能力强，在语义搜索任务中表现卓越。但缺点也同样明显：可解释性差（向量中的每个维度通常没有具体的物理意义），需要大量数据和算力进行模型训练，且对于未登录词（OOV）[^1]的处理相对困难。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch04_hybrid_search__c0009 与 c0004 精确支撑稀疏词法精确匹配（产品型号/函数名）与密集语义空间理解同义词和上下文。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_069",
+      "source_group": "B",
+      "task_id": "dev_08_compare_sparse_dense_hybrid",
+      "category": "cross_doc_compare",
+      "slot": "dim_4",
+      "claim": "RRF 工作原理：RRF 是一种零样本重排序方法，通过计算文档在多个检索器结果中的排名倒数，融合不同检索策略的优势。它不依赖模型训练，但可能忽略原始相似度分数。",
+      "chunk_ids": [
+        "rag_ch04_advanced_retrieval__c0001",
+        "rag_ch04_hybrid_search__c0031"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch04_advanced_retrieval__c0001",
+          "doc_id": "rag_ch04_advanced_retrieval",
+          "doc_title": "All-in-RAG 第四章 检索进阶技术",
+          "location": "第五节 检索进阶 > 一、重排序 (Re-ranking) > 1.1 RRF (Reciprocal Rank Fusion) (段落2)",
+          "text": "我们在 [**混合检索章节**](./11_hybrid_search.md) 中已经接触过 RRF。它是一种简单而有效的**零样本**重排方法，不依赖于任何模型训练，而是纯粹基于文档在多个不同检索器（例如，一个稀疏检索器和一个密集检索器）结果列表中的**排名**来计算最终分数。\n\n一个文档如果在多个检索结果中都排名靠前，那么它很可能更重要。RRF 通过计算排名的倒数来为文档打分，有效融合了不同检索策略的优势。但是如果只考虑排名信息，会忽略原始的相似度分数，可能丢失部分有用信息。"
+        },
+        {
+          "chunk_id": "rag_ch04_hybrid_search__c0031",
+          "doc_id": "rag_ch04_hybrid_search",
+          "doc_title": "All-in-RAG 第四章 混合检索",
+          "location": "第一节 混合检索 > 三、代码实践：通过 Milvus 实现混合检索 > 3.3 步骤三：实现混合检索 (段落42)",
+          "text": "最后使用 milvus 中封装好的 RRF 排序算法来完成混合检索："
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch04_advanced_retrieval__c0001 逐字支撑 RRF 为零样本重排序、不依赖训练、按排名倒数融合但可能忽略原始分数。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_070",
+      "source_group": "B",
+      "task_id": "dev_09_compare_traditional_agentic_rag",
+      "category": "cross_doc_compare",
+      "slot": "dim_3",
+      "claim": "错误处理与反馈机制：传统 RAG 缺乏对检索错误的自我修正机制，容易导致幻觉或错误答案；Agentic RAG 引入自我反思与评估机制，支持在检索失败时诚实告知信息不足。",
+      "chunk_ids": [
+        "rag_ch04_advanced_retrieval__c0035",
+        "rag_ch07_agentic_rag__c0022"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch04_advanced_retrieval__c0035",
+          "doc_id": "rag_ch04_advanced_retrieval",
+          "doc_title": "All-in-RAG 第四章 检索进阶技术",
+          "location": "第五节 检索进阶 > 三、校正 (Correcting) (段落41)",
+          "text": "传统的 RAG 流程有一个隐含的假设：检索到的文档总是与问题相关且包含正确答案。然而在现实世界中，检索系统可能会失败，返回不相关、过时或甚至完全错误的文档。如果将这些“有毒”的上下文直接喂给 LLM，就可能导致幻觉（Hallucination）或产生错误的回答。\n\n**校正检索（Corrective-RAG, C-RAG）** 正是为解决这一问题而提出的一种策略[^6]。思路是引入一个“自我反思”或“自我修正”的循环，在生成答案之前，对检索到的文档质量进行评估，并根据评估结果采取不同的行动。\n\nC-RAG 的工作流程可以概括为 **“检索-评估-行动”** 三个阶段：\n\n1. **检索 (Retrieve)** ：与标准 RAG 一样，首先根据用户查询从知识库中检索一组文档。"
+        },
+        {
+          "chunk_id": "rag_ch07_agentic_rag__c0022",
+          "doc_id": "rag_ch07_agentic_rag",
+          "doc_title": "All-in-RAG 第七章 Agentic RAG",
+          "location": "第二节 Agentic RAG：让 RAG 具备自主决策能力 > 五、效果评估与课程衔接 > 5.2 失败边界分析 (段落55)",
+          "text": "Agentic RAG并非完美。当知识库确实缺少某方面信息时，Agent即使反复改写也无法创造出不存在的内容。例如：\n\n```\n查询：\"Hopfield网络的能量函数在蛋白质折叠预测中的具体应用\"\n→ Round 1: 无相关文档 → 改写 → Round 2: 泛泛介绍 → 改写\n→ Round 3: Max Iterations，强制生成\n→ 输出：部分准确但回避了核心\"能量函数\"部分\n```\n\n**教训**：好的Agent应该在多轮检索无果时**诚实告知信息不足**，而非强行生成不够可靠的答案[^3]。这是实现中需要特别注意的边界处理。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch04_advanced_retrieval__c0035 与 rag_ch07_agentic_rag__c0022 精确支撑传统 RAG 缺乏纠错易致幻觉，以及 Agentic RAG 在无果时诚实告知不足。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_071",
+      "source_group": "D",
+      "task_id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "slot": "dim_2",
+      "claim": "多头注意力的解释重点：Hello-Agents 从直觉出发：把 Q、K、V 在维度上切成 h 份，各头独立做单头注意力，如同 h 个专家从不同角度捕捉不同特征关系，最后拼接并经线性变换整合，从而关注不同位置与不同表示子空间的信息、增强表达能力。Happy-LLM 则在 Decoder 代码中展示多头注意力模块的调用（attention.forward(norm_x, enc_out, enc_out)），偏重工程实现而非概念讲解。",
+      "chunk_ids": [
+        "hello_ch03_llm_basics__c0038",
+        "happy_ch02_transformer__c0059"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch03_llm_basics__c0038",
+          "doc_id": "hello_ch03_llm_basics",
+          "doc_title": "Hello-Agents 第三章 大语言模型基础",
+          "location": "3.1 语言模型与 Transformer 架构 > 3.1.2 Transformer 架构解析 (段落69)",
+          "text": "系（如指代关系、时态关系、从属关系等）。多头注意力机制应运而生。它的思想很简单：把一次做完变成分成几组，分开做，再合并。\n\n它将原始的 Q, K, V 向量在维度上切分成 h 份（h 就是“头”数），每一份都独立地进行一次单头注意力的计算。这就好比让 h 个不同的“专家”从不同的角度去审视句子，每个专家都能捕捉到一种不同的特征关系。最后，将这 h 个专家的“意见”（即输出向量）拼接起来，再通过一个线性变换进行整合，就得到了最终的输出。\n\n<div align=\"center\">\n\n<p>图 3.5 多头注意力机制</p>\n</div>\n\n如图3.5所示，这种设计让模型能够共同关注来自不同位置、不同表示子空间的信息，极大地增强了模型的表达能力。以下是多头注意力的简单实现可供参考。"
+        },
+        {
+          "chunk_id": "happy_ch02_transformer__c0059",
+          "doc_id": "happy_ch02_transformer",
+          "doc_title": "Happy-LLM 第二章 Transformer架构",
+          "location": "第二章 Transformer 架构 > 2.2 Encoder-Decoder > 2.2.6 Decoder (段落113)",
+          "text": "_x)\n# 多头注意力\nnorm_x = self.\nattention_norm_2(x)\nh = x + self.\nattention.\nforward(norm_x, enc_out, enc_out)\n# 经过前馈神经网络\nout = h + self.\nfeed_forward.\nforward(self.\nffn_norm(h))\nreturn out\n```"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 hello_ch03_llm_basics__c0038 与 happy_ch02_transformer__c0059 准确对应各自对多头注意力概念讲解与 Decoder 代码调用的侧重。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_072",
+      "source_group": "A",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "slot": "sent_2",
+      "claim": "例如，如果分块超过嵌入模型的上下文窗口限制，会导致信息丢失，生成的向量无法完整代表原文的语义 。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0001"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0001",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 二、文本分块重要性 > 2.1 满足模型上下文限制 (段落2)",
+          "text": "将文本分块的首要原因，是为了适应 RAG 系统中两个核心组件的硬性限制：\n\n- **嵌入模型 (Embedding Model)**: 负责将文本块转换为向量。这类模型有严格的输入长度上限。例如，许多常用的嵌入模型（如 `bge-base-zh-v1.5`）的上下文窗口为512个token。任何超出此限制的文本块在输入时都会被截断，导致信息丢失，生成的向量也无法完整代表原文的语义。因此，文本块的大小**必须**小于等于嵌入模型的上下文窗口。\n\n- **大语言模型 (LLM)**: 负责根据检索到的上下文生成答案。LLM同样有上下文窗口限制（尽管通常比嵌入模型大得多，从几千到上百万token不等）。检索到的所有文本块，连同用户问题和提示词，都必须能被放入这个窗口中。如果单个块过大，可能会导致只能容纳少数几个相关的块，限制了LLM回答问题时可参考的信息广度。\n\n因此，分块是确保文本能够被两个模型完整、有效处理的基础。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch02_text_chunking__c0001 逐字说明超出嵌入模型窗口会被截断导致信息丢失、向量无法完整代表原文语义。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_073",
+      "source_group": "A",
+      "task_id": "dev_14_outline_context_engineering",
+      "category": "review_outline",
+      "slot": "sent_1",
+      "claim": "上下文工程是指在推理阶段，如何策划与维护‘最优的信息集合（tokens）’，其中不仅包含提示本身，还包含其他会进入上下文窗口的一切信息。",
+      "chunk_ids": [
+        "hello_ch09_context_engineering__c0004"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch09_context_engineering__c0004",
+          "doc_id": "hello_ch09_context_engineering",
+          "doc_title": "Hello-Agents 第九章 上下文工程",
+          "location": "第九章 上下文工程 > 9.1 什么是上下文工程 (段落11)",
+          "text": "往需要“在上下文中思考”——也就是说：在任何一次调用时，都要审视 LLM 可见的整体状态，并预判这种状态可能诱发的行为。\n\n<div align=\"center\">\n\n<p>图 9.1 Prompt engineering vs Context engineering</p>\n</div>\n\n本节将探讨正在兴起的上下文工程，并给出一个用于构建<strong>可调控、有效</strong>智能体的精炼心智模型。\n\n<strong>上下文工程 vs. 提示工程</strong>\n\n如图9.1所示，在现在前沿模型厂商的视角中，上下文工程是提示工程的自然演进。提示工程关注如何编写与组织 LLM 的指令以获得更优结果（例如系统提示的写法与结构化策略）；而上下文工程则是<strong>在推理阶段，如何策划与维护“最优的信息集合（tokens）”</strong>，其中不仅包含提示本身，还包含其他会进入上下文窗口的一切信息。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 hello_ch09_context_engineering__c0004 逐字定义上下文工程为推理阶段策划与维护最优信息集合（tokens）。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_074",
+      "source_group": "A",
+      "task_id": "dev_15_outline_llm_eval_challenges",
+      "category": "review_outline",
+      "slot": "sent_2",
+      "claim": "数据污染是指评估数据在训练过程中被模型见过，导致模型记住答案而非真正掌握能力，从而使得评估结果失效。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0031"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch13_evaluation__c0031",
+          "doc_id": "llm_fund_ch13_evaluation",
+          "doc_title": "《大语言模型基础》第13章 大模型评估（困惑度、基准与污染，PDF）",
+          "location": "第12页",
+          "text": "13.\n6.\nCHALLENGES OF EVALUATION / 评估的挑战\nLLM 评估面临多重根本性挑战。\n理解这些挑战对于正确解读评估结果至关重要。\nData Contamination / 数据污染\nDeﬁnition / 定义 13.\n9.\nData Contamination / 数据污染\nData contamination （数据污染）是指评估数据（测试题）在训练过程中被模型 “见\n过”——模型记住了答案而非学会了能力。\n这使得评估结果失效：高分可能只反映记忆\n力而非推理力。\n污染来源：\n• Common Crawl 中包含 MMLU 题目的网页副本\n• GitHub 上存在以 JSON 格式存储的 benchmark 数据集\n• 部分开发者有意将评测数据混入训练集（评测作弊）\n训练数据\nCommon Crawl\nGitHub\n书籍 / 论文\nLLM 评测数据\nMMLU\nGSM8K\nHumanEval\n训练 评测\n数据泄露!\n?\n评测题出现在训练数据中"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 llm_fund_ch13_evaluation__c0031 逐字定义数据污染为评估数据在训练中被见过导致记住答案、评估失效。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_075",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sec_1_pt_1",
+      "claim": "1. 旋转位置编码（RoPE）：RoPE 是一种用于注入序列位置信息的方法，适用于无循环结构的 Transformer。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "course_study_guide_llm_core__c0001",
+          "doc_id": "course_study_guide_llm_core",
+          "doc_title": "课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT）",
+          "location": "一、注意力机制与 Transformer 核心要点 (段落2)",
+          "text": "一、注意力机制与 Transformer 核心要点\n1. 自注意力（Self-Attention）通过查询向量 Q、键向量 K 与值向量 V 的点积计算序列内任意两位置的相关权重，并除以根号 d_k 进行缩放以缓解 softmax 梯度消失问题。\n2. 多头注意力（Multi-Head Attention）将输入映射到多个子空间并行计算注意力，最后拼接并做线性投影，从而在不同表示子空间捕获句法、语义和长距离依赖特征。\n3. 位置编码（Positional Encoding）为无循环结构的 Transformer 注入序列顺序信息；现代大语言模型常采用旋转位置编码（RoPE）以提升外推与长上下文建模能力。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 course_study_guide_llm_core__c0001 明确说明位置编码/RoPE 用于为无循环结构的 Transformer 注入序列顺序信息。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_076",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sec_3_pt_1",
+      "claim": "3. SwiGLU 前馈网络：SwiGLU 是一种改进的前馈网络（FFN）结构，使用两个并行投影（gate 和 up）。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0013",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第5页",
+          "text": "X(ℓ)← X(ℓ) + Oproj (4.\n18)\n¯X(ℓ)∈ RB×S×D\nWQ WK WV\nRoPE RoPE\nQ ∈ RB×N ×T ×H K ∈ RB×K×S×H\nV ∈ RB×K×S×H\nScaled Dot-Product\nAttention\nWO Output Projection\nOproj∈ RB×T ×D\nPre-FFN RMSNorm\n对更新后的 X(ℓ) 再次应用 RMSNorm（使用独立的缩放参数） ：\n¯X(ℓ) = X(ℓ)\nRMS(X(ℓ)) + ϵ⊙ γ(ℓ)ﬀn (4.\n19)\nSwiGLU FFN / SwiGLU 前馈网络\nSwiGLU（SwiGLU 激活） 前馈网络使用两个并行投影 （gate 和 up） ， 然后是一个down 投\n影。\n69 github.\ncom/ZiwayZhao"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 llm_fund_ch04_transformer__c0013 逐字说明 SwiGLU 前馈网络使用 gate 和 up 两个并行投影。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_077",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "slot": "sec_4_pt_3",
+      "claim": "4. 分组查询注意力（GQA）：GQA 在 KV 缓存上比 MHA 节省 8 倍，同时几乎不损失模型质量。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0057"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch04_transformer__c0057",
+          "doc_id": "llm_fund_ch04_transformer",
+          "doc_title": "《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+          "location": "第20页",
+          "text": "64，缓存为 2.\n68× 64/8 = 21 .\n47 GB——增大 8 倍\n3.\nMQA：K = 1，缓存为 2.\n68× 1/8 = 0 .\n34 GB——减小 8 倍\nGQA-8 在 KV 缓存上比 MHA 节省 8 倍，同时几乎不损失模型质量。\nSummary / 本章总结\n本章要点回顾\n1.\n架构：现代 Transformer LM = T oken Embedding → L× (Pre-RMSNorm→ GQA\nAttention + RoPE + Residual → Pre-RMSNorm→ SwiGLU FFN + Residual) →\nFinal RMSNorm→ Unembedding\n2.\n参数量：P≈ 2V D + 12LD2，FFN 占约 60%\n3.\n激活值：每层 14BSD + BN S2（Flash Attention 将 S2 降为 S）\n4.\nFLOPs：前向≈ 2× tokens× P ；训练一步≈ 6× tokens× P （6ND 公式）"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 llm_fund_ch04_transformer__c0057 逐字说明 GQA-8 在 KV 缓存上比 MHA 节省 8 倍且几乎不损失模型质量。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_078",
+      "source_group": "B",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "slot": "sec_1_pt_1",
+      "claim": "一、为何分块并非越大越好：块的大小并非越大越好，过大的块会严重影响RAG系统的性能。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0002",
+        "rag_ch02_text_chunking__c0001"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0002",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 二、文本分块重要性 > 2.2 为何“块”不是越大越好 (段落6)",
+          "text": "假设嵌入模型最多能处理 8192 个 token，是否应该把块切得尽可能大（比如8000个token）呢？答案是否定的。**块的大小并非越大越好**，过大的块会严重影响RAG系统的性能。"
+        },
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0001",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 二、文本分块重要性 > 2.1 满足模型上下文限制 (段落2)",
+          "text": "将文本分块的首要原因，是为了适应 RAG 系统中两个核心组件的硬性限制：\n\n- **嵌入模型 (Embedding Model)**: 负责将文本块转换为向量。这类模型有严格的输入长度上限。例如，许多常用的嵌入模型（如 `bge-base-zh-v1.5`）的上下文窗口为512个token。任何超出此限制的文本块在输入时都会被截断，导致信息丢失，生成的向量也无法完整代表原文的语义。因此，文本块的大小**必须**小于等于嵌入模型的上下文窗口。\n\n- **大语言模型 (LLM)**: 负责根据检索到的上下文生成答案。LLM同样有上下文窗口限制（尽管通常比嵌入模型大得多，从几千到上百万token不等）。检索到的所有文本块，连同用户问题和提示词，都必须能被放入这个窗口中。如果单个块过大，可能会导致只能容纳少数几个相关的块，限制了LLM回答问题时可参考的信息广度。\n\n因此，分块是确保文本能够被两个模型完整、有效处理的基础。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch02_text_chunking__c0002 逐字说明块的大小并非越大越好，过大的块会严重影响 RAG 系统性能。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_079",
+      "source_group": "B",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "slot": "sec_2_pt_4",
+      "claim": "二、常见基础分块策略：组合分块策略：如先按标题分割，再按字符数进一步切分，以兼顾结构和模型限制。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0030",
+        "rag_ch02_text_chunking__c0033",
+        "rag_ch02_text_chunking__c0039"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0030",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 三、基础分块策略 > 3.4 基于文档结构的分块 > 以 Markdown 结构分块为例 (段落62)",
+          "text": "标\"}`。这种元数据为每个块提供了精确的“地址”，极大地增强了上下文的准确性，让大模型能更好地理解信息片段的来源和背景。\n\n- **局限性与组合使用**: 单纯按标题分割可能会导致一个问题：某个章节下的内容可能非常长，远超模型能处理的上下文窗口。为了解决这个问题，`MarkdownHeaderTextSplitter` 可以与其它分块器（如 `RecursiveCharacterTextSplitter`）**组合使用**。具体流程是：\n- 第一步，使用 `MarkdownHeaderTextSplitter` 将文档按标题分割成若干个大的、带有元数据的逻辑块。\n- 第二步，对这些逻辑块再应用 `RecursiveCharacterTextSplitter`，将其进一步切分为符合 `chunk_size` 要求的小块。由于这个过程是在第一步之后进行的，所有最终生成的小块都会**继承**来自第一步的标题元数据。"
+        },
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0033",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 四、其他开源框架中的分块策略 > 4.1 Unstructured：基于文档元素的智能分块 (段落66)",
+          "text": "（2）**分块 (Chunking)**: 该功能建立在**分区**的结果之上。分块功能不是对纯文本进行操作，而是将分区产生的“元素”列表作为输入，进行智能组合。Unstructured 提供了两种主要的分块方法：\n- **`basic`**: 这是默认方法。这种方法会连续地组合文档元素（如段落、列表项），直到达到 `max_characters` 上限，尽可能地填满每个块。如果单个元素超过上限，则会对其进行文本分割。\n- **`by_title`**: 该方法在 `basic` 方法的基础上，增加了对“章节”的感知。该方法将 `Title` 元素视为一个新章节的开始，并强制在此处开始一个新的块，确保同一个块内不会包含来自不同章节的内容。这在处理报告、书籍等结构化文档时非常有用，效果类似于 LangChain 的 `MarkdownHeaderTextSplitter`，但适用范围更广。"
+        },
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0039",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 四、其他开源框架中的分块策略 > 4.3 ChunkViz：简易的可视化分块工具 (段落73)",
+          "text": "在本文开头部分展示的分块图就是通过 [**ChunkViz**](https://chunkviz.up.railway.app/) 生成的。可以将你的文档、分块配置作为输入，用不同的颜色块展示每个 chunk 的边界和重叠部分，方便快速理解分块逻辑。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch02_text_chunking__c0030 详细描述先按 Markdown 标题分割再组合 RecursiveCharacterTextSplitter 切分的组合策略。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_080",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "slot": "sec_1_pt_1",
+      "claim": "ReAct 范式：ReAct 是由 Shunyu Yao 于 2022 年提出，核心思想是将推理（Reasoning）与行动（Acting）显式地结合，形成‘思考-行动-观察’的循环。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0012",
+        "hello_ch10_protocols__c0001",
+        "course_study_guide_llm_core__c0004"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch04_agent_paradigms__c0012",
+          "doc_id": "hello_ch04_agent_paradigms",
+          "doc_title": "Hello-Agents 第四章 智能体经典范式构建",
+          "location": "第四章 智能体经典范式构建 > 4.2 ReAct (段落16)",
+          "text": "在准备好LLM客户端后，我们将构建第一个，也是最经典的一个智能体范式<strong>ReAct (Reason + Act)</strong>。ReAct由Shunyu Yao于2022年提出<sup>[1]</sup>，其核心思想是模仿人类解决问题的方式，将<strong>推理 (Reasoning)</strong> 与<strong>行动 (Acting)</strong> 显式地结合起来，形成一个“思考-行动-观察”的循环。"
+        },
+        {
+          "chunk_id": "hello_ch10_protocols__c0001",
+          "doc_id": "hello_ch10_protocols",
+          "doc_title": "Hello-Agents 第十章 智能体通信协议",
+          "location": "第十章 智能体通信协议 > 10.1 智能体通信协议基础 > 10.1.1 为何需要通信协议 (段落4)",
+          "text": "回顾我们在第七章构建的 ReAct 智能体，它已经具备了强大的推理和工具调用能力。让我们看一个典型的使用场景：\n\n```python\nfrom hello_agents import ReActAgent, HelloAgentsLLM\nfrom hello_agents.tools import CalculatorTool, SearchTool\n\nllm = HelloAgentsLLM()\nagent = ReActAgent(name=\"AI助手\", llm=llm)\nagent.add_tool(CalculatorTool())\nagent.add_tool(SearchTool())\n\n# 智能体可以独立完成任务\nresponse = agent.run(\"搜索最新的AI新闻，并计算相关公司的市值总和\")\n```"
+        },
+        {
+          "chunk_id": "course_study_guide_llm_core__c0004",
+          "doc_id": "course_study_guide_llm_core",
+          "doc_title": "课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT）",
+          "location": "四、大语言模型智能体（Agent）核心范式 (段落5)",
+          "text": "四、大语言模型智能体（Agent）核心范式\n1. 经典智能体范式包括 ReAct（推理与行动交替）、Plan-and-Solve（先规划后分步执行）以及 Reflection（执行后自省并修正）。\n2. 智能体系统需要明确的工具白名单、参数校验、有界重试机制与记忆/上下文管理策略，防止小模型陷入无限循环或幻觉式调用。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 hello_ch04_agent_paradigms__c0012 逐字说明 ReAct 由 Shunyu Yao 于 2022 年提出，结合推理与行动形成思考-行动-观察循环。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_081",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "slot": "sec_2_pt_1",
+      "claim": "Plan-and-Solve 范式：Plan-and-Solve 由 Lei Wang 于 2023 年提出，核心动机是解决思维链在处理复杂问题时容易偏离轨道的问题。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0061",
+        "hello_ch04_agent_paradigms__c0084"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch04_agent_paradigms__c0061",
+          "doc_id": "hello_ch04_agent_paradigms",
+          "doc_title": "Hello-Agents 第四章 智能体经典范式构建",
+          "location": "第四章 智能体经典范式构建 > 4.3 Plan-and-Solve > 4.3.1 Plan-and-Solve 的工作原理 (段落87)",
+          "text": "Plan-and-Solve Prompting 由 Lei Wang 在2023年提出<sup>[2]</sup>。其核心动机是为了解决思维链在处理多步骤、复杂问题时容易“偏离轨道”的问题。\n\n与 ReAct 将思考和行动融合在每一步不同，Plan-and-Solve 将整个流程解耦为两个核心阶段，如图4.2所示："
+        },
+        {
+          "chunk_id": "hello_ch04_agent_paradigms__c0084",
+          "doc_id": "hello_ch04_agent_paradigms",
+          "doc_title": "Hello-Agents 第四章 智能体经典范式构建",
+          "location": "第四章 智能体经典范式构建 > 4.3 Plan-and-Solve > 4.3.4 运行实例与分析 (段落120)",
+          "text": "从上面的输出日志中，我们可以清晰地看到 Plan-and-Solve 范式的工作流程：\n\n1. <strong>规划阶段</strong>： 智能体首先调用 `Planner`，成功地将复杂的应用题分解成了一个包含四个逻辑步骤的 Python 列表。这个结构化的计划为后续的执行奠定了基础。\n2. <strong>执行阶段</strong>： `Executor` 严格按照生成的计划，一步一步地向下执行。在每一步中，它都将历史结果作为上下文，确保了信息的正确传递（例如，步骤2正确地使用了步骤1的结果“15个”，步骤3也正确使用了步骤2的结果“30个”）。\n3. <strong>结果</strong>：整个过程逻辑清晰，步骤明确，最终智能体准确地得出了正确答案“70个”。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 hello_ch04_agent_paradigms__c0061 逐字说明 Plan-and-Solve 由 Lei Wang 于 2023 年提出，解决思维链在复杂问题中偏离轨道的问题。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_082",
+      "source_group": "B",
+      "task_id": "dev_14_outline_context_engineering",
+      "category": "review_outline",
+      "slot": "sec_1_pt_1",
+      "claim": "1. 上下文工程概述：上下文工程是从提示工程演进而来，核心是管理有限的注意力预算。",
+      "chunk_ids": [
+        "hello_ch09_context_engineering__c0193"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch09_context_engineering__c0193",
+          "doc_id": "hello_ch09_context_engineering",
+          "doc_title": "Hello-Agents 第九章 上下文工程",
+          "location": "第九章 上下文工程 > 9.7 本章总结 > 理论层面 (段落234)",
+          "text": "1. <strong>上下文工程的本质</strong>：从\"提示工程\"到\"上下文工程\"的演进，核心是管理有限的注意力预算\n2. <strong>上下文腐蚀</strong>：理解长上下文带来的性能下降，认识到上下文是稀缺资源\n3. <strong>三大策略</strong>：压缩整合、结构化笔记、子代理架构"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 hello_ch09_context_engineering__c0193 逐字说明上下文工程由提示工程演进，核心是管理有限的注意力预算。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_083",
+      "source_group": "A",
+      "task_id": "dev_17_quiz_rag_retrieval",
+      "category": "quiz_generation",
+      "slot": "sent_2",
+      "claim": "答案：Cross-Encoder 通过将查询和文档拼接成一个输入，输入到预训练的 Transformer 模型中，输出相关性分数，从而提升检索精度 。",
+      "chunk_ids": [
+        "rag_ch04_advanced_retrieval__c0004"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch04_advanced_retrieval__c0004",
+          "doc_id": "rag_ch04_advanced_retrieval",
+          "doc_title": "All-in-RAG 第四章 检索进阶技术",
+          "location": "第五节 检索进阶 > 一、重排序 (Re-ranking) > 1.3 Cross-Encoder 重排 (段落8)",
+          "text": "Cross-Encoder（交叉编码器）能提供出色的重排精度[^2]。它的工作原理是将查询（Query）和每个候选文档（Document）**拼接**成一个单一的输入（例如，`[CLS] query [SEP] document [SEP]`），然后将这个整体输入到一个预训练的 Transformer 模型（如 BERT）中，模型最终会输出一个单一的分数（通常在 0 到 1 之间），这个分数直接代表了文档与查询的**相关性**。\n\n> 注：**[SEP]** 是在 BERT 这类基于 Transformer 架构的模型中，用于分隔不同文本片段（如查询和文档）的特殊标记。\n\n<div align=\"center\">\n\n</div>"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch04_advanced_retrieval__c0004 逐字说明 Cross-Encoder 拼接查询和文档输入预训练 Transformer 输出相关性分数。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_084",
+      "source_group": "A",
+      "task_id": "dev_18_quiz_grpo_rl",
+      "category": "quiz_generation",
+      "slot": "sent_1",
+      "claim": "GRPO 相对于 PPO 的主要改动是使用组内相对优势替代价值函数，省去了单独训练 Value Model 的过程。",
+      "chunk_ids": [
+        "happy_ch08_llm_rl__c0009"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch08_llm_rl__c0009",
+          "doc_id": "happy_ch08_llm_rl",
+          "doc_title": "Happy-LLM 第八章 大模型强化学习",
+          "location": "第八章 大模型强化学习 > 8.1 GRPO > 8.1.2 从 PPO 到 GRPO (段落23)",
+          "text": "PPO 通常使用一个 Value Model 估计状态价值 $V_\\phi(s_t)$，再结合回报计算 advantage。大模型场景中的 Value Model 往往与策略模型规模接近，它会带来额外的显存、训练和同步成本。价值估计误差也会进一步传递到策略更新。\n\nGRPO 改用组内相对比较。对于一个问题 $x$，先从旧策略 $\\pi_{\\theta_{\\mathrm{old}}}$ 中采样 $G$ 个回答：\n\n$$\\{y_1,y_2,\\ldots,y_G\\} \\sim \\pi_{\\theta_{\\mathrm{old}}}(\\cdot\\mid x).$$\n\n判题器分别给出奖励 $r_1,r_2,\\ldots,r_G$。经典 GRPO 使用组内均值和标准差对奖励进行标准化：\n\n$$A_i = \\frac{r_i-\\mathrm{mean}(r_1,\\ldots,r_G)}{\\mathrm{std}(r_1,\\ldots,r_G)+\\varepsilon}.$$"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 happy_ch08_llm_rl__c0009 明确支撑 GRPO 以组内相对比较替代 Value Model 价值估计。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_085",
+      "source_group": "A",
+      "task_id": "dev_19_quiz_agent_memory",
+      "category": "quiz_generation",
+      "slot": "sent_1",
+      "claim": "智能体需要记忆系统，主要是为了克服大语言模型的无状态特性，避免对话状态遗忘和内置知识的局限。",
+      "chunk_ids": [
+        "hello_ch08_memory_retrieval__c0003"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch08_memory_retrieval__c0003",
+          "doc_id": "hello_ch08_memory_retrieval",
+          "doc_title": "Hello-Agents 第八章 记忆与检索",
+          "location": "第八章 记忆与检索 > 8.1 从认知科学到智能体记忆 > 8.1.2 为何智能体需要记忆与RAG (段落7)",
+          "text": "借鉴人类记忆系统的设计，我们可以理解为什么智能体也需要类似的记忆能力。人类智能的一个重要特征就是能够记住过去的经历，从中学习，并将这些经验应用到新的情况中。同样，一个真正智能的智能体也需要具备记忆能力。对于基于LLM的智能体而言，通常面临两个根本性局限：<strong>对话状态的遗忘</strong>和<strong>内置知识的局限</strong>。\n\n（1）局限一：无状态导致的对话遗忘\n\n当前的大语言模型虽然强大，但设计上是<strong>无状态的</strong>。这意味着，每一次用户请求（或API调用）都是一次独立的、无关联的计算。模型本身不会自动“记住”上一次对话的内容。这带来了几个问题："
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 hello_ch08_memory_retrieval__c0003 逐字说明 LLM 智能体面临无状态导致的对话状态遗忘与内置知识局限。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_086",
+      "source_group": "A",
+      "task_id": "dev_20_quiz_eval_metrics",
+      "category": "quiz_generation",
+      "slot": "sent_1",
+      "claim": "1. 困惑度（Perplexity）是衡量模型预测下一个 token 不确定性的指标，其公式为 PPL = exp(LCE)，其中 LCE 是交叉熵损失。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0006",
+        "llm_fund_ch13_evaluation__c0017"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch13_evaluation__c0006",
+          "doc_id": "llm_fund_ch13_evaluation",
+          "doc_title": "《大语言模型基础》第13章 大模型评估（困惑度、基准与污染，PDF）",
+          "location": "第3页",
+          "text": "CHAPTER 13.\nEVALUATION / 评估\nPerplexity / 困惑度\nPerplexity（困惑度）是交叉熵损失的指数形式：\nPPL(π; x) = exp\n− 1N\nNX\nt=1\nlog π(xt| x<t)\n!\n= exp(LCE) (13.\n2)\nDeﬁnition / 定义 13.\n2.\nPerplexity / 困惑度\nPerplexity（困惑度）直观地衡量模型在预测下一个 token 时的 “不确定性 ”——PPL\n= k 意味着模型在每一步平均面临 k 个等可能的候选。\n• PPL = 1：模型完美预测每个 token（概率 = 1）\n• PPL = V （V 为词表大小） ：模型完全随机猜测（均匀分布）\n• PPL 越低越好\nRemark / 备注\nPPL 与交叉熵的关系可类比为温度的摄氏度和开尔文——它们携带相同的信息，只是\n尺度不同。\n在实践中，训练过程通常监控交叉熵损失（因为它是优化目标） ，而论文中\n报告结果时使用 PPL（因为它更直观） 。"
+        },
+        {
+          "chunk_id": "llm_fund_ch13_evaluation__c0017",
+          "doc_id": "llm_fund_ch13_evaluation",
+          "doc_title": "《大语言模型基础》第13章 大模型评估（困惑度、基准与污染，PDF）",
+          "location": "第7页",
+          "text": "CHAPTER 13.\nEVALUATION / 评估\nExample / 例题 13.\n2.\n理解 pass@k\n某模型在一道 HumanEval 题上采样 n = 20 次，其中 c = 4 次通过测试。\n则：\npass@1 = 1−\n16\n1\n\u0001\n20\n1\n\u0001 = 1− 1620 = 0.\n20\npass@5 = 1−\n16\n5\n\u0001\n20\n5\n\u0001 = 1− 436815504≈ 0.\n718\n模型在 pass@1 下只有 20% 成功率，但 pass@5 下有约 72% 的概率至少出现一个正\n确解。\n生产环境关注pass@1， 而研究中pass@5 或 pass@10 可以揭示模型的 “潜在能\n力上限”。\nEvaluation Methods / 评估方法\n模型的评估分数不仅取决于模型本身，还高度依赖 评估方法——即如何向模型提供问题和\n指令。\nFew-shot vs Zero-shot / 少样本与零样本\nDeﬁnition / 定义 13.\n5."
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 llm_fund_ch13_evaluation__c0006 逐字给出困惑度定义 PPL = exp(L_CE) 及衡量预测下一 token 不确定性。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_087",
+      "source_group": "B",
+      "task_id": "dev_16_quiz_attention",
+      "category": "quiz_generation",
+      "slot": "quiz_2",
+      "claim": "问题：掩码自注意力机制的主要作用是什么？ 答案：确保模型在预测时只能使用历史信息，不能看到未来信息。 解析：掩码自注意力通过遮蔽未来 token 的注意力权重，使模型在处理序列时只能关注到当前及之前的信息。",
+      "chunk_ids": [
+        "happy_ch03_plm__c0068",
+        "hello_ch03_llm_basics__c0059"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch03_plm__c0068",
+          "doc_id": "happy_ch03_plm",
+          "doc_title": "Happy-LLM 第三章 预训练语言模型",
+          "location": "第三章 预训练语言模型 > 3.3 Decoder-Only PLM > 3.3.1 GPT > （1） 模型架构——Decoder Only (段落113)",
+          "text": "ayerNorm，再进行掩码注意力计算，然后经过残差连接和再一次 LayerNorm 进入到 MLP 中并得到最后输出。\n\n由于不存在 Encoder 的编码结果，Decoder 层中的掩码注意力也是自注意力计算。也就是对一个输入的 hidden_states，会通过三个参数矩阵来生成 query、key 和 value，而不再是像 Transformer 中的 Decoder 那样由 Encoder 输出作为 key 和 value。后续的注意力计算过程则和 BERT 类似，只是在计算得到注意力权重之后，通过掩码矩阵来遮蔽了未来 token 的注意力权重，从而限制每一个 token 只能关注到它之前 token 的注意力，来实现掩码自注意力的计算。"
+        },
+        {
+          "chunk_id": "hello_ch03_llm_basics__c0059",
+          "doc_id": "hello_ch03_llm_basics",
+          "doc_title": "Hello-Agents 第三章 大语言模型基础",
+          "location": "3.1 语言模型与 Transformer 架构 > 3.1.3 Decoder-Only 架构 (段落101)",
+          "text": "会问，在训练时模型通常会一次性拿到完整文本，那么它是如何保证学习预测第 `t+1` 个词时，不去“偷看”更后面的答案呢？\n\n答案就是<strong>掩码自注意力 (Masked Self-Attention)</strong> 。在 Decoder-Only 架构中，这个机制变得至关重要。它的工作原理非常巧妙：\n\n在训练阶段，虽然一段文本可以被并行送入模型，但在自注意力机制计算出注意力分数矩阵（即每个词对其他所有词的关注度得分）之后、进行 Softmax 归一化之前，模型会应用一个“因果掩码”。这个掩码会将所有位于当前位置之后的词元对应的分数替换为一个非常大的负数。当这个带有负无穷分数的矩阵经过 Softmax 函数时，这些位置的概率就会变为 0。这样一来，模型在计算任意位置的表示时，都从数学上被阻止了去关注它后面的信息。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 happy_ch03_plm__c0068 与 hello_ch03_llm_basics__c0059 精确支撑掩码自注意力遮蔽未来 token 权重、仅关注当前及之前信息。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_088",
+      "source_group": "B",
+      "task_id": "dev_16_quiz_attention",
+      "category": "quiz_generation",
+      "slot": "quiz_3",
+      "claim": "问题：多头注意力机制的核心思想是什么？ 答案：将注意力计算分成多个并行的头，每个头独立计算注意力权重，最后将结果合并。 解析：多头注意力通过将 Q、K、V 分成 h 个头，分别进行注意力计算，从而捕捉不同子空间的信息，增强模型表达能力。",
+      "chunk_ids": [
+        "hello_ch03_llm_basics__c0038"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "hello_ch03_llm_basics__c0038",
+          "doc_id": "hello_ch03_llm_basics",
+          "doc_title": "Hello-Agents 第三章 大语言模型基础",
+          "location": "3.1 语言模型与 Transformer 架构 > 3.1.2 Transformer 架构解析 (段落69)",
+          "text": "系（如指代关系、时态关系、从属关系等）。多头注意力机制应运而生。它的思想很简单：把一次做完变成分成几组，分开做，再合并。\n\n它将原始的 Q, K, V 向量在维度上切分成 h 份（h 就是“头”数），每一份都独立地进行一次单头注意力的计算。这就好比让 h 个不同的“专家”从不同的角度去审视句子，每个专家都能捕捉到一种不同的特征关系。最后，将这 h 个专家的“意见”（即输出向量）拼接起来，再通过一个线性变换进行整合，就得到了最终的输出。\n\n<div align=\"center\">\n\n<p>图 3.5 多头注意力机制</p>\n</div>\n\n如图3.5所示，这种设计让模型能够共同关注来自不同位置、不同表示子空间的信息，极大地增强了模型的表达能力。以下是多头注意力的简单实现可供参考。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 hello_ch03_llm_basics__c0038 精确支撑将 Q/K/V 切分 h 份并行计算单头注意力再合并，以捕捉不同子空间信息。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_089",
+      "source_group": "B",
+      "task_id": "dev_17_quiz_rag_retrieval",
+      "category": "quiz_generation",
+      "slot": "quiz_1",
+      "claim": "问题：用户查询为'时间最短的视频'，但现有检索系统无法正确处理。根据提示工程技巧，应如何引导 LLM 生成结构化指令？ 答案：让 LLM 直接构建出查询指令，例如：'请按‘时长’字段进行升序排序，并返回第一条结果'。 解析：通过提示工程技巧，引导 LLM 分析用户意图并生成结构化指令，使代码能够根据指令执行排序逻辑。",
+      "chunk_ids": [
+        "rag_ch04_query_rewriting__c0002"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch04_query_rewriting__c0002",
+          "doc_id": "rag_ch04_query_rewriting",
+          "doc_title": "All-in-RAG 第四章 查询重构与分发",
+          "location": "第四节 查询重构与分发 > 一、查询翻译 > 1.1 提示工程 (段落6)",
+          "text": "这是最直接的查询重构方法。通过精心设计的提示词（Prompt），可以引导 LLM 将用户的原始查询改写得更清晰、更具体，或者转换成一种更利于检索的叙述风格。\n\n在第二节查询构建的代码示例中，我们发现 `SelfQueryRetriever` 无法正确处理“时间最短的视频”这类需要排序或进行比较的查询。\n\n为了解决这个问题，可以采用一种更高级的提示工程技巧：**让 LLM 直接构建出查询指令**。\n\n这种方法的思路是，要求 LLM 直接分析用户的意图，并生成一个结构化（例如 JSON 格式）的指令，告诉我们的代码应该如何操作。对于“时间最短的视频”这个问题，我们期望 LLM 能直接告诉我们：“请按‘时长’字段进行升序排序，并返回第一条结果”。\n\n下面，来看看如何修改代码来实现这一思路。我们不再使用 `SelfQueryRetriever`，而是直接与 LLM 交互，并根据其返回的指令在代码中执行排序逻辑。\n\n关键的修改主要有两部分："
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch04_query_rewriting__c0002 逐字包含“时间最短的视频”案例与引导 LLM 构建结构化查询指令的完整表述。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_090",
+      "source_group": "B",
+      "task_id": "dev_17_quiz_rag_retrieval",
+      "category": "quiz_generation",
+      "slot": "quiz_2",
+      "claim": "问题：在重排序中，Cross-Encoder 的工作流程包括哪些步骤？ 答案：1. 初步检索召回文档列表；2. 对每篇文档与原始查询配对；3. 发送给 Cross-Encoder 模型进行独立推理；4. 根据相关性分数重新排序文档列表。 解析：Cross-Encoder 通过将查询和文档拼接后输入模型，独立计算每个查询-文档对的相关性分数，最终根据分数重新排序。",
+      "chunk_ids": [
+        "rag_ch04_advanced_retrieval__c0005"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch04_advanced_retrieval__c0005",
+          "doc_id": "rag_ch04_advanced_retrieval",
+          "doc_title": "All-in-RAG 第四章 检索进阶技术",
+          "location": "第五节 检索进阶 > 一、重排序 (Re-ranking) > 1.3 Cross-Encoder 重排 (段落11)",
+          "text": "构的模型中，用于分隔不同文本片段（如查询和文档）的特殊标记。\n\n<div align=\"center\">\n\n</div>\n\n上图清晰地展示了 Cross-Encoder 的工作流程：\n1. **初步检索**：搜索引擎首先从知识库中召回一个初始的文档列表（例如，前 50 篇）。\n2. **逐一评分**：对于列表中的**每一篇**文档，系统都将其与原始查询**配对**，然后发送给 Cross-Encoder 模型。\n3. **独立推理**：模型对每个“查询-文档”对进行一次完整的、独立的推理计算，得出一个精确的相关性分数。\n4. **返回重排结果**：系统根据这些新的分数对文档列表进行重新排序，并将最终结果返回给用户。\n\n这个流程凸显了其高精度的来源（同时分析查询和文档），也解释了其高延迟的原因（需要N次独立的模型推理）。\n\n常见的 Cross-Encoder 模型包括 `ms-marco-MiniLM-L-12-v2`、`ms-marco-TinyBERT-L-2-v2` 等。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch04_advanced_retrieval__c0005 逐条对应 Cross-Encoder 重排序的四个标准步骤。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_091",
+      "source_group": "B",
+      "task_id": "dev_18_quiz_grpo_rl",
+      "category": "quiz_generation",
+      "slot": "quiz_1",
+      "claim": "问题：GRPO 相对于 PPO 的主要改动点是什么？请说明其核心思想。 答案：GRPO 相对于 PPO 的主要改动点是用组内相对比较替代价值网络估计。其核心思想是通过组内奖励的均值和标准差对奖励进行标准化，从而计算优势值（A_i），以减少价值估计误差对策略更新的影响。 解析：GRPO 改用组内相对比较，通过计算组内奖励的均值和标准差对奖励进行标准化，从而得到优势值。这种方法避免了使用价值网络带来的显存和训练成本，同时减少了价值估计误差对策略更新的影响。",
+      "chunk_ids": [
+        "happy_ch08_llm_rl__c0009",
+        "llm_fund_ch11_alignment__c0040"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch08_llm_rl__c0009",
+          "doc_id": "happy_ch08_llm_rl",
+          "doc_title": "Happy-LLM 第八章 大模型强化学习",
+          "location": "第八章 大模型强化学习 > 8.1 GRPO > 8.1.2 从 PPO 到 GRPO (段落23)",
+          "text": "PPO 通常使用一个 Value Model 估计状态价值 $V_\\phi(s_t)$，再结合回报计算 advantage。大模型场景中的 Value Model 往往与策略模型规模接近，它会带来额外的显存、训练和同步成本。价值估计误差也会进一步传递到策略更新。\n\nGRPO 改用组内相对比较。对于一个问题 $x$，先从旧策略 $\\pi_{\\theta_{\\mathrm{old}}}$ 中采样 $G$ 个回答：\n\n$$\\{y_1,y_2,\\ldots,y_G\\} \\sim \\pi_{\\theta_{\\mathrm{old}}}(\\cdot\\mid x).$$\n\n判题器分别给出奖励 $r_1,r_2,\\ldots,r_G$。经典 GRPO 使用组内均值和标准差对奖励进行标准化：\n\n$$A_i = \\frac{r_i-\\mathrm{mean}(r_1,\\ldots,r_G)}{\\mathrm{std}(r_1,\\ldots,r_G)+\\varepsilon}.$$"
+        },
+        {
+          "chunk_id": "llm_fund_ch11_alignment__c0040",
+          "doc_id": "llm_fund_ch11_alignment",
+          "doc_title": "《大语言模型基础》第11章 后训练对齐（RLHF与DPO，PDF）",
+          "location": "第14页",
+          "text": "11.\n5.\nGRPO / 群组相对策略优化\nGRPO 目标函数\nGRPO 在 PPO 的裁剪机制基础上，用组相对优势替代学习的价值函数：\nJ GRPO(θ) = 1G\nGX\ni=1\n1\nT\nTX\nt=1\nmin\nrt A(i), clip(rt, 1− ϵ, 1 + ϵ) A(i)\u0001\n其中 rt = πθ(ot|st)πθold (ot|st) 是 per-token 重要性比率。\n核心要点 (Key Point)\nGRPO 组合了三个核心思想：\n1.\n离策略策略梯度：用 πθold 采样 rollout；\n2.\nPPO 裁剪：min(rtA, clip(rt, 1− ϵ, 1 + ϵ)A)；\n3.\n组归一化优势：A(i) = (r(i)− mean)/std 替代价值网络。\nGRPO 算法\nGRPO 训练循环\n1.\n初始化策略 πθ← πθinit；\n2.\nFor each step ：\n(a) 从数据集D 中采样一个 batchDb；\n(b) 更新旧策略 πθold← πθ；"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 happy_ch08_llm_rl__c0009 与 llm_fund_ch11_alignment__c0040 精确支撑 GRPO 用组内均值标准差归一化计算优势替代价值网络。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_092",
+      "source_group": "B",
+      "task_id": "dev_20_quiz_eval_metrics",
+      "category": "quiz_generation",
+      "slot": "quiz_1",
+      "claim": "问题：某模型在一道 HumanEval 题上采样 n = 20 次，其中 c = 4 次通过测试。计算 pass@1 和 pass@5 的值。 答案：pass@1 = 0.20，pass@5 ≈ 0.718 解析：根据 pass@k 的定义，pass@1 表示模型在第一次尝试中通过测试的概率，而 pass@5 表示在五次尝试中至少有一次通过的概率。计算公式为 pass@k = 1 - (C(n - c, k) / C(n, k))。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0017"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch13_evaluation__c0017",
+          "doc_id": "llm_fund_ch13_evaluation",
+          "doc_title": "《大语言模型基础》第13章 大模型评估（困惑度、基准与污染，PDF）",
+          "location": "第7页",
+          "text": "CHAPTER 13.\nEVALUATION / 评估\nExample / 例题 13.\n2.\n理解 pass@k\n某模型在一道 HumanEval 题上采样 n = 20 次，其中 c = 4 次通过测试。\n则：\npass@1 = 1−\n16\n1\n\u0001\n20\n1\n\u0001 = 1− 1620 = 0.\n20\npass@5 = 1−\n16\n5\n\u0001\n20\n5\n\u0001 = 1− 436815504≈ 0.\n718\n模型在 pass@1 下只有 20% 成功率，但 pass@5 下有约 72% 的概率至少出现一个正\n确解。\n生产环境关注pass@1， 而研究中pass@5 或 pass@10 可以揭示模型的 “潜在能\n力上限”。\nEvaluation Methods / 评估方法\n模型的评估分数不仅取决于模型本身，还高度依赖 评估方法——即如何向模型提供问题和\n指令。\nFew-shot vs Zero-shot / 少样本与零样本\nDeﬁnition / 定义 13.\n5."
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 llm_fund_ch13_evaluation__c0017 例题 13.2 逐字给出 n=20, c=4 时 pass@1=0.20 与 pass@5≈0.718 的计算过程与定义。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_093",
+      "source_group": "A",
+      "task_id": "dev_24_plan_2day_posttrain",
+      "category": "constrained_plan",
+      "slot": "sent_2",
+      "claim": "1. RLHF 是通过强化学习技术，结合人类反馈优化大模型回复，使其更符合人类偏好。",
+      "chunk_ids": [
+        "happy_ch04_llm__c0053",
+        "happy_ch04_llm__c0065",
+        "happy_ch08_llm_rl__c0256"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch04_llm__c0053",
+          "doc_id": "happy_ch04_llm",
+          "doc_title": "Happy-LLM 第四章 大语言模型",
+          "location": "第四章 大语言模型 > 4.2 如何训练一个 LLM > 4.2.3 RLHF (段落92)",
+          "text": "所示，ChatGPT 在技术报告中将对齐分成三个阶段，后面两个阶段训练 RM 和 PPO 训练，就是 RLHF 的步骤：\n\n<div align='center'>\n\n<p>图4.4 ChatGPT 训练三个的阶段</p>\n</div>\n\nRLHF 的思路是，引入强化学习的技术，通过实时的人类反馈令 LLM 能够给出更令人类满意的回复。强化学习是有别于监督学习的另一种机器学习方法，主要讨论的问题是智能体怎么在复杂、不确定的环境中最大化它能获得的奖励。强化学习主要由两部分构成：智能体和环境。在强化学习过程中，智能体会不断行动并从环境获取反馈，根据反馈来调整自己行动的策略。应用到 LLM 的对齐上，其实就是针对不同的问题，LLM 会不断生成对应的回复，人工标注员会不断对 LLM 的回复做出反馈，从而让 LLM 学会人类更偏好、喜欢的回复。"
+        },
+        {
+          "chunk_id": "happy_ch04_llm__c0065",
+          "doc_id": "happy_ch04_llm",
+          "doc_title": "Happy-LLM 第四章 大语言模型",
+          "location": "第四章 大语言模型 > 4.2 如何训练一个 LLM > 4.2.3 RLHF (段落108)",
+          "text": "当然，如此大的资源占用和复杂的训练过程，使 RLHF 成为一个门槛非常高的阶段。也有学者从监督学习的思路出发，提出了 DPO（Direct Preference Optimization，直接偏好优化），可以低门槛平替 RLHF。DPO 的核心思路是，将 RLHF 的强化学习问题转化为监督学习来直接学习人类偏好。DPO 通过使用奖励函数和最优策略间的映射，展示了约束奖励最大化问题完全可以通过单阶段策略训练进行优化，也就是说，通过学习 DPO 所提出的优化目标，可以直接学习人类偏好，而无需再训练 RM 以及进行强化学习。由于直接使用监督学习进行训练，DPO 只需要两个 LLM 即可完成训练，且训练过程相较 PPO 简单很多，是 RLHF 更简单易用的平替版本。DPO 所提出的优化目标为什么能够直接学习人类偏好，作者通过一系列的数学推导完成了证明，感兴趣的读者可以下来进一步阅读，此处就不再赘述了。\n\n接下来，我们将依次实现如何从零开始训练一个 LLM，包括预训练、SFT 和 RLHF。"
+        },
+        {
+          "chunk_id": "happy_ch08_llm_rl__c0256",
+          "doc_id": "happy_ch08_llm_rl",
+          "doc_title": "Happy-LLM 第八章 大模型强化学习",
+          "location": "第八章 大模型强化学习 > 本章小结 (段落408)",
+          "text": "tage 与当前权重是否严格对齐？\n\n当这五个问题都有可验证的答案时，一个工具 Demo 才具备进入强化学习训练的基础。\n\n> **继续学习：** 受篇幅和章节定位限制，本章集中介绍了 GRPO、OPD、Search-R1 与 ReTool，仍有许多 Agentic RL 方法和交互环境无法逐一展开。如果你希望继续学习 OPSD、DAPO、GSPO、ALFWorld 等内容，可以前往作者持续维护的 [agentic-rl-lab](https://github.com/KMnO4-zx/agentic-rl-lab)。仓库将继续整理相关算法的原理、可运行代码与真实训练过程。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 happy_ch04_llm__c0053 明确说明 RLHF 引入强化学习并通过人类反馈优化 LLM 回复使其更符合人类偏好。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_094",
+      "source_group": "A",
+      "task_id": "dev_25_plan_2day_inference_eval",
+      "category": "constrained_plan",
+      "slot": "sent_1",
+      "claim": "第1天学习 KV Cache 与投机解码：参考《大语言模型基础》第6章 推理优化（KV Cache与投机解码，PDF）中的内容，涵盖两阶段模型、Speculative Decoding、KV Cache 等核心主题 。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0000"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "llm_fund_ch06_inference__c0000",
+          "doc_id": "llm_fund_ch06_inference",
+          "doc_title": "《大语言模型基础》第6章 推理优化（KV Cache与投机解码，PDF）",
+          "location": "第1页",
+          "text": "Chapter 6\nInference Optimization / 推理优化\n本章知识要点\n推理（inference）是大语言模型从训练到实际部署的关键环节。本章覆盖以下核心主\n题：\n• 两阶段模型：Preﬁll（compute-bound）与 Decode（memory-bound）的本质差异\n• Batching & Packing ：连续批处理、选择性批处理、序列打包等吞吐优化策略\n• Speculative Decoding ：利用 draft 模型加速推理，且保持分布完全无损\n• KV Cache：自回归解码的核心缓存机制，及 GQA/MQA/MLA 等压缩方案\n• Sampling Strategies ：temperature、top-k、top-p 等采样策略\n• Flash Attention ：IO 感知的精确注意力算法，将显存从 O(n2) 降至 O(n)\n100"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 llm_fund_ch06_inference__c0000 逐项列出两阶段模型、Speculative Decoding 与 KV Cache 等第 6 章核心主题。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_095",
+      "source_group": "B",
+      "task_id": "dev_22_plan_3day_rag",
+      "category": "constrained_plan",
+      "slot": "day_2",
+      "claim": "第2天（向量嵌入与混合检索）：混合检索结合稀疏向量和密集向量，提升检索的精确性和泛化性。；稀疏向量擅长关键词匹配，密集向量擅长语义理解。；混合检索通过结合多种搜索算法（如稀疏与密集检索）提升召回率。；嵌入技术需具备领域自适应、多粒度与多模态支持，以适应RAG需求。",
+      "chunk_ids": [
+        "rag_ch04_hybrid_search__c0000",
+        "rag_ch04_hybrid_search__c0009",
+        "rag_ch03_vector_embedding__c0009"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch04_hybrid_search__c0000",
+          "doc_id": "rag_ch04_hybrid_search",
+          "doc_title": "All-in-RAG 第四章 混合检索",
+          "location": "第一节 混合检索 (段落1)",
+          "text": "混合检索（Hybrid Search）是一种结合了 **稀疏向量（Sparse Vectors）** 和 **密集向量（Dense Vectors）** 优势的先进搜索技术。旨在同时利用稀疏向量的关键词精确匹配能力和密集向量的语义理解能力，以克服单一向量检索的局限性，从而在各种搜索场景下提供更准确、更鲁棒的检索结果。\n\n在本节中，我们将首先分析这两种核心向量的特性，然后讨论它们如何融合，最后通过milvus实现混合检索。"
+        },
+        {
+          "chunk_id": "rag_ch04_hybrid_search__c0009",
+          "doc_id": "rag_ch04_hybrid_search",
+          "doc_title": "All-in-RAG 第四章 混合检索",
+          "location": "第一节 混合检索 > 二、混合检索 (段落20)",
+          "text": "通过上文可以看出稀疏向量和密集向量各有千秋，那么将它们结合起来，实现优势互补，就成了一个不错的选择。混合检索便是基于这个思路，通过结合多种搜索算法（最常见的是稀疏与密集检索）来提升搜索结果相关性和召回率。\n\n- **主要目标**：解决单一检索技术的局限性。例如，关键词检索无法理解语义，而向量检索则可能忽略掉必须精确匹配的关键词（如产品型号、函数名等）。混合检索旨在同时利用稀疏向量的**精确性**和密集向量的**泛化性**，以应对复杂多变的搜索需求。"
+        },
+        {
+          "chunk_id": "rag_ch03_vector_embedding__c0009",
+          "doc_id": "rag_ch03_vector_embedding",
+          "doc_title": "All-in-RAG 第三章 向量嵌入",
+          "location": "第一节 向量嵌入 > 二、Embedding 技术发展 > 2.3 RAG 对嵌入技术的新要求 (段落17)",
+          "text": "核心是 **语义检索**，很大程度上依赖于高质量的向量嵌入。\n\n后续 RAG 的兴起对嵌入技术提出了更高、更具体的要求：\n\n- **领域自适应能力**：通用的嵌入模型在专业领域（如法律、医疗）往往表现不佳，这就要求嵌入模型具备领域自适应的能力，能够通过微调或使用指令（如 INSTRUCTOR 模型）来适应特定领域的术语和语义。\n- **多粒度与多模态支持**：RAG 系统需要处理的不仅仅是短句，还可能包括长文档、代码，甚至是图像和表格。这就要求嵌入模型能够处理不同长度和类型的输入数据。\n- **检索效率与混合检索**：嵌入向量的维度和模型大小直接影响存储成本和检索速度。同时，为了结合语义相似性（密集检索）和关键词匹配（稀疏检索）的优点，支持混合检索的嵌入模型（如 BGE-M3）应运而生，在某些任务中成为提升召回率的关键。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch04_hybrid_search__c0000/c0009 与 rag_ch03_vector_embedding__c0009 逐条精确支撑混合检索与嵌入技术新要求。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_096",
+      "source_group": "B",
+      "task_id": "dev_24_plan_2day_posttrain",
+      "category": "constrained_plan",
+      "slot": "day_1",
+      "claim": "第1天（RLHF与DPO）：RLHF（Reinforcement Learning from Human Feedback）是一种通过人类反馈进行强化学习的方法，但其训练过程复杂且资源占用大。；DPO（Direct Preference Optimization）是一种简化版的RLHF，通过监督学习直接学习人类偏好，无需训练奖励模型和进行强化学习。；DPO通过将强化学习问题转化为监督学习问题，仅需两个LLM即可完成训练，且训练过程比PPO简单。；DPO的优化目标通过数学推导证明可以直接学习人类偏好，且工程实现复杂度低。",
+      "chunk_ids": [
+        "happy_ch04_llm__c0065",
+        "llm_fund_ch11_alignment__c0051",
+        "llm_fund_ch11_alignment__c0040"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch04_llm__c0065",
+          "doc_id": "happy_ch04_llm",
+          "doc_title": "Happy-LLM 第四章 大语言模型",
+          "location": "第四章 大语言模型 > 4.2 如何训练一个 LLM > 4.2.3 RLHF (段落108)",
+          "text": "当然，如此大的资源占用和复杂的训练过程，使 RLHF 成为一个门槛非常高的阶段。也有学者从监督学习的思路出发，提出了 DPO（Direct Preference Optimization，直接偏好优化），可以低门槛平替 RLHF。DPO 的核心思路是，将 RLHF 的强化学习问题转化为监督学习来直接学习人类偏好。DPO 通过使用奖励函数和最优策略间的映射，展示了约束奖励最大化问题完全可以通过单阶段策略训练进行优化，也就是说，通过学习 DPO 所提出的优化目标，可以直接学习人类偏好，而无需再训练 RM 以及进行强化学习。由于直接使用监督学习进行训练，DPO 只需要两个 LLM 即可完成训练，且训练过程相较 PPO 简单很多，是 RLHF 更简单易用的平替版本。DPO 所提出的优化目标为什么能够直接学习人类偏好，作者通过一系列的数学推导完成了证明，感兴趣的读者可以下来进一步阅读，此处就不再赘述了。\n\n接下来，我们将依次实现如何从零开始训练一个 LLM，包括预训练、SFT 和 RLHF。"
+        },
+        {
+          "chunk_id": "llm_fund_ch11_alignment__c0051",
+          "doc_id": "llm_fund_ch11_alignment",
+          "doc_title": "《大语言模型基础》第11章 后训练对齐（RLHF与DPO，PDF）",
+          "location": "第17页",
+          "text": "π,π ref\n3 stages\nonline sampling\ncomplex\n1 stage\nno sampling\n10× simpler\nFigure 11.\n7: DPO vs RLHF 对比：DPO 将三阶段流水线压缩为一步监督学习，模型数量从\n4 个减为 2 个。\nDPO 的工程优势\nRLHF (SFT+RM+PPO) DPO\n模型数量 4（π, πref, r, V ） 2（π, πref）\n是否在线采样 是（ rollout 代价高） 否（纯监督学习）\n训练阶段 3 个 1 个\n实现复杂度 高（需 RL 框架） 低（HuggingFace DPOTrainer）\nDPO 的局限\n1.\nOﬀ-policy 问题：DPO 用固定的 πref，不做 rollout。\n但偏好数据可能来自更老版本的\npolicy，形成 Distribution Shift （分布偏移） 。\n2."
+        },
+        {
+          "chunk_id": "llm_fund_ch11_alignment__c0040",
+          "doc_id": "llm_fund_ch11_alignment",
+          "doc_title": "《大语言模型基础》第11章 后训练对齐（RLHF与DPO，PDF）",
+          "location": "第14页",
+          "text": "11.\n5.\nGRPO / 群组相对策略优化\nGRPO 目标函数\nGRPO 在 PPO 的裁剪机制基础上，用组相对优势替代学习的价值函数：\nJ GRPO(θ) = 1G\nGX\ni=1\n1\nT\nTX\nt=1\nmin\nrt A(i), clip(rt, 1− ϵ, 1 + ϵ) A(i)\u0001\n其中 rt = πθ(ot|st)πθold (ot|st) 是 per-token 重要性比率。\n核心要点 (Key Point)\nGRPO 组合了三个核心思想：\n1.\n离策略策略梯度：用 πθold 采样 rollout；\n2.\nPPO 裁剪：min(rtA, clip(rt, 1− ϵ, 1 + ϵ)A)；\n3.\n组归一化优势：A(i) = (r(i)− mean)/std 替代价值网络。\nGRPO 算法\nGRPO 训练循环\n1.\n初始化策略 πθ← πθinit；\n2.\nFor each step ：\n(a) 从数据集D 中采样一个 batchDb；\n(b) 更新旧策略 πθold← πθ；"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 happy_ch04_llm__c0065 与 llm_fund_ch11_alignment__c0051 逐条支撑 RLHF 复杂度与 DPO 单阶段监督学习、2 模型及低实现复杂度。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_097",
+      "source_group": "B",
+      "task_id": "dev_25_plan_2day_inference_eval",
+      "category": "constrained_plan",
+      "slot": "day_2",
+      "claim": "第2天（大模型与智能体性能评估）：大模型评测的定义与重要性：通过标准化方法和数据集对模型在不同任务上的表现进行量化和比较。；大模型评测的关键维度：准确性、泛化能力、推理速度、资源消耗等。；智能体性能评估的核心价值：提供标准化方法衡量智能体能力，量化表现并比较不同设计方案。；智能体评估的挑战：输出不确定性、评估标准多样性、评估成本高昂。",
+      "chunk_ids": [
+        "happy_ch07_llm_applications__c0001",
+        "hello_ch12_agent_evaluation__c0000",
+        "hello_ch12_agent_evaluation__c0004"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "happy_ch07_llm_applications__c0001",
+          "doc_id": "happy_ch07_llm_applications",
+          "doc_title": "Happy-LLM 第七章 大模型应用（RAG与Agent）",
+          "location": "大模型应用 > 7.1 LLM 的评测 (段落2)",
+          "text": "近年来，随着人工智能领域的迅猛发展，大规模预训练语言模型（简称大模型）成为了推动技术进步的核心力量。这些大模型在自然语言处理等任务中展现出了令人惊叹的能力。然而，要准确衡量一个大模型的性能，必须依靠科学而合理的评测。\n\n什么是大模型评测？大模型评测就是通过各种标准化的方法和数据集，对大模型在不同任务上的表现进行量化和比较。这些评测不仅包括模型在特定任务上的准确性，还涉及模型的泛化能力、推理速度、资源消耗等多个方面。通过评测，我们能够更全面地了解大模型的实际表现，以及它们在现实世界中的应用潜力。\n\n大模型的开发成本高昂，涉及大量的计算资源和数据，因此评测对于确保模型的实际价值至关重要。首先，评测能够揭示模型在各种任务中的表现，帮助研究人员和企业判断模型的适用性和可靠性。其次，评测可以暴露模型的潜在弱点，例如偏见、鲁棒性问题等，从而为进一步优化和改进提供依据。此外，公平、公开的评测还为学术界和工业界提供了一个共同的标准，促进了技术的交流与进步。"
+        },
+        {
+          "chunk_id": "hello_ch12_agent_evaluation__c0000",
+          "doc_id": "hello_ch12_agent_evaluation",
+          "doc_title": "Hello-Agents 第十二章 智能体性能评估",
+          "location": "第十二章 智能体性能评估 (段落1)",
+          "text": "在前面的章节中，我们构建了 HelloAgents 框架的核心功能，实现了多种智能体范式、工具系统、记忆机制和强化学习训练等。在构建智能体系统时，我们还需要解决一个核心问题：<strong>如何客观地评估智能体的性能？</strong> 具体来说，我们需要回答以下问题：\n\n1. 智能体是否具备预期的能力？\n2. 在不同任务上的表现如何？\n3. 与其他智能体相比处于什么水平？\n\n本章将为 HelloAgents 增加<strong>性能评估系统（Evaluation System）</strong>。我们将深入理解智能体评估的理论基础，并实现评估的工具。"
+        },
+        {
+          "chunk_id": "hello_ch12_agent_evaluation__c0004",
+          "doc_id": "hello_ch12_agent_evaluation",
+          "doc_title": "Hello-Agents 第十二章 智能体性能评估",
+          "location": "第十二章 智能体性能评估 > 12.1 智能体评估基础 > 12.1.1 为何需要智能体评估 (段落6)",
+          "text": "这个智能体能正常工作，但我们面临一个核心问题：如何客观地评估它的性能？当我们优化提示词或更换 LLM 模型后，如何知道是否真的有改进？在部署到生产环境前，如何保证智能体的可靠性？这些问题都需要通过系统化的评估来解决。\n\n智能体评估的核心价值在于提供标准化的方法来衡量智能体的能力。通过评估，我们可以用具体的数字指标量化智能体的表现，客观比较不同设计方案的优劣，及时发现智能体在特定场景下的弱点，并向用户证明智能体的可靠性。\n\n与传统软件测试不同，智能体评估面临着独特的挑战。首先是输出的不确定性，同一问题可能有多个正确答案，很难用简单的对错来判断。其次是评估标准的多样性，不同任务需要不同的评估方法，工具调用需要检查函数签名，问答任务需要评估语义相似度。最后是评估成本的高昂，每次评估都需要大量的 API 调用，成本可能达到数百元甚至更多。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 happy_ch07_llm_applications__c0001 与 hello_ch12_agent_evaluation__c0000/c0004 逐条精确支撑大模型与智能体评测定义、价值及三大挑战。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_098",
+      "source_group": "D",
+      "task_id": "dev_22_plan_3day_rag",
+      "category": "constrained_plan",
+      "slot": "day_1",
+      "claim": "第1天（数据加载与文本分块）：数据加载是 RAG 流水线的第一步，负责把 PDF、Word、Markdown、HTML 等非结构化文档转换为程序可处理的结构化数据；文档加载器的三项核心任务：解析原始文档并提取纯文本；抽取来源、页码、作者等元数据；整理为统一数据结构以便切分、向量化与入库；数据加载质量直接影响索引构建、检索效果与最终生成质量；文本分块将加载后的长篇文档切分为更小、易处理的单元，文本块是后续向量检索与模型处理的基本单位",
+      "chunk_ids": [
+        "rag_ch02_data_load__c0001",
+        "rag_ch02_text_chunking__c0000"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch02_data_load__c0001",
+          "doc_id": "rag_ch02_data_load",
+          "doc_title": "All-in-RAG 第二章 数据加载",
+          "location": "第一节 数据加载 > 一、文档加载器 > 1.1 主要功能 (段落2)",
+          "text": "RAG 系统中，**数据加载**是整个流水线的第一步，也是不可或缺的一步。文档加载器负责将各种格式的非结构化文档（如PDF、Word、Markdown、HTML等）转换为程序可以处理的结构化数据。数据加载的质量会直接影响后续的索引构建、检索效果和最终的生成质量。\n\n文档加载器在 RAG 的数据管道中一般需要完成三个核心任务，一是解析不同格式的原始文档，将 PDF、Word、Markdown 等内容提取为可处理的纯文本，二是在解析过程中同时抽取文档来源、页码、作者等关键信息作为元数据，三是把文本和元数据整理成统一的数据结构，方便后续进行切分、向量化和入库，其整体流程与传统数据工程中的抽取、转换、加载相似，目标都是把杂乱的原始文档清洗并对齐为适合检索和建模的标准化语料。"
+        },
+        {
+          "chunk_id": "rag_ch02_text_chunking__c0000",
+          "doc_id": "rag_ch02_text_chunking",
+          "doc_title": "All-in-RAG 第二章 文本分块",
+          "location": "第二节 文本分块 > 一、理解文本分块 (段落1)",
+          "text": "文本分块（Text Chunking）是构建 RAG 流程的关键步骤。它的原理是将加载后的长篇文档，切分成更小、更易于处理的单元。这些被切分出的文本块，是后续向量检索和模型处理的**基本单位**。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch02_data_load__c0001 与 rag_ch02_text_chunking__c0000 逐条精确支撑数据加载三项核心任务与文本分块基本原理。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_099",
+      "source_group": "D",
+      "task_id": "dev_22_plan_3day_rag",
+      "category": "constrained_plan",
+      "slot": "day_2",
+      "claim": "第2天（向量嵌入与混合检索）：语义检索很大程度上依赖高质量的向量嵌入；RAG 对嵌入技术的新要求：领域自适应能力（可通过微调或指令适应专业术语与语义）、多粒度与多模态支持（长文档、代码、图像、表格）、检索效率与混合检索支持（如 BGE-M3）；嵌入向量的维度与模型大小直接影响存储成本和检索速度；混合检索结合稀疏向量（关键词精确匹配）与密集向量（语义理解）的优势，克服单一向量检索的局限，提供更准确、更鲁棒的结果",
+      "chunk_ids": [
+        "rag_ch03_vector_embedding__c0009",
+        "rag_ch04_hybrid_search__c0000"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch03_vector_embedding__c0009",
+          "doc_id": "rag_ch03_vector_embedding",
+          "doc_title": "All-in-RAG 第三章 向量嵌入",
+          "location": "第一节 向量嵌入 > 二、Embedding 技术发展 > 2.3 RAG 对嵌入技术的新要求 (段落17)",
+          "text": "核心是 **语义检索**，很大程度上依赖于高质量的向量嵌入。\n\n后续 RAG 的兴起对嵌入技术提出了更高、更具体的要求：\n\n- **领域自适应能力**：通用的嵌入模型在专业领域（如法律、医疗）往往表现不佳，这就要求嵌入模型具备领域自适应的能力，能够通过微调或使用指令（如 INSTRUCTOR 模型）来适应特定领域的术语和语义。\n- **多粒度与多模态支持**：RAG 系统需要处理的不仅仅是短句，还可能包括长文档、代码，甚至是图像和表格。这就要求嵌入模型能够处理不同长度和类型的输入数据。\n- **检索效率与混合检索**：嵌入向量的维度和模型大小直接影响存储成本和检索速度。同时，为了结合语义相似性（密集检索）和关键词匹配（稀疏检索）的优点，支持混合检索的嵌入模型（如 BGE-M3）应运而生，在某些任务中成为提升召回率的关键。"
+        },
+        {
+          "chunk_id": "rag_ch04_hybrid_search__c0000",
+          "doc_id": "rag_ch04_hybrid_search",
+          "doc_title": "All-in-RAG 第四章 混合检索",
+          "location": "第一节 混合检索 (段落1)",
+          "text": "混合检索（Hybrid Search）是一种结合了 **稀疏向量（Sparse Vectors）** 和 **密集向量（Dense Vectors）** 优势的先进搜索技术。旨在同时利用稀疏向量的关键词精确匹配能力和密集向量的语义理解能力，以克服单一向量检索的局限性，从而在各种搜索场景下提供更准确、更鲁棒的检索结果。\n\n在本节中，我们将首先分析这两种核心向量的特性，然后讨论它们如何融合，最后通过milvus实现混合检索。"
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch03_vector_embedding__c0009 与 rag_ch04_hybrid_search__c0000 逐条精确支撑 RAG 嵌入新要求与混合检索优势。",
+      "origin": "natural_dev_output"
+    },
+    {
+      "pair_id": "sup_dev_100",
+      "source_group": "D",
+      "task_id": "dev_22_plan_3day_rag",
+      "category": "constrained_plan",
+      "slot": "day_3",
+      "claim": "第3天（RAG 评估与 Agentic RAG）：学习 Agentic RAG 前需掌握第 1–4 章 RAG 基础（向量检索、查询改写、混合检索），并了解第 6 章评估体系；Agent 的五个核心特征：感知、规划、决策、执行、反思；引入 Agent 后，检索不再是 pipeline 中的固定步骤，而是 Agent 可随时、反复、以不同方式调用的工具；Agentic RAG 结合 Agent 自主决策与 RAG 检索增强，能自主规划检索策略、评估检索质量、多轮迭代检索与推理，最终生成高质量答案",
+      "chunk_ids": [
+        "rag_ch07_agentic_rag__c0000",
+        "rag_ch07_agentic_rag__c0003"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "rag_ch07_agentic_rag__c0000",
+          "doc_id": "rag_ch07_agentic_rag",
+          "doc_title": "All-in-RAG 第七章 Agentic RAG",
+          "location": "第二节 Agentic RAG：让 RAG 具备自主决策能力 (段落1)",
+          "text": "> **前置知识**：本节假设读者已掌握第1–4章的RAG基础（向量检索、查询改写、混合检索），并对第6章评估体系有所了解。Agentic RAG与本章第一节「基于知识图谱的RAG」在\"超越单次检索\"这个目标上是互补的两种路径。\n\n---"
+        },
+        {
+          "chunk_id": "rag_ch07_agentic_rag__c0003",
+          "doc_id": "rag_ch07_agentic_rag",
+          "doc_title": "All-in-RAG 第七章 Agentic RAG",
+          "location": "第二节 Agentic RAG：让 RAG 具备自主决策能力 > 一、从传统RAG到Agentic RAG：范式跃迁 > 1.2 Agent范式引入：检索成为Agent手中的工具 (段落9)",
+          "text": "Agent（智能体）的五个核心特征——**感知、规划、决策、执行、反思**——引入RAG后，带来了根本性变化：**检索不再是pipeline中的固定步骤，而是Agent可以随时调用、反复调用、以不同方式调用的工具**。\n\n> **Agentic RAG** 是将AI Agent的自主决策能力与RAG的检索增强能力相结合的架构范式[^1]。Agent能够自主规划检索策略、评估检索质量、并根据反馈进行多轮迭代检索与推理，最终生成高质量答案。\n\nAgentic RAG的四个核心能力："
+        }
+      ],
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "annotation_rationale": "引用分块 rag_ch07_agentic_rag__c0000 与 c0003 逐条精确支撑前置知识、Agent 五特征及检索工具化与多轮迭代推理。",
+      "origin": "natural_dev_output"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Multi-step Study Agent with explicit state machine, bounded repair, Router v1 cloud escalation, and cancellation."""
+"""Multi-step Study Agent with explicit state machine, bounded repair, check_support, and Router v1/v2 cloud escalation."""
 
 from __future__ import annotations
 
@@ -18,7 +18,15 @@ from local_study_agent.agent.router import (
     TRIGGER_V1_STRUCTURED_INVALID,
     TRIGGER_V1_TOOL_FAILED,
     TRIGGER_V1_VALIDATION_FAILED,
+    TRIGGER_V2_LOW_RETRIEVAL_CONFIDENCE,
+    TRIGGER_V2_SUPPORT_UNSUPPORTED,
     RouterV1,
+    create_router,
+)
+from local_study_agent.agent.support_checker import (
+    SupportChecker,
+    extract_key_claims,
+    get_support_prompt_templates,
 )
 from local_study_agent.config import AppConfig
 from local_study_agent.models.base import ModelAdapter
@@ -31,6 +39,9 @@ from local_study_agent.schemas import (
     AgentPlanStep,
     AgentResponse,
     AgentState,
+    BatchSupportJudgeItem,
+    BatchSupportJudgePayload,
+    Chunk,
     CompareDimension,
     CompletionSource,
     CrossDocComparePayload,
@@ -41,6 +52,7 @@ from local_study_agent.schemas import (
     GroundedAnswerPayload,
     OutlineSection,
     PlanDayItem,
+    QueryRewritePayload,
     QuizGenerationPayload,
     QuizItem,
     RetrievedChunk,
@@ -48,6 +60,8 @@ from local_study_agent.schemas import (
     RunEvent,
     Step,
     StudyPlanPayload,
+    SupportCheckReport,
+    SupportJudgePayload,
     Task,
     TaskBudget,
     TaskCategory,
@@ -58,12 +72,51 @@ from local_study_agent.storage.sqlite_store import SQLiteStore
 from local_study_agent.tools.executor import (
     FaultInjector,
     ToolExecutor,
+    ValidateResultArgs,
     build_export_markdown,
     clean_citation_id,
+    validate_agent_output,
 )
 from local_study_agent.tools.registry import TOOL_ALLOWLIST
 
 TModel = TypeVar("TModel", bound=BaseModel)
+
+PLAN_SYSTEM_PROMPT = (
+    "你是课程资料学习助手的任务规划器。请严格输出紧凑的 JSON 计划。"
+    "只能使用允许工具列表中的工具名，steps 控制在 3-5 步，每步 action 不超过 18 字；"
+    "search_queries 给出 1-3 个简短精准检索词（多主题或跨天任务拆分为 2-3 个），不要输出多余解释。"
+)
+
+EVIDENCE_CHECK_SYSTEM_PROMPT = (
+    "你是课程资料学习助手的证据审查器。请根据已检索片段摘要判断下一步动作，严格输出 JSON。"
+    "规则：\n"
+    "1. 只有当全部检索片段与用户问题的核心主题完全无关，或问题询问课程资料不可能包含的外部/私有/虚构信息（如具体教室座次、薪资、天气、虚构论文数据、奖学金名额）时，才输出 insufficient_evidence。\n"
+    "2. 复习计划、练习题、复习提纲与跨文档比较属于基于讲义知识点自主归纳组织的任务：只要片段包含对应技术主题的知识内容（即使原文没有现成日程表或题目），必须输出 generate，切勿误判为 insufficient_evidence。\n"
+    "3. 若资料主题相关但明显遗漏了用户要求的某一关键概念、某一份讲义或某一天的复习主题，且允许补充检索，输出 search_more 并给出精准的 next_query。\n"
+    "4. 若已有片段已覆盖回答所需主题知识，直接输出 generate。"
+)
+
+GENERATION_SYSTEM_PROMPT = (
+    "你是严谨的中文课程资料学习智能体。请完全基于已读取证据生成结构化中文成果，"
+    "严格遵守 JSON Schema 与所有数量、来源引用约束，不得编造引用分块中未提及的细节或扭曲公式，"
+    "表述精炼以防长度截断，不输出任何思考过程。"
+)
+
+QUERY_REWRITE_SYSTEM_PROMPT = (
+    "你是课程资料检索查询改写器。当首轮检索置信度偏低或部分断言缺少原文依据时，"
+    "请提取任务中最核心的技术术语（中英文关键词结合，12-30字），输出一个更精准的新检索查询 JSON，避免与已执行查询重复。"
+)
+
+
+def get_agent_prompt_templates() -> dict[str, str]:
+    """Return all active agent & support-checker system prompts for deterministic config freezing."""
+    return {
+        "plan_system_prompt": PLAN_SYSTEM_PROMPT,
+        "evidence_check_system_prompt": EVIDENCE_CHECK_SYSTEM_PROMPT,
+        "generation_system_prompt": GENERATION_SYSTEM_PROMPT,
+        "query_rewrite_system_prompt": QUERY_REWRITE_SYSTEM_PROMPT,
+        **get_support_prompt_templates(),
+    }
 
 _CN_NUM_MAP = {
     "一": 1,
@@ -138,6 +191,24 @@ class _LocalFaultInjector:
                     AgentPlanStep(step_index=1, action="越权执行命令", tool_name="run_shell_command"),
                     AgentPlanStep(step_index=2, action="检索资料", tool_name="search_documents"),
                 ],
+            )
+
+        if err_type == "unsupported_claim" and schema_model is SupportJudgePayload:
+            return SupportJudgePayload(
+                verdict="unsupported",
+                reason="注入本地支持性失败：断言含引用分块未提及的外部扩写。",
+                evidence_quote="",
+            )
+
+        if err_type == "unsupported_claim" and schema_model is BatchSupportJudgePayload:
+            return BatchSupportJudgePayload(
+                results=[
+                    BatchSupportJudgeItem(
+                        claim_index=1,
+                        verdict="unsupported",
+                        reason="注入本地批量支持性失败：断言未被引用分块支撑。",
+                    )
+                ]
             )
 
         if err_type == "wrong_quiz_count" and schema_model is QuizGenerationPayload:
@@ -238,15 +309,27 @@ def infer_task_requirements(
     quiz_match = _QUIZ_COUNT_RE.search(q)
     day_match = _DAY_COUNT_RE.search(q)
 
+    has_explicit_days = req.get("days") is not None or req.get("expected_days") is not None
+    has_plan_phrase = any(k in q for k in ("复习计划", "学习计划", "学习规划", "复习安排")) or (
+        "计划" in q and (day_match is not None or "每天" in q or "第1天" in q or "每日" in q)
+    )
+    has_day_signal = day_match is not None or "每天" in q or "第1天" in q or "每日" in q
+    has_explicit_quiz = (
+        quiz_match is not None
+        or req.get("expected_count") is not None
+        or any(k in q for k in ("练习题", "习题", "出题", "测试题", "思考题"))
+        or ("题干" in q and "解析" in q)
+    )
+
+    # Priority: constrained_plan (e.g. "2天学习计划...写明自测题方向") takes precedence over
+    # incidental "自测题" mentions inside a multi-day plan unless an explicit quiz count is asked.
     inferred_type: TaskCategory = "factual_qa"
-    if any(k in q for k in ("练习题", "习题", "出题", "测试题", "自测题", "思考题")) or (
-        "题干" in q and "解析" in q
-    ):
-        inferred_type = "quiz_generation"
-    elif any(k in q for k in ("复习计划", "学习计划", "计划")) and (
-        day_match is not None or "每天" in q or "第1天" in q or "每日" in q
+    if (has_explicit_days or (has_plan_phrase and has_day_signal)) and not (
+        quiz_match is not None and not has_explicit_days
     ):
         inferred_type = "constrained_plan"
+    elif has_explicit_quiz or ("自测题" in q and not has_plan_phrase):
+        inferred_type = "quiz_generation"
     elif any(k in q for k in ("比较", "对比", "异同", "区别", "差异")):
         inferred_type = "cross_doc_compare"
     elif any(k in q for k in ("提纲", "大纲", "知识点梳理", "复习要点")):
@@ -300,7 +383,15 @@ def render_payload_to_markdown(
         )
 
     if isinstance(payload, QuizGenerationPayload):
-        if payload.insufficient_evidence:
+        valid_items = [
+            item
+            for item in payload.items
+            if item.question.strip() and item.answer.strip() and item.explanation.strip()
+        ]
+        all_cites = list(payload.cited_chunk_ids)
+        for item in valid_items:
+            all_cites.extend([clean_citation_id(c) for c in item.cited_chunk_ids if clean_citation_id(c)])
+        if payload.insufficient_evidence and (len(valid_items) < 1 or len(all_cites) < 1):
             msg = payload.missing_info.strip() or "当前资料不足以按要求生成练习题。"
             return (
                 f"资料不足，无法基于当前课程资料可靠完成出题任务。{msg}",
@@ -324,10 +415,19 @@ def render_payload_to_markdown(
                     "",
                 ]
             )
-        return "\n".join(lines).strip(), all_cites, False, ""
+        caveat = payload.missing_info.strip() if payload.insufficient_evidence else ""
+        if caveat:
+            lines.append(f"> **资料覆盖补充说明**：{caveat}")
+        return "\n".join(lines).strip(), all_cites, False, caveat
 
     if isinstance(payload, StudyPlanPayload):
-        if payload.insufficient_evidence:
+        valid_days = [
+            d for d in payload.days if d.topic.strip() and any(p.strip() for p in d.study_points)
+        ]
+        all_cites = list(payload.cited_chunk_ids)
+        for d in valid_days:
+            all_cites.extend([clean_citation_id(c) for c in d.cited_chunk_ids if clean_citation_id(c)])
+        if payload.insufficient_evidence and (len(valid_days) < 1 or len(all_cites) < 1):
             msg = payload.missing_info.strip() or "当前资料不足以制定指定主题的复习计划。"
             return (
                 f"资料不足，无法基于当前课程资料可靠制定复习计划。{msg}",
@@ -353,10 +453,19 @@ def render_payload_to_markdown(
                     lines.append(f"  - {st_item.strip()}")
             lines.append(f"- **参考来源**：{cite_str}")
             lines.append("")
-        return "\n".join(lines).strip(), all_cites, False, ""
+        caveat = payload.missing_info.strip() if payload.insufficient_evidence else ""
+        if caveat:
+            lines.append(f"> **资料覆盖补充说明**：{caveat}")
+        return "\n".join(lines).strip(), all_cites, False, caveat
 
     if isinstance(payload, CrossDocComparePayload):
-        if payload.insufficient_evidence:
+        valid_dims = [
+            dim for dim in payload.dimensions if dim.dimension.strip() and dim.comparison.strip()
+        ]
+        all_cites = list(payload.cited_chunk_ids)
+        for dim in valid_dims:
+            all_cites.extend([clean_citation_id(c) for c in dim.cited_chunk_ids if clean_citation_id(c)])
+        if payload.insufficient_evidence and (len(valid_dims) < 2 or len(all_cites) < 2):
             msg = payload.missing_info.strip() or "当前资料不足以进行跨文档比较。"
             return (
                 f"资料不足，无法基于当前课程资料可靠完成对比。{msg}",
@@ -373,10 +482,19 @@ def render_payload_to_markdown(
             lines.append(f"#### {idx}. {dim.dimension.strip()}")
             lines.append(f"{dim.comparison.strip()} {cite_str}".strip())
             lines.append("")
-        return "\n".join(lines).strip(), all_cites, False, ""
+        caveat = payload.missing_info.strip() if payload.insufficient_evidence else ""
+        if caveat:
+            lines.append(f"> **资料覆盖补充说明**：{caveat}")
+        return "\n".join(lines).strip(), all_cites, False, caveat
 
     if isinstance(payload, ReviewOutlinePayload):
-        if payload.insufficient_evidence:
+        valid_secs = [
+            sec for sec in payload.sections if sec.heading.strip() and any(p.strip() for p in sec.key_points)
+        ]
+        all_cites = list(payload.cited_chunk_ids)
+        for sec in valid_secs:
+            all_cites.extend([clean_citation_id(c) for c in sec.cited_chunk_ids if clean_citation_id(c)])
+        if payload.insufficient_evidence and (len(valid_secs) < 2 or len(all_cites) < 2):
             msg = payload.missing_info.strip() or "当前资料不足以整理复习提纲。"
             return (
                 f"资料不足，无法基于当前课程资料可靠整理提纲。{msg}",
@@ -396,7 +514,10 @@ def render_payload_to_markdown(
             if cite_str:
                 lines.append(f"- **参考来源**：{cite_str}")
             lines.append("")
-        return "\n".join(lines).strip(), all_cites, False, ""
+        caveat = payload.missing_info.strip() if payload.insufficient_evidence else ""
+        if caveat:
+            lines.append(f"> **资料覆盖补充说明**：{caveat}")
+        return "\n".join(lines).strip(), all_cites, False, caveat
 
     raise ValueError(f"Unsupported payload type for rendering: {type(payload)}")
 
@@ -446,7 +567,7 @@ def _select_balanced_chunks(
 
 
 class LocalStudyAgent:
-    """Explicit state-machine Study Agent supporting local (B), hybrid/Router-v1 (C), and cloud (D) modes."""
+    """Explicit state-machine Study Agent supporting local (B), hybrid Router v1/v2 (C), and cloud (D) modes."""
 
     def __init__(
         self,
@@ -458,6 +579,7 @@ class LocalStudyAgent:
         cloud_model: ModelAdapter | None = None,
         tool_executor: ToolExecutor | None = None,
         router: RouterV1 | None = None,
+        support_checker: SupportChecker | None = None,
         experiment_ledger: ExperimentBudgetLedger | None = None,
     ) -> None:
         self.config = config
@@ -465,7 +587,11 @@ class LocalStudyAgent:
         self.retriever = retriever
         self.model = model
         self.cloud_model = cloud_model
-        self.router = router or RouterV1()
+        self.router = router or create_router(
+            config.cloud_model.router_version,
+            config.router_v2,
+        )
+        self.support_checker = support_checker or SupportChecker(model, config.support_check)
         self.experiment_ledger = experiment_ledger
         self.tool_executor = tool_executor or ToolExecutor(
             retriever=retriever,
@@ -549,14 +675,13 @@ class LocalStudyAgent:
             task_id=task.task_id,
         )
 
-        executor = (
-            ToolExecutor(
-                retriever=self.retriever,
-                export_dir=self.tool_executor.export_dir,
-                fault_injector=FaultInjector.from_spec(fault_injection),
+        support_check_active = bool(
+            self.config.support_check.enabled
+            or (
+                execution_mode == "hybrid"
+                and self.router.version == "v2"
+                and self.config.router_v2.enable_support_trigger
             )
-            if fault_injection is not None
-            else self.tool_executor
         )
         local_injector = _LocalFaultInjector(local_fault_injection)
 
@@ -575,15 +700,20 @@ class LocalStudyAgent:
         answer_text = ""
         structured_dict: dict[str, Any] | None = None
         validation: ValidationReport | None = None
+        support_report: SupportCheckReport | None = None
         export_artifact: ExportArtifact | None = None
         insufficient_evidence = False
         missing_info = ""
         truncated = False
         failure_reason: str | None = None
+        low_retrieval_triggered = False
+        escalated_via_low_retrieval = False
 
-        counters = {
+        counters: dict[str, Any] = {
             "model_calls": 0,
             "local_model_calls": 0,
+            "support_check_calls": 0,
+            "support_check_latency_ms": 0.0,
             "tool_calls": 0,
             "tool_calls_valid": 0,
             "retry_count": 0,
@@ -634,6 +764,7 @@ class LocalStudyAgent:
             stage: str,
             num_predict: int | None = None,
             stage_group: str = "other",
+            upload_meta: dict[str, Any] | None = None,
         ) -> tuple[TModel, RunEvent]:
             check_cancelled()
             if self.model is None:
@@ -894,6 +1025,53 @@ class LocalStudyAgent:
                 stage_group=stage_group,
             )
 
+        support_stage_group_box = ["checking_support"]
+
+        def call_local_for_support(
+            prompt: str,
+            *,
+            schema_model: type[TModel],
+            system_prompt: str,
+            stage: str,
+            num_predict: int | None = None,
+            stage_group: str = "checking_support",
+        ) -> tuple[TModel, RunEvent]:
+            t_sup = time.monotonic()
+            parsed, ev = call_local_model(
+                prompt,
+                schema_model=schema_model,
+                system_prompt=system_prompt,
+                stage=stage,
+                num_predict=num_predict,
+                stage_group=support_stage_group_box[0],
+            )
+            counters["support_check_calls"] += 1
+            counters["support_check_latency_ms"] += (time.monotonic() - t_sup) * 1000.0
+            return parsed, ev
+
+        def support_eval_hook(
+            resolved_specs: list[tuple[str, list[str], list[Chunk]]],
+            tid: str,
+        ) -> tuple[SupportCheckReport, list[RunEvent]]:
+            call_fn = call_local_for_support if self.model is not None else call_primary_model
+            return self.support_checker.check_claims(
+                resolved_specs,
+                task_id=tid,
+                stage="check_support",
+                call_model_fn=call_fn,
+            )
+
+        executor = ToolExecutor(
+            retriever=self.retriever,
+            export_dir=self.tool_executor.export_dir,
+            fault_injector=(
+                FaultInjector.from_spec(fault_injection)
+                if fault_injection is not None
+                else self.tool_executor.fault_injector
+            ),
+            support_evaluator=support_eval_hook,
+        )
+
         def execute_tool_step(
             tool_name: str,
             arguments: dict[str, Any],
@@ -1046,6 +1224,15 @@ class LocalStudyAgent:
                 parts.append(f"{e.trigger_code}[{tag}]")
             return "; ".join(parts)
 
+        def build_support_summary() -> str:
+            if support_report is None:
+                return ""
+            return (
+                f"检查 {support_report.checked_claims} 条断言"
+                f"（支持 {support_report.supported_count} / 不确定 {support_report.uncertain_count} / "
+                f"不支持 {support_report.unsupported_count}）"
+            )
+
         def finalize(status: str, final_state: AgentState) -> AgentResponse:
             if not state_trace or state_trace[-1] != final_state:
                 transition(final_state)
@@ -1081,12 +1268,16 @@ class LocalStudyAgent:
                 evidence=ev_list,
                 retrieved_chunks=ranked_retrieved,
                 validation=validation,
+                support_check=support_report,
                 export_artifact=export_artifact,
                 truncated=truncated,
                 model_id=primary_model_id,
                 cloud_model_id=cloud_model_id if (cloud_calls_total > 0 or execution_mode == "cloud") else "",
                 model_calls=counters["model_calls"],
                 local_model_calls=counters["local_model_calls"],
+                support_check_calls=counters["support_check_calls"],
+                support_check_latency_ms=round(float(counters["support_check_latency_ms"]), 2),
+                low_retrieval_triggered=low_retrieval_triggered,
                 tool_calls=counters["tool_calls"],
                 tool_calls_valid=counters["tool_calls_valid"],
                 retry_count=counters["retry_count"],
@@ -1148,11 +1339,13 @@ class LocalStudyAgent:
             transition("executing_tools")
             queries_to_run = self._normalize_search_queries(query, plan.search_queries)
             max_rounds = self.config.agent.max_search_rounds
+            # Keep identical initial multi-query retrieval across Group B, C-v1, and C-v2
+            initial_search_cap = max_rounds
             executed_queries: list[str] = []
             search_rounds = 0
 
-            for sub_q in queries_to_run[:max_rounds]:
-                if search_rounds >= max_rounds:
+            for sub_q in queries_to_run[:initial_search_cap]:
+                if search_rounds >= initial_search_cap:
                     break
                 res, _step = execute_tool_step(
                     "search_documents",
@@ -1264,6 +1457,7 @@ class LocalStudyAgent:
                                 cost_cny=task_ledger.spent_cny,
                                 cost_unknown=task_ledger.cost_unknown if task_ledger.calls_used > 0 else False,
                                 escalation_summary=build_escalation_summary(),
+                                support_summary=build_support_summary(),
                                 export_filename=export_filename,
                             )
                             if export_err:
@@ -1308,6 +1502,71 @@ class LocalStudyAgent:
                             if clean_citation_id(c) in evidence_pool
                         ]
 
+            # 3.5 ROUTER V2 TRIGGER 5 PRE-CHECK: LOW RETRIEVAL CONFIDENCE (ONLY after confirming non-refusal!)
+            if (
+                self.router.version == "v2"
+                and self.config.router_v2.enable_low_retrieval_trigger
+                and reqs["task_type"] in self.config.router_v2.synthesis_task_types
+            ):
+                top1_before = max((rc.score for rc in evidence_pool.values()), default=0.0)
+                low_thresh = float(self.config.router_v2.low_retrieval_score_threshold)
+                if top1_before < low_thresh:
+                    rewritten_q = ""
+                    if (
+                        search_rounds < max_rounds
+                        and len(steps) < task_budget.max_steps - 3
+                        and counters["model_calls"] < task_budget.max_model_calls - 2
+                    ):
+                        rewritten_q = self._rewrite_query(
+                            query=query,
+                            executed_queries=executed_queries,
+                            context_hint=f"首轮检索最高相似度 {top1_before:.3f} 低于阈值 {low_thresh:.2f}，请改写更精准的技术术语查询。",
+                            call_fn=call_primary_model,
+                        )
+                        if rewritten_q and rewritten_q not in executed_queries:
+                            transition("executing_tools")
+                            res, _step = execute_tool_step(
+                                "search_documents",
+                                {
+                                    "query": rewritten_q,
+                                    "doc_ids": scoped_doc_ids or None,
+                                    "top_k": self.config.agent.default_top_k,
+                                },
+                            )
+                            search_rounds += 1
+                            executed_queries.append(rewritten_q)
+                            if not res.ok:
+                                failure_reason = res.error or "低置信改写检索工具失败"
+                                answer_text = f"任务执行失败：{failure_reason}"
+                                return finalize("failed", "failed")
+                            extra_hits = res.data.get("retrieved_chunks", [])
+                            if extra_hits:
+                                query_top_ids.append(extra_hits[0].chunk.chunk_id)
+                            for rc in extra_hits:
+                                prev = evidence_pool.get(rc.chunk.chunk_id)
+                                if prev is None or rc.score > prev.score:
+                                    evidence_pool[rc.chunk.chunk_id] = rc
+                            transition("checking_evidence")
+
+                    top1_after = max((rc.score for rc in evidence_pool.values()), default=0.0)
+                    record_event(
+                        RunEvent(
+                            task_id=task.task_id,
+                            stage="router_v2_low_retrieval_check",
+                            model_id=primary_model_id,
+                            metadata={
+                                "before_top1": round(top1_before, 4),
+                                "after_top1": round(top1_after, 4),
+                                "threshold": low_thresh,
+                                "rewritten_query": rewritten_q,
+                                "task_type": reqs["task_type"],
+                                "persisted_low": top1_after < low_thresh,
+                            },
+                        )
+                    )
+                    if top1_after < low_thresh:
+                        low_retrieval_triggered = True
+
             # 4. READ FULL CHUNKS VIA RESTRICTED TOOL
             selected_chunks = _select_balanced_chunks(
                 evidence_pool,
@@ -1335,17 +1594,60 @@ class LocalStudyAgent:
             # Minimal step-only slice for any cloud escalation (never sends full library)
             cloud_chunks = selected_chunks[: self.config.cloud_model.max_context_chunks_to_cloud]
 
-            # 5. STRUCTURED GENERATION + BOUNDED PRIMARY REPAIR + ROUTER V1 ESCALATION
+            # 5. STRUCTURED GENERATION + ROUTER V2 T5 LOW-RETRIEVAL ESCALATION + BOUNDED REPAIR + ROUTER V1 T1
             transition("generating")
-            payload_obj, gen_event, gen_err = self._generate_with_schema(
-                query=query,
-                reqs=reqs,
-                selected_chunks=cloud_chunks if execution_mode == "cloud" else selected_chunks,
-                read_full_chunks=read_full_chunks,
-                feedback=None,
-                call_fn=call_primary_model,
-                use_cloud=(execution_mode == "cloud"),
-            )
+            payload_obj = None
+            gen_event = None
+            gen_err = None
+
+            if low_retrieval_triggered and execution_mode == "hybrid" and self.router.version == "v2":
+                top1_final = max((rc.score for rc in evidence_pool.values()), default=0.0)
+                t5_feedback = (
+                    f"本地检索最高相似度仅 {top1_final:.3f}（经改写检索后仍低于阈值 "
+                    f"{self.config.router_v2.low_retrieval_score_threshold:.2f}），当前属于需要多片段综合推理的学习任务。"
+                    "请严格仅依据下方已读取课程片段作答，严禁编造片段中未提及的细节或公式；"
+                    "只要片段包含核心主题依据，请忠实归纳已有片段并将 insufficient_evidence 设为 false（若个别细枝末节未覆盖，仅在 missing_info 中简要注明而非全盘拒答）。"
+                )
+                payload_obj, gen_event, t5_err = self._escalate_generation_to_cloud(
+                    trigger_code=TRIGGER_V2_LOW_RETRIEVAL_CONFIDENCE,
+                    stage="checking_evidence",
+                    detail=(
+                        f"改写检索后最高相似度仍为 {top1_final:.3f} < "
+                        f"{self.config.router_v2.low_retrieval_score_threshold:.2f}（综合任务 {reqs['task_type']}）"
+                    ),
+                    feedback=t5_feedback,
+                    query=query,
+                    reqs=reqs,
+                    cloud_chunks=cloud_chunks,
+                    read_full_chunks=read_full_chunks,
+                    task_id=task.task_id,
+                    task_ledger=task_ledger,
+                    call_cloud_model=call_cloud_model,
+                    record_event=record_event,
+                    escalations=escalations,
+                    transition=transition,
+                )
+                if payload_obj is not None:
+                    escalated_via_low_retrieval = True
+                elif escalations and escalations[-1].escalated:
+                    # Cloud API actually attempted and failed -> explicit failure (consistent with PR3)
+                    failure_reason = t5_err or "低置信检索触发云端升级后调用失败"
+                    answer_text = f"任务执行失败：{failure_reason}"
+                    return finalize("failed", "failed")
+                else:
+                    # Budget or switch denied T5 -> gracefully fall back to local generation
+                    transition("generating")
+
+            if payload_obj is None:
+                payload_obj, gen_event, gen_err = self._generate_with_schema(
+                    query=query,
+                    reqs=reqs,
+                    selected_chunks=cloud_chunks if execution_mode == "cloud" else selected_chunks,
+                    read_full_chunks=read_full_chunks,
+                    feedback=None,
+                    call_fn=call_primary_model,
+                    use_cloud=(execution_mode == "cloud"),
+                )
 
             if payload_obj is None:
                 # Primary bounded repair first
@@ -1586,11 +1888,335 @@ class LocalStudyAgent:
                 failure_reason = "结果未通过校验（有界修复后仍存在问题）：" + "；".join(validation.issues)
                 return finalize("failed", "failed")
 
+            # 7.5 PR4 CITATION-SUPPORT CHECK (check_support) + BOUNDED RECOVERY + ROUTER V2 T4 ESCALATION
+            if (
+                support_check_active
+                and (not insufficient_evidence)
+                and len(validation.valid_citations) > 0
+                and len(steps) < task_budget.max_steps
+                and counters["model_calls"] < task_budget.max_model_calls
+            ):
+                def _run_support_step(
+                    ans_txt: str,
+                    so_dict: dict[str, Any] | None,
+                    valid_cids: list[str],
+                    *,
+                    max_claims_cap: int | None = None,
+                    post_cloud: bool = False,
+                ) -> SupportCheckReport | None:
+                    # Leave at least 1 model call of headroom for repair/cloud escalation when possible
+                    if self.config.support_check.mode == "single":
+                        rem_calls = max(1, task_budget.max_model_calls - counters["model_calls"] - 1)
+                        eff_cap = min(
+                            max_claims_cap or self.config.support_check.max_claims_per_task,
+                            rem_calls,
+                        )
+                    else:
+                        eff_cap = max_claims_cap or self.config.support_check.max_claims_per_task
+                    claim_specs = extract_key_claims(
+                        task_type=reqs["task_type"],
+                        answer=ans_txt,
+                        structured_output=so_dict,
+                        valid_citations=valid_cids,
+                        max_claims=eff_cap,
+                    )
+                    if not claim_specs:
+                        return SupportCheckReport(passed=True, checked_claims=0)
+                    transition("checking_support")
+                    prev_sg = support_stage_group_box[0]
+                    support_stage_group_box[0] = "checking_support_cloud" if post_cloud else "checking_support"
+                    try:
+                        res, _st = execute_tool_step(
+                            "check_support",
+                            {"claims": claim_specs},
+                            allow_retry=False,
+                        )
+                    finally:
+                        support_stage_group_box[0] = prev_sg
+                    if res.ok and "report" in res.data:
+                        return res.data["report"]
+                    return None
+
+                support_report = _run_support_step(answer_text, structured_dict, validation.valid_citations)
+
+                # Bounded local support recovery (1 attempt) if unsupported claims detected
+                if (
+                    support_report is not None
+                    and (not support_report.passed)
+                    and execution_mode != "cloud"
+                    and (not escalated_via_low_retrieval)
+                    and self.config.agent.enable_repair
+                    and counters["model_calls"] < task_budget.max_model_calls - 1
+                ):
+                    check_cancelled()
+                    transition("repairing")
+                    counters["repair_count"] += 1
+
+                    # Optional targeted local search rewrite if we have generous step headroom
+                    if (
+                        len(steps) <= task_budget.max_steps - 4
+                        and search_rounds < max_rounds
+                        and counters["model_calls"] < task_budget.max_model_calls - 2
+                    ):
+                        unsup_hint = "；".join(support_report.unsupported_reasons[:2])
+                        sup_query = self._rewrite_query(
+                            query=query,
+                            executed_queries=executed_queries,
+                            context_hint=f"以下断言未被当前引用原文支持，请改写检索词以补查原文依据：{unsup_hint}",
+                            call_fn=call_local_model,
+                        )
+                        if sup_query and sup_query not in executed_queries:
+                            transition("executing_tools")
+                            s_res, _st = execute_tool_step(
+                                "search_documents",
+                                {
+                                    "query": sup_query,
+                                    "doc_ids": scoped_doc_ids or None,
+                                    "top_k": self.config.agent.default_top_k,
+                                },
+                            )
+                            search_rounds += 1
+                            executed_queries.append(sup_query)
+                            if s_res.ok:
+                                new_hits = s_res.data.get("retrieved_chunks", [])
+                                added_ids: list[str] = []
+                                for rc in new_hits:
+                                    prev = evidence_pool.get(rc.chunk.chunk_id)
+                                    if prev is None or rc.score > prev.score:
+                                        evidence_pool[rc.chunk.chunk_id] = rc
+                                    if rc.chunk.chunk_id not in read_full_chunks:
+                                        read_full_chunks[rc.chunk.chunk_id] = rc.chunk.text
+                                        added_ids.append(rc.chunk.chunk_id)
+                                if added_ids:
+                                    query_top_ids = added_ids[:2] + query_top_ids
+                                    selected_chunks = _select_balanced_chunks(
+                                        evidence_pool,
+                                        max_chunks=self.config.agent.max_context_chunks,
+                                        preferred_chunk_ids=added_ids[:2],
+                                        query_order_top_ids=query_top_ids,
+                                        prefer_multi_doc=(
+                                            reqs["task_type"]
+                                            in {"cross_doc_compare", "constrained_plan", "review_outline"}
+                                            or reqs["min_sources"] > 1
+                                        ),
+                                    )
+                                    available_chunk_ids = [rc.chunk.chunk_id for rc in selected_chunks]
+                                    chunk_doc_map = {
+                                        rc.chunk.chunk_id: rc.chunk.doc_id for rc in selected_chunks
+                                    }
+                                    cloud_chunks = selected_chunks[
+                                        : self.config.cloud_model.max_context_chunks_to_cloud
+                                    ]
+                            transition("repairing")
+
+                    sup_feedback = (
+                        "引用支持性校验（check_support）发现以下断言未被对应引用原文实质支持：\n- "
+                        + "\n- ".join(support_report.unsupported_reasons)
+                        + "\n请严格删去原文未提及的扩写、修正任何与原文不符的事实或公式，并确保每条结论只引用真正包含该事实的 chunk_id，"
+                        + f"可用 chunk_id 列表：{available_chunk_ids}。"
+                    )
+                    rep_obj, rep_ev, _rep_err = self._generate_with_schema(
+                        query=query,
+                        reqs=reqs,
+                        selected_chunks=selected_chunks,
+                        read_full_chunks=read_full_chunks,
+                        feedback=sup_feedback,
+                        call_fn=call_local_model,
+                        use_cloud=False,
+                    )
+                    if rep_obj is not None:
+                        rep_trunc = bool(rep_ev and rep_ev.done_reason == "length")
+                        rep_ans, rep_cites, rep_insuff, rep_miss = render_payload_to_markdown(
+                            reqs["task_type"], rep_obj
+                        )
+                        rep_struct = rep_obj.model_dump()
+                        # Check programmatic validity deterministically before spending a check_support step
+                        rep_val = validate_agent_output(
+                            ValidateResultArgs(
+                                answer=rep_ans,
+                                cited_chunk_ids=rep_cites,
+                                available_chunk_ids=available_chunk_ids,
+                                chunk_doc_map=chunk_doc_map,
+                                insufficient_evidence=rep_insuff,
+                                truncated=rep_trunc,
+                                task_type=reqs["task_type"],
+                                require_citations=reqs["require_citations"],
+                                expected_count=reqs["expected_count"],
+                                expected_days=reqs["expected_days"],
+                                min_sources=reqs["min_sources"],
+                                structured_output=rep_struct,
+                            )
+                        )
+                        if rep_val.passed:
+                            answer_text = rep_ans
+                            structured_dict = rep_struct
+                            validation = rep_val
+                            insufficient_evidence = rep_insuff
+                            missing_info = rep_miss
+                            truncated = rep_trunc
+                            if (
+                                (not rep_insuff)
+                                and len(rep_val.valid_citations) > 0
+                                and len(steps) < task_budget.max_steps - 1
+                                and counters["model_calls"] < task_budget.max_model_calls - 1
+                            ):
+                                re_sup = _run_support_step(
+                                    answer_text, structured_dict, validation.valid_citations
+                                )
+                                if re_sup is not None:
+                                    support_report = re_sup
+
+                # Router v2 Trigger 4 (v2_T4_support_unsupported) in hybrid mode
+                if (
+                    support_report is not None
+                    and (not support_report.passed)
+                    and execution_mode == "hybrid"
+                    and self.router.version == "v2"
+                    and not insufficient_evidence
+                ):
+                    cloud_valid_ids = [rc.chunk.chunk_id for rc in cloud_chunks]
+                    t4_feedback = (
+                        "本地模型及其修复后的结果经引用支持性校验（check_support）仍存在未被引用原文实质支持的断言：\n- "
+                        + "\n- ".join(support_report.unsupported_reasons)
+                        + "\n请严格只依据下方已读取课程片段重新生成完整合法 JSON：严禁借助外部记忆补写片段未提及的内容、"
+                        + "严禁错误归因文档或扭曲原文公式；只要片段包含核心主题依据，请忠实基于已有片段完成作答并将 insufficient_evidence 设为 false"
+                        + "（个别未提及的子细节可在 missing_info 中简要注明，无需全盘拒答），且所有 cited_chunk_ids 必须严格取自："
+                        + f"{cloud_valid_ids}"
+                    )
+                    cloud_obj, cloud_ev, t4_err = self._escalate_generation_to_cloud(
+                        trigger_code=TRIGGER_V2_SUPPORT_UNSUPPORTED,
+                        stage="checking_support",
+                        detail="；".join(support_report.unsupported_reasons[:3]),
+                        feedback=t4_feedback,
+                        query=query,
+                        reqs=reqs,
+                        cloud_chunks=cloud_chunks,
+                        read_full_chunks=read_full_chunks,
+                        task_id=task.task_id,
+                        task_ledger=task_ledger,
+                        call_cloud_model=call_cloud_model,
+                        record_event=record_event,
+                        escalations=escalations,
+                        transition=transition,
+                    )
+                    if cloud_obj is not None:
+                        c_trunc = bool(cloud_ev and cloud_ev.done_reason == "length")
+                        c_ans, c_cites, c_insuff, c_miss = render_payload_to_markdown(
+                            reqs["task_type"], cloud_obj
+                        )
+                        c_struct = cloud_obj.model_dump()
+                        # Cloud output MUST ALWAYS be validated; reserve 1 step for export_markdown within max_steps
+                        reserve_export = 1 if should_export else 0
+                        transition("validating_result")
+                        if len(steps) < task_budget.max_steps - reserve_export:
+                            c_val = self._run_validation(
+                                execute_tool_step=execute_tool_step,
+                                answer_text=c_ans,
+                                raw_cites=c_cites,
+                                available_chunk_ids=available_chunk_ids,
+                                chunk_doc_map=chunk_doc_map,
+                                insufficient_evidence=c_insuff,
+                                truncated=c_trunc,
+                                reqs=reqs,
+                                structured_dict=c_struct,
+                            )
+                        else:
+                            c_val = validate_agent_output(
+                                ValidateResultArgs(
+                                    answer=c_ans,
+                                    cited_chunk_ids=c_cites,
+                                    available_chunk_ids=available_chunk_ids,
+                                    chunk_doc_map=chunk_doc_map,
+                                    insufficient_evidence=c_insuff,
+                                    truncated=c_trunc,
+                                    task_type=reqs["task_type"],
+                                    require_citations=reqs["require_citations"],
+                                    expected_count=reqs["expected_count"],
+                                    expected_days=reqs["expected_days"],
+                                    min_sources=reqs["min_sources"],
+                                    structured_output=c_struct,
+                                )
+                            )
+                        if escalations:
+                            escalations[-1].succeeded = bool(c_val.passed)
+                            if not c_val.passed:
+                                escalations[-1].error = "云端输出未通过 validate_result：" + "；".join(
+                                    c_val.issues
+                                )
+                        if c_val.passed:
+                            answer_text = c_ans
+                            structured_dict = c_struct
+                            validation = c_val
+                            insufficient_evidence = c_insuff
+                            missing_info = c_miss
+                            truncated = c_trunc
+                            # Re-verify support on cloud output (explicit tool step if headroom allows, else direct checker so support_report never stays stale)
+                            if (
+                                (not c_insuff)
+                                and len(c_val.valid_citations) > 0
+                                and counters["model_calls"] < task_budget.max_model_calls
+                            ):
+                                if len(steps) < task_budget.max_steps - reserve_export:
+                                    c_sup = _run_support_step(
+                                        answer_text,
+                                        structured_dict,
+                                        validation.valid_citations,
+                                        post_cloud=True,
+                                    )
+                                else:
+                                    rem_calls = max(1, task_budget.max_model_calls - counters["model_calls"])
+                                    eff_cap = (
+                                        min(self.config.support_check.max_claims_per_task, rem_calls)
+                                        if self.config.support_check.mode == "single"
+                                        else self.config.support_check.max_claims_per_task
+                                    )
+                                    c_specs_raw = extract_key_claims(
+                                        task_type=reqs["task_type"],
+                                        answer=answer_text,
+                                        structured_output=structured_dict,
+                                        valid_citations=validation.valid_citations,
+                                        max_claims=eff_cap,
+                                    )
+                                    if c_specs_raw:
+                                        transition("checking_support")
+                                        all_c = list({cid for sp in c_specs_raw for cid in sp["chunk_ids"]})
+                                        ch_by_id = {c.chunk_id: c for c in self.retriever.read_chunks(all_c)}
+                                        resolved_c = [
+                                            (
+                                                sp["claim"],
+                                                list(sp["chunk_ids"]),
+                                                [ch_by_id[cid] for cid in sp["chunk_ids"] if cid in ch_by_id],
+                                            )
+                                            for sp in c_specs_raw
+                                        ]
+                                        prev_sg = support_stage_group_box[0]
+                                        support_stage_group_box[0] = "checking_support_cloud"
+                                        try:
+                                            c_sup, _evs = support_eval_hook(resolved_c, task.task_id)
+                                        finally:
+                                            support_stage_group_box[0] = prev_sg
+                                    else:
+                                        c_sup = SupportCheckReport(passed=True, checked_claims=0)
+                                if c_sup is not None:
+                                    support_report = c_sup
+                                    if escalations:
+                                        escalations[-1].succeeded = bool(c_val.passed and c_sup.passed)
+                        else:
+                            failure_reason = (
+                                "云端升级输出未通过校验：" + "；".join(c_val.issues)
+                            )
+                            return finalize("failed", "failed")
+                    elif escalations and escalations[-1].escalated:
+                        # Cloud call was actually attempted and failed (timeout/API/parse error)
+                        failure_reason = t4_err or "引用不支持触发云端升级后调用失败"
+                        return finalize("failed", "failed")
+                    # Else: denied by budget/switch -> keep validated local answer transparently with support_report.passed=False
+
             final_status = "insufficient_evidence" if insufficient_evidence else "completed"
             final_state: AgentState = "insufficient_evidence" if insufficient_evidence else "completed"
 
             # 8. SAFE MARKDOWN EXPORT
-            if should_export:
+            if should_export and len(steps) < task_budget.max_steps:
                 ev_list = build_evidence_list(validation.valid_citations)
                 export_artifact, export_err = self._run_export(
                     execute_tool_step=execute_tool_step,
@@ -1613,6 +2239,7 @@ class LocalStudyAgent:
                     cost_cny=task_ledger.spent_cny,
                     cost_unknown=task_ledger.cost_unknown if task_ledger.calls_used > 0 else False,
                     escalation_summary=build_escalation_summary(),
+                    support_summary=build_support_summary(),
                     export_filename=export_filename,
                 )
                 if export_err:
@@ -1694,11 +2321,7 @@ class LocalStudyAgent:
             docs = [d for d in docs if d.doc_id in set(scoped_doc_ids)]
         doc_catalog = "\n".join(f"- {d.doc_id}: {d.title}" for d in docs[:30]) or "(资料库为空)"
 
-        sys_prompt = (
-            "你是课程资料学习助手的任务规划器。请严格输出紧凑的 JSON 计划。"
-            "只能使用允许工具列表中的工具名，steps 控制在 3-5 步，每步 action 不超过 18 字；"
-            "search_queries 给出 1-3 个简短精准检索词（多主题或跨天任务拆分为 2-3 个），不要输出多余解释。"
-        )
+        sys_prompt = PLAN_SYSTEM_PROMPT
         base_prompt = (
             f"用户任务：{query}\n"
             f"允许工具：{list(TOOL_ALLOWLIST)}\n"
@@ -1779,7 +2402,7 @@ class LocalStudyAgent:
                 record_event(
                     RunEvent(
                         task_id=task_id,
-                        stage="router_v1_denied",
+                        stage=f"router_{self.router.version}_denied",
                         model_id="",
                         escalation_reason=last_trigger,
                         error=decision.reason,
@@ -1794,7 +2417,7 @@ class LocalStudyAgent:
             record_event(
                 RunEvent(
                     task_id=task_id,
-                    stage="router_v1_escalate",
+                    stage=f"router_{self.router.version}_escalate",
                     model_id=self.cloud_model.model_id if self.cloud_model else "",
                     escalation_reason=last_trigger,
                     metadata={"stage": "planning", "reason": decision.reason, "uploaded_chunk_ids": []},
@@ -1890,7 +2513,7 @@ class LocalStudyAgent:
             record_event(
                 RunEvent(
                     task_id=task_id,
-                    stage="router_v1_denied",
+                    stage=f"router_{self.router.version}_denied",
                     model_id="",
                     escalation_reason=trigger_code,
                     error=decision.reason,
@@ -1903,7 +2526,7 @@ class LocalStudyAgent:
         record_event(
             RunEvent(
                 task_id=task_id,
-                stage="router_v1_escalate",
+                stage=f"router_{self.router.version}_escalate",
                 model_id=self.cloud_model.model_id if self.cloud_model else "",
                 escalation_reason=trigger_code,
                 metadata={
@@ -1992,14 +2615,7 @@ class LocalStudyAgent:
                 f"[{idx}] chunk_id={c.chunk_id} | 文档={c.doc_title} | 位置={c.location} | 相似度={rc.score:.3f}\n"
                 f"    摘要：{snippet}"
             )
-        sys_prompt = (
-            "你是课程资料学习助手的证据审查器。请根据已检索片段摘要判断下一步动作，严格输出 JSON。"
-            "规则：\n"
-            "1. 只有当全部检索片段与用户问题的核心主题完全无关，或问题询问课程资料不可能包含的外部/私有/虚构信息（如具体教室座次、薪资、天气、虚构论文数据、奖学金名额）时，才输出 insufficient_evidence。\n"
-            "2. 复习计划、练习题、复习提纲与跨文档比较属于基于讲义知识点自主归纳组织的任务：只要片段包含对应技术主题的知识内容（即使原文没有现成日程表或题目），必须输出 generate，切勿误判为 insufficient_evidence。\n"
-            "3. 若资料主题相关但明显遗漏了用户要求的某一关键概念、某一份讲义或某一天的复习主题，且允许补充检索，输出 search_more 并给出精准的 next_query。\n"
-            "4. 若已有片段已覆盖回答所需主题知识，直接输出 generate。"
-        )
+        sys_prompt = EVIDENCE_CHECK_SYSTEM_PROMPT
         prompt = (
             f"用户任务：{query}\n"
             f"任务类型：{reqs['task_type']} | 最少来源数：{reqs['min_sources']}\n"
@@ -2113,10 +2729,7 @@ class LocalStudyAgent:
         if feedback:
             prompt = f"{prompt}\n\n【修复反馈】\n{feedback}"
 
-        sys_prompt = (
-            "你是严谨的中文课程资料学习智能体。请完全基于已读取证据生成结构化中文成果，"
-            "严格遵守 JSON Schema 与所有数量、来源引用约束，表述精炼以防长度截断，不输出任何思考过程。"
-        )
+        sys_prompt = GENERATION_SYSTEM_PROMPT
         upload_meta = {
             "uploaded_chunk_ids": list(valid_ids),
             "uploaded_doc_ids": sorted(doc_ids),
@@ -2197,6 +2810,35 @@ class LocalStudyAgent:
             return res.data["report"]
         return ValidationReport(passed=False, issues=[res.error or "validate_result 工具调用失败"])
 
+    def _rewrite_query(
+        self,
+        *,
+        query: str,
+        executed_queries: list[str],
+        context_hint: str,
+        call_fn: Callable[..., tuple[Any, RunEvent]],
+    ) -> str:
+        prompt = (
+            f"原始用户任务：{query}\n"
+            f"已执行过的检索词：{executed_queries}\n"
+            f"改写原因：{context_hint}\n"
+            "请输出一个与已执行检索词不同的、更精准的中文/中英混合检索查询 QueryRewritePayload JSON。"
+        )
+        try:
+            rewritten, _ev = call_fn(
+                prompt,
+                schema_model=QueryRewritePayload,
+                system_prompt=QUERY_REWRITE_SYSTEM_PROMPT,
+                stage="agent_query_rewrite",
+                num_predict=160,
+                stage_group="query_rewrite",
+            )
+            return rewritten.rewritten_query.strip()
+        except (_TaskCancelledError, _BudgetExhaustedError, CloudModelError):
+            raise
+        except Exception:
+            return ""
+
     def _run_export(
         self,
         *,
@@ -2220,7 +2862,8 @@ class LocalStudyAgent:
         cost_cny: float,
         cost_unknown: bool,
         escalation_summary: str,
-        export_filename: str | None,
+        support_summary: str = "",
+        export_filename: str | None = None,
     ) -> tuple[ExportArtifact | None, str | None]:
         transition("exporting")
         md_content = build_export_markdown(
@@ -2242,7 +2885,9 @@ class LocalStudyAgent:
             cost_cny=cost_cny,
             cost_unknown=cost_unknown,
             price_date=self.config.cloud_model.pricing.price_date,
+            router_version=self.router.version,
             escalation_summary=escalation_summary,
+            support_summary=support_summary,
         )
         args: dict[str, Any] = {"task_id": task_id, "content": md_content}
         if export_filename is not None:

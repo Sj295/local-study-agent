@@ -1,0 +1,65 @@
+{
+  "freeze_version": "v0.4-pr5-frozen",
+  "frozen_at_stage": "PR4",
+  "frozen_date": "2026-12-14",
+  "frozen_config_sha256": "292b182f19715a4a5d267e645f4633170043a81ce8963c5345ffff4309f42049",
+  "prompt_templates_sha256": "e5c4c79de1c0b2578ea5d7dee0fbea77ddffa9aa049b694bdc9649314ef36900",
+  "prompt_template_hashes": {
+    "batch_support_check_system_prompt": "863decd68c85a2bcef53b351973e9ce5b7d7651074b99d4d03fec7273111274d",
+    "evidence_check_system_prompt": "484b9df7a4a04c53bb5ad4a9223e5e9b93e42e5b8c7a8bfbb92dd4d1bdf46894",
+    "generation_system_prompt": "d09b3714ee922940d534466a1e7ab9b3f4a1ced2861b075c86a2c0d99275240e",
+    "plan_system_prompt": "1e87aac9e86eb0ddd05fe48a38f997a59f990f4f20be11f92a8ab3b205c5f063",
+    "query_rewrite_system_prompt": "2a08379f60a2bfe487ff7543d4a09cb0507682d9f645014a40158d98d7e5b478",
+    "support_check_system_prompt": "3ec76e5bd8ace90baedffbfe516b4d699108d88311d2fd7778a4522ed3dc7cc5",
+    "support_check_user_template": "504b5f4b810623e7331d7e8f539506811cd65ddd950c2a00e779ec6612732cae"
+  },
+  "tool_allowlist": [
+    "search_documents",
+    "read_chunks",
+    "validate_result",
+    "check_support",
+    "export_markdown"
+  ],
+  "file_hashes": {
+    "configs/frozen_pr5.yaml": "ed6e529d787374a858da84b24b16c464bd3c90944ed5b4757a87f07a92b4aedb",
+    "configs/default.yaml": "98f281cf341d9a925f227019445c2fd026b0057b68a065cfebb181fdb70d9765",
+    "configs/eval.yaml": "8fada2d615a2cb222c96c0d4738113bd4022b28f58ff9524fd19cde3426cb164",
+    "src/local_study_agent/agent/rag.py": "f8d998743f0e790e24cfe96eb2ba6186bd9ff557a4d6839306a7e4e090ba5d1a"
+  },
+  "dataset_hashes": {
+    "data/manifests/corpus_manifest.json": "89df951b8010c5e347a251d475f4bf0f5671828f38b9d184907e10dffb74329b",
+    "benchmarks/dev_tasks_30.json": "177e7f8a587b3f3056ebe7c80b516484b2b31c452e1398e4ec0e5442b9faef3c",
+    "benchmarks/support_eval_dev_100.json": "78efb43fb80382b6c84083e9313b047abfb7f337974123f95e64d5e59ef40b1f",
+    "benchmarks/test_tasks_60.json": "9b7ce7385eb8ca51e2f3104f25ecd97acccb13fe9f5ad5b6a325126140832f03"
+  },
+  "key_parameters": {
+    "local_model": "qwen3:8b",
+    "local_model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "cloud_model_id": "deepseek-v4.1-flash-1017",
+    "cloud_price_date": "2026-12-08",
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "chunk_size_chars": 450,
+    "chunk_overlap_chars": 60,
+    "top_k": 5,
+    "min_score_threshold": 0.35,
+    "bm25_hybrid_enabled": false,
+    "support_check_mode": "single",
+    "support_max_claims_per_task": 3,
+    "router_v2_low_retrieval_threshold": 0.65,
+    "max_steps": 8,
+    "max_retries_per_step": 1,
+    "max_model_calls": 12,
+    "hybrid_max_cloud_calls_per_task": 2,
+    "max_task_budget_cny": 0.5,
+    "max_experiment_budget_cny": 50.0
+  },
+  "prompt_templates": {
+    "plan_system_prompt": "你是课程资料学习助手的任务规划器。请严格输出紧凑的 JSON 计划。只能使用允许工具列表中的工具名，steps 控制在 3-5 步，每步 action 不超过 18 字；search_queries 给出 1-3 个简短精准检索词（多主题或跨天任务拆分为 2-3 个），不要输出多余解释。",
+    "evidence_check_system_prompt": "你是课程资料学习助手的证据审查器。请根据已检索片段摘要判断下一步动作，严格输出 JSON。规则：\n1. 只有当全部检索片段与用户问题的核心主题完全无关，或问题询问课程资料不可能包含的外部/私有/虚构信息（如具体教室座次、薪资、天气、虚构论文数据、奖学金名额）时，才输出 insufficient_evidence。\n2. 复习计划、练习题、复习提纲与跨文档比较属于基于讲义知识点自主归纳组织的任务：只要片段包含对应技术主题的知识内容（即使原文没有现成日程表或题目），必须输出 generate，切勿误判为 insufficient_evidence。\n3. 若资料主题相关但明显遗漏了用户要求的某一关键概念、某一份讲义或某一天的复习主题，且允许补充检索，输出 search_more 并给出精准的 next_query。\n4. 若已有片段已覆盖回答所需主题知识，直接输出 generate。",
+    "generation_system_prompt": "你是严谨的中文课程资料学习智能体。请完全基于已读取证据生成结构化中文成果，严格遵守 JSON Schema 与所有数量、来源引用约束，不得编造引用分块中未提及的细节或扭曲公式，表述精炼以防长度截断，不输出任何思考过程。",
+    "query_rewrite_system_prompt": "你是课程资料检索查询改写器。当首轮检索置信度偏低或部分断言缺少原文依据时，请提取任务中最核心的技术术语（中英文关键词结合，12-30字），输出一个更精准的新检索查询 JSON，避免与已执行查询重复。",
+    "support_check_system_prompt": "你是严谨的学术引用支持性核验器（Citation Entailment Judge）。请仅依据下方提供的引用分块原文，判断给定“断言”是否被原文实质支持，严格输出 JSON，不要借助你的外部常识补全原文中缺失的内容。\n判定标准：\n1. supported：断言中的核心事实、定义、机制、公式与文档归因，都能在引用原文中找到明确依据或直接同义转述，无无据扩写、无归因错误、无事实矛盾。\n2. unsupported：只要出现以下任一情况即判为 unsupported：\n   (a) 断言包含原文完全未提及的关键概念、对比结论、适用场景或具体案例；\n   (b) 断言与原文事实/方向/公式相矛盾（例如将增加显存说成降低显存、公式丢失除号/指数变成错误算式）；\n   (c) 断言将某一讲义的内容错误归因于另一不相关的引用分块；\n   (d) 引用原文仅为标题、残句、函数签名或未给出答案的思考题，无法支撑断言所给出的解释或结论。\n3. uncertain：断言主干在原文中有明确部分依据，但夹带少量轻微概括或仅能从原文间接推断，尚不足以完全确认也不构成明显矛盾或无中生有。\n要求：reason 不超过 35 字，简明指出依据或缺失点；若 supported，evidence_quote 摘录原文一句关键短语，否则留空。",
+    "support_check_user_template": "待核验断言：\n{claim}\n\n断言引用的分块原文：\n{evidence_text}\n\n请严格只基于上述原文输出 SupportJudgePayload JSON（verdict 只能为 supported / unsupported / uncertain）。",
+    "batch_support_check_system_prompt": "你是严谨的学术引用支持性批量核验器（Citation Entailment Judge）。对每一条“断言及其引用原文”，严格只基于提供的原文判定 supported / unsupported / uncertain，绝不用外部记忆脑补。\n- supported：断言全部核心事实、公式与归因均被对应引用原文直接支撑；\n- unsupported：原文未提及关键概念/案例/对比结论、与原文事实/公式矛盾、归因错位，或原文仅为残句/函数签名/未解答习题；\n- uncertain：主干有部分依据但含轻微推断或原文表述不够直接。\n严格按 claim_index 顺序输出 BatchSupportJudgePayload JSON，每条 reason 不超过 30 字。"
+  }
+}

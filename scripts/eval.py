@@ -1,4 +1,4 @@
-"""CLI: run dev-set evaluations for Group A/B/C/D, A/B & A/B/C/D comparisons, fault recovery, and PR3 escalation verification."""
+"""CLI: run dev-set evaluations for Group A/B/C/D, PR3 escalation, and PR4 support checker / Router v1 vs v2."""
 
 from __future__ import annotations
 
@@ -16,6 +16,12 @@ from local_study_agent.evaluation.agent_eval import (
     run_group_c_evaluation,
     run_group_d_evaluation,
 )
+from local_study_agent.evaluation.pr4_eval import (
+    build_pr4_v1_v2_comparison,
+    run_pr4_dev_comparison,
+    run_router_v2_verification,
+    run_support_checker_benchmark,
+)
 from local_study_agent.evaluation.rag_eval import run_dev_evaluation
 
 
@@ -26,9 +32,33 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=Path("configs/eval.yaml"), help="Evaluation YAML config.")
     parser.add_argument(
         "--group",
-        choices=["a", "b", "c", "d", "ab", "cd", "compare-only", "abcd-compare", "fault", "escalation"],
+        choices=[
+            "a",
+            "b",
+            "c",
+            "d",
+            "ab",
+            "cd",
+            "compare-only",
+            "abcd-compare",
+            "fault",
+            "escalation",
+            "support-eval",
+            "router-v2-verify",
+            "pr4-b",
+            "pr4-cv1",
+            "pr4-cv2",
+            "pr4-all",
+            "pr4-compare-only",
+        ],
         default="b",
         help="Evaluation target to run.",
+    )
+    parser.add_argument(
+        "--support-mode",
+        choices=["single", "batch"],
+        default="single",
+        help="Checker mode for support-eval (single or batch).",
     )
     parser.add_argument(
         "--retrieval-only",
@@ -199,6 +229,92 @@ def main() -> None:
         print(
             f"\nPR3 Escalation Verification: {esc_report['passed_cases']}/{esc_report['total_cases']} passed "
             f"(cost=¥{esc_report['total_cost_cny']:.6f}, saved to {esc_path})"
+        )
+
+    if args.group == "support-eval":
+        sup_bench = (
+            project_root / eval_cfg.get("support_benchmark_path", "benchmarks/support_eval_dev_100.json")
+        ).resolve()
+        sup_out = (
+            project_root
+            / (
+                eval_cfg.get("support_eval_path", "reports/pr4_support_checker_eval.json")
+                if args.support_mode == "single"
+                else "reports/pr4_support_checker_eval_batch.json"
+            )
+        ).resolve()
+        res = run_support_checker_benchmark(
+            bench_path=sup_bench,
+            output_path=sup_out,
+            project_root=project_root,
+            config_path=eval_cfg.get("base_config", "configs/default.yaml"),
+            mode=args.support_mode,
+            max_pairs=args.max_tasks,
+        )
+        m = res["metrics"]
+        print(
+            f"\nPR4 Support Checker Eval ({args.support_mode}, n={m['total_pairs']}): "
+            f"Unsupported P={m['precision']:.4f} R={m['recall']:.4f} F1={m['f1']:.4f} | "
+            f"3-class Acc={m['exact_3class_accuracy']:.4f} | "
+            f"SupFalseAlarm={m['supported_false_alarm_rate']:.4f} | "
+            f"MedianLat={res['latency_per_pair']['median_ms']}ms (saved to {sup_out})"
+        )
+
+    if args.group == "router-v2-verify":
+        rv2_out = (
+            project_root
+            / eval_cfg.get("router_v2_verification_path", "reports/pr4_router_v2_verification.json")
+        ).resolve()
+        rv2_rep = run_router_v2_verification(
+            project_root=project_root,
+            output_path=rv2_out,
+            config_path=eval_cfg.get("base_config", "configs/default.yaml"),
+        )
+        print(
+            f"\nPR4 Router v2 Verification: {rv2_rep['passed_cases']}/{rv2_rep['total_cases']} passed "
+            f"(cost=¥{rv2_rep['total_cost_cny']:.6f}, saved to {rv2_out})"
+        )
+
+    if args.group in {"pr4-b", "pr4-cv1", "pr4-cv2", "pr4-all"}:
+        gmap = {
+            "pr4-b": ("b",),
+            "pr4-cv1": ("c_v1",),
+            "pr4-cv2": ("c_v2",),
+            "pr4-all": ("b", "c_v1", "c_v2"),
+        }
+        comp = run_pr4_dev_comparison(
+            eval_cfg_path,
+            project_root=project_root,
+            groups=gmap[args.group],
+            max_tasks_override=args.max_tasks,
+        )
+        if "group_c_v2" in comp:
+            n = comp["compared_tasks"]
+            gb = comp["group_b"]
+            g1 = comp["group_c_v1"]
+            g2 = comp["group_c_v2"]
+            print(
+                f"\nPR4 Dev30 Comparison ({n} tasks): "
+                f"B={gb['strict_constraint_passed']}/{n} | "
+                f"C-v1={g1['strict_constraint_passed']}/{n} (cloud={g1['cloud_calls_total']}, ¥{g1['cost_cny_total']:.6f}) | "
+                f"C-v2={g2['strict_constraint_passed']}/{n} (cloud={g2['cloud_calls_total']}, ¥{g2['cost_cny_total']:.6f})"
+            )
+
+    if args.group == "pr4-compare-only":
+        pr4_cfg = eval_cfg.get("pr4_dev_comparison", {})
+        comp = build_pr4_v1_v2_comparison(
+            bench_path=bench_path,
+            group_b_path=(project_root / pr4_cfg.get("output_group_b", "reports/eval_dev_pr4_group_b.json")).resolve(),
+            group_c_v1_path=(project_root / pr4_cfg.get("output_group_c_v1", "reports/eval_dev_pr4_group_c_v1.json")).resolve(),
+            group_c_v2_path=(project_root / pr4_cfg.get("output_group_c_v2", "reports/eval_dev_pr4_group_c_v2.json")).resolve(),
+            output_path=(project_root / pr4_cfg.get("output_comparison", "reports/eval_dev_pr4_v1_v2_comparison.json")).resolve(),
+        )
+        n = comp["compared_tasks"]
+        print(
+            f"\nPR4 Recomputed Comparison ({n} tasks): "
+            f"B={comp['group_b']['strict_constraint_passed']}/{n} | "
+            f"C-v1={comp['group_c_v1']['strict_constraint_passed']}/{n} | "
+            f"C-v2={comp['group_c_v2']['strict_constraint_passed']}/{n}"
         )
 
 

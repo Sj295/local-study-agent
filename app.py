@@ -1,4 +1,4 @@
-"""Streamlit UI for LocalStudyAgent (PR3 / v0.3: Library, Local/Hybrid/Cloud Workbench with Router v1 & Budget Scope, Logs)."""
+"""Streamlit UI for LocalStudyAgent (PR4 / v0.4: Library, Local/Hybrid/Cloud Workbench with check_support & Router v1/v2, Logs)."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from local_study_agent.agent.budget import ExperimentBudgetLedger
 from local_study_agent.agent.rag import PlainRAGPipeline
 from local_study_agent.agent.state_machine import LocalStudyAgent
 from local_study_agent.config import AppConfig, load_config, resolve_cloud_api_key
+from local_study_agent.freeze import verify_frozen_manifest
 from local_study_agent.ingest.pipeline import IngestionPipeline
 from local_study_agent.models.cloud import CloudOpenAIAdapter
 from local_study_agent.models.ollama import OllamaAdapter
@@ -41,8 +42,9 @@ STATE_LABELS: dict[str, str] = {
     "checking_evidence": "检查证据",
     "generating": "生成结构化结果",
     "validating_result": "校验结果",
+    "checking_support": "引用支持性校验 (check_support)",
     "repairing": "本地有界修复/重试",
-    "escalating": "路由 v1 云端升级",
+    "escalating": "路由云端升级 (v1/v2)",
     "exporting": "导出 Markdown",
     "completed": "已完成",
     "insufficient_evidence": "资料不足/拒答",
@@ -52,7 +54,7 @@ STATE_LABELS: dict[str, str] = {
 
 COMPLETION_SOURCE_LABELS: dict[str, str] = {
     "local_only": "本地独立完成（0 云端调用）",
-    "cloud_escalated": "云端升级完成（路由 v1）",
+    "cloud_escalated": "云端升级完成",
     "cloud_only": "纯云端参照完成",
     "none": "未完成",
 }
@@ -111,9 +113,17 @@ def get_session_experiment_ledger(max_experiment_budget_cny: float) -> Experimen
     return ExperimentBudgetLedger(max_cost_cny=max_experiment_budget_cny)
 
 
-def build_services(cfg: AppConfig, *, enable_cloud_for_run: bool = False):
+def build_services(
+    cfg: AppConfig,
+    *,
+    enable_cloud_for_run: bool = False,
+    router_version: str = "v1",
+    enable_support_check: bool = False,
+):
     run_cfg = cfg.model_copy(deep=True)
     run_cfg.cloud_model.enabled = bool(enable_cloud_for_run)
+    run_cfg.cloud_model.router_version = router_version
+    run_cfg.support_check.enabled = bool(enable_support_check or router_version == "v2")
 
     store = SQLiteStore(run_cfg.resolve_path(run_cfg.paths.db_path))
     embedder = get_cached_embedder(
@@ -315,6 +325,40 @@ def _render_agent_response(resp: AgentResponse) -> None:
         else:
             st.error(f"程序校验未通过：{'; '.join(v.issues)}")
 
+    # PR4 Citation-Support Verification (check_support) summary
+    if resp.support_check is not None:
+        sc = resp.support_check
+        st.subheader(
+            f"引用支持性校验（check_support · 共检 {sc.checked_claims} 条 · "
+            f"本地调用 {resp.support_check_calls} 次 · 耗时 {resp.support_check_latency_ms / 1000.0:.2f} s）"
+        )
+        if sc.passed:
+            st.success(
+                f"支持性校验通过：支持 {sc.supported_count} / 不确定 {sc.uncertain_count} / 不支持 {sc.unsupported_count}。"
+                "（注：自动校验仅作辅助过滤，不替代人工引用支持率评估。）"
+            )
+        else:
+            st.warning(
+                f"支持性校验检出 {sc.unsupported_count} 条不支持断言（支持 {sc.supported_count} / 不确定 {sc.uncertain_count}）。"
+                "（注：自动校验仅作辅助过滤，不替代人工引用支持率评估。）"
+            )
+        if sc.items:
+            st.dataframe(
+                [
+                    {
+                        "判定": item.verdict,
+                        "引用分块": ", ".join(item.chunk_ids),
+                        "断言摘要": item.claim[:120],
+                        "判定理由": item.reason,
+                        "原文摘录": item.evidence_quote[:80] if item.evidence_quote else "",
+                        "耗时(ms)": round(item.latency_ms, 1),
+                    }
+                    for item in sc.items
+                ],
+                use_container_width=True,
+                hide_index=True,
+            )
+
     # Main result
     st.subheader("执行结果")
     if resp.status == "insufficient_evidence":
@@ -363,13 +407,14 @@ def render_agent_workbench(
     agent: LocalStudyAgent,
     *,
     execution_mode: AgentExecutionMode,
+    router_version: str,
     max_cloud_calls: int,
     max_task_budget_cny: float,
     exp_ledger: ExperimentBudgetLedger,
 ) -> None:
     mode_headers = {
         "local": "任务工作台（完全本地 · 对照组 B）",
-        "hybrid": "任务工作台（允许云端辅助 · 路由 v1 · 对照组 C）",
+        "hybrid": f"任务工作台（允许云端辅助 · 路由 {router_version} · 对照组 C）",
         "cloud": "任务工作台（纯云端参照 · 对照组 D）",
     }
     st.header(mode_headers[execution_mode])
@@ -413,18 +458,24 @@ def render_agent_workbench(
             )
         )
 
-    c1, c2, c3 = st.columns(3)
-    enable_export = c1.checkbox("完成后自动导出 Markdown 至 runs/exports/", value=True)
+    c1, c2, c3, c4 = st.columns(4)
+    enable_export = c1.checkbox("自动导出 Markdown", value=True)
     inject_fault = c2.checkbox(
-        "演练工具故障恢复（search 首次超时）",
+        "演练工具故障恢复",
         value=False,
         help="注入 search_documents 首次 transient_timeout，验证有界重试 1 次恢复。",
     )
     inject_local_t3 = c3.checkbox(
-        "演练路由 v1 升级（模拟本地校验失败 T3）",
+        "演练路由 T3（虚假引用）",
         value=False,
         disabled=(execution_mode != "hybrid"),
         help="仅 hybrid 模式可用：模拟本地生成及修复输出虚假引用，复现“本地失败→T3升级→云端校验→完成”。",
+    )
+    inject_local_t4 = c4.checkbox(
+        "演练路由 v2 T4（引用不支持）",
+        value=False,
+        disabled=(execution_mode != "hybrid" or router_version != "v2"),
+        help="仅 hybrid + Router v2 可用：模拟本地 check_support 连续检出 unsupported，复现 T4 语义升级与云端再校验。",
     )
 
     presets = [
@@ -444,7 +495,7 @@ def render_agent_workbench(
     btn_col1, btn_col2 = st.columns([1, 1])
     run_label = {
         "local": "运行本地 Agent 任务（对照组 B）",
-        "hybrid": "运行混合协同任务（对照组 C · 路由 v1）",
+        "hybrid": f"运行混合协同任务（对照组 C · 路由 {router_version}）",
         "cloud": "运行云端参照任务（对照组 D）",
     }[execution_mode]
     start_clicked = btn_col1.button(
@@ -469,11 +520,12 @@ def render_agent_workbench(
             if inject_fault
             else None
         )
-        local_fault_spec = (
-            {"stage": "generating", "fail_times": 2, "error_type": "invalid_citation"}
-            if (inject_local_t3 and execution_mode == "hybrid")
-            else None
-        )
+        if inject_local_t4 and execution_mode == "hybrid" and router_version == "v2":
+            local_fault_spec = {"stage": "checking_support", "fail_times": 6, "error_type": "unsupported_claim"}
+        elif inject_local_t3 and execution_mode == "hybrid":
+            local_fault_spec = {"stage": "generating", "fail_times": 2, "error_type": "invalid_citation"}
+        else:
+            local_fault_spec = None
         run_docs = list(selected_doc_ids) if selected_doc_ids else None
         task_budget = TaskBudget(
             max_steps=cfg.agent.max_steps,
@@ -582,13 +634,13 @@ def render_logs_page(cfg: AppConfig, store: SQLiteStore, exp_ledger: ExperimentB
 
     cloud_events = [e for e in events if e.metadata.get("is_cloud", False) and not e.stage.endswith("budget_denied")]
     total_cloud_cost = sum(e.cost_cny for e in cloud_events)
-    escalation_events = [e for e in events if e.stage == "router_v1_escalate"]
+    escalation_events = [e for e in events if e.stage in {"router_v1_escalate", "router_v2_escalate"}]
 
     col1, col2, col3, col4, col5 = st.columns(5)
     col1.metric("已记录任务数", len(tasks))
     col2.metric("运行事件总数", len(events))
     col3.metric("云端 API 调用次数", len(cloud_events))
-    col4.metric("路由 v1 升级次数", len(escalation_events))
+    col4.metric("路由升级次数 (v1/v2)", len(escalation_events))
     col5.metric("累计记录云端费用", f"¥{total_cloud_cost:.6f}")
 
     exp_sum = exp_ledger.summary()
@@ -667,9 +719,13 @@ def render_logs_page(cfg: AppConfig, store: SQLiteStore, exp_ledger: ExperimentB
             hide_index=True,
         )
 
-    st.subheader("已保存的离线与云端评测报告（PR1 / PR2 / PR3）")
+    st.subheader("已保存的离线与云端评测报告（PR1 – PR4）")
     reports_dir = PROJECT_ROOT / "reports"
     for fname in (
+        "eval_dev_pr4_v1_v2_comparison.json",
+        "pr4_router_v2_verification.json",
+        "pr4_support_checker_eval.json",
+        "pr4_dev_error_analysis.json",
         "eval_dev_abcd_comparison.json",
         "pr3_escalation_verification.json",
         "eval_dev_group_c.json",
@@ -684,7 +740,8 @@ def render_logs_page(cfg: AppConfig, store: SQLiteStore, exp_ledger: ExperimentB
             data = json.loads(fpath.read_text(encoding="utf-8"))
             with st.expander(f"报告文件：{fname}"):
                 summary_obj = (
-                    data.get("group_c_summary")
+                    data.get("metrics")
+                    or data.get("group_c_summary")
                     or data.get("group_d_summary")
                     or data.get("group_b_summary")
                     or data.get("group_a_summary")
@@ -694,7 +751,10 @@ def render_logs_page(cfg: AppConfig, store: SQLiteStore, exp_ledger: ExperimentB
                         for k, v in data.items()
                         if k
                         not in {
+                            "per_task",
                             "per_task_diff",
+                            "predictions",
+                            "results",
                             "group_a_results",
                             "group_b_results",
                             "group_c_results",
@@ -706,11 +766,11 @@ def render_logs_page(cfg: AppConfig, store: SQLiteStore, exp_ledger: ExperimentB
 
 
 def main() -> None:
-    st.set_page_config(page_title="LocalStudyAgent (PR3 / v0.3)", layout="wide")
+    st.set_page_config(page_title="LocalStudyAgent (PR4 / v0.4)", layout="wide")
 
     with st.sidebar:
         st.title("LocalStudyAgent")
-        st.caption("面向课程资料的本地优先学习助手 · v0.3 (PR3)")
+        st.caption("面向课程资料的本地优先学习助手 · v0.4 (PR4)")
 
         profile = st.selectbox(
             "本地模型配置（支持热切换）",
@@ -727,6 +787,8 @@ def main() -> None:
 
         # Explicit collaboration mode switcher — ALWAYS defaults to "local" (offline-first!)
         execution_mode: AgentExecutionMode = "local"
+        router_version = "v1"
+        enable_support_check = False
         max_cloud_calls = 0
         max_task_budget_cny = 0.0
         if engine_mode == "agent":
@@ -736,11 +798,28 @@ def main() -> None:
                 index=0,
                 format_func=lambda m: {
                     "local": "完全本地（local · 对照组 B · 默认）",
-                    "hybrid": "允许云端辅助（hybrid · 对照组 C · 路由 v1）",
+                    "hybrid": "允许云端辅助（hybrid · 对照组 C）",
                     "cloud": "纯云端参照（cloud · 对照组 D）",
                 }[m],
             )
-            if execution_mode == "hybrid":
+            if execution_mode == "local":
+                enable_support_check = st.checkbox(
+                    "开启本地引用支持性校验 (check_support)",
+                    value=False,
+                    help="使用本地 qwen3:8b 逐条核验关键断言是否被引用分块实质支持（会增加本地调用与耗时）。",
+                )
+            elif execution_mode == "hybrid":
+                router_version = st.radio(
+                    "混合路由版本",
+                    options=["v1", "v2"],
+                    index=1,
+                    format_func=lambda rv: (
+                        "路由 v1（结构/工具/校验 T1–T3）"
+                        if rv == "v1"
+                        else "路由 v2（+ check_support T4 & 低置信检索 T5）"
+                    ),
+                )
+                enable_support_check = router_version == "v2"
                 max_cloud_calls = st.slider(
                     "单任务云端调用上限（含重试）",
                     min_value=0,
@@ -773,12 +852,20 @@ def main() -> None:
 
         st.caption(
             f"状态机上限：最多 {cfg.agent.max_steps} 步 · 单步修复 {cfg.agent.max_retries_per_step} 次 · "
-            f"模型总调用 {cfg.agent.max_model_calls} 次"
+            f"模型总调用 {cfg.agent.max_model_calls} 次 · check_support={cfg.support_check.mode}/{cfg.support_check.max_claims_per_task}条"
         )
         st.caption(
             f"云端模型：`{cfg.cloud_model.model_id}` · 价格表 `{cfg.cloud_model.pricing.price_date}` · "
+            f"低置信阈值 `{cfg.router_v2.low_retrieval_score_threshold}` · "
             f"密钥：{'已配置' if resolve_cloud_api_key() else '未配置'}"
         )
+        try:
+            f_ok, _f_mis, f_live = verify_frozen_manifest(PROJECT_ROOT)
+            st.caption(
+                f"PR5 冻结配置：{'✅ 已校验' if f_ok else '⚠️ 已变更'} (`{f_live['frozen_config_sha256'][:12]}…`)"
+            )
+        except Exception:
+            pass
 
         page = st.radio("页面导航", ["资料库", "任务工作台", "实验与调用记录"])
 
@@ -793,7 +880,10 @@ def main() -> None:
 
     enable_cloud_for_run = execution_mode in {"hybrid", "cloud"} and max_cloud_calls > 0 and max_task_budget_cny > 0.0
     store, embedder, index, _retriever, _local_m, _cloud_m, rag, agent, exp_ledger = build_services(
-        cfg, enable_cloud_for_run=enable_cloud_for_run
+        cfg,
+        enable_cloud_for_run=enable_cloud_for_run,
+        router_version=router_version,
+        enable_support_check=enable_support_check,
     )
 
     if page == "资料库":
@@ -805,6 +895,7 @@ def main() -> None:
                 store,
                 agent,
                 execution_mode=execution_mode,
+                router_version=router_version,
                 max_cloud_calls=max_cloud_calls,
                 max_task_budget_cny=max_task_budget_cny,
                 exp_ledger=exp_ledger,

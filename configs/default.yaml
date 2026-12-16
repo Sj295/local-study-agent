@@ -1,4 +1,4 @@
-# LocalStudyAgent default configuration (PR3 / v0.3)
+# LocalStudyAgent default configuration (PR4 / v0.4)
 profile: "default"
 
 paths:
@@ -87,3 +87,22 @@ agent:
   generation_num_predict: 1500
   export_by_default: true
   enable_repair: true
+
+support_check:
+  enabled: false  # Off by default in local/v1 baseline; auto-enabled when router_version == "v2"
+  backend: "local_llm"
+  mode: "single"  # "single" (1 call/claim) or "batch" (1 call for all claims)
+  max_claims_per_task: 3
+  max_chunk_chars_per_claim: 650
+  num_predict: 256
+  treat_uncertain_as_failure: false
+
+router_v2:
+  low_retrieval_score_threshold: 0.65
+  enable_support_trigger: true
+  enable_low_retrieval_trigger: true
+  synthesis_task_types:
+    - "cross_doc_compare"
+    - "review_outline"
+    - "quiz_generation"
+    - "constrained_plan"

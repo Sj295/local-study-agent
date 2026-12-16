@@ -203,6 +203,7 @@ def _record_from_agent_response(
         "query": task["query"],
         "expect_refusal": bool(task.get("expect_refusal", False)),
         "execution_mode": resp.execution_mode,
+        "router_version": resp.router_version,
         "completion_source": resp.completion_source,
         "task_type": resp.task_type,
         "status": resp.status,
@@ -225,6 +226,17 @@ def _record_from_agent_response(
         "truncated": resp.truncated,
         "validation_passed": resp.validation.passed if resp.validation else None,
         "validation_issues": resp.validation.issues if resp.validation else [],
+        "support_check_passed": resp.support_check.passed if resp.support_check else None,
+        "support_checked_claims": resp.support_check.checked_claims if resp.support_check else 0,
+        "support_supported_count": resp.support_check.supported_count if resp.support_check else 0,
+        "support_unsupported_count": resp.support_check.unsupported_count if resp.support_check else 0,
+        "support_uncertain_count": resp.support_check.uncertain_count if resp.support_check else 0,
+        "support_check_items": (
+            [it.model_dump() for it in resp.support_check.items] if resp.support_check else []
+        ),
+        "support_check_calls": resp.support_check_calls,
+        "support_check_latency_ms": round(resp.support_check_latency_ms, 2),
+        "low_retrieval_triggered": resp.low_retrieval_triggered,
         "required_point_coverage": round(point_coverage, 4) if point_coverage is not None else None,
         "program_check_passed": basic_ok,
         "strict_check_passed": strict_ok,
@@ -866,6 +878,13 @@ def _summarize_agent_group(
 
     local_calls_total = sum(int(r.get("local_model_calls") or 0) for r in records)
     cloud_calls_total = sum(int(r.get("cloud_calls") or 0) for r in records)
+    support_calls_total = sum(int(r.get("support_check_calls") or 0) for r in records)
+    support_lat_total = round(sum(float(r.get("support_check_latency_ms") or 0.0) for r in records), 2)
+    support_checked_claims_total = sum(int(r.get("support_checked_claims") or 0) for r in records)
+    support_supported_total = sum(int(r.get("support_supported_count") or 0) for r in records)
+    support_unsupported_total = sum(int(r.get("support_unsupported_count") or 0) for r in records)
+    support_uncertain_total = sum(int(r.get("support_uncertain_count") or 0) for r in records)
+    low_ret_tasks = sum(1 for r in records if r.get("low_retrieval_triggered"))
     cost_total = round(sum(float(r.get("cost_cny") or 0.0) for r in records), 6)
     cost_unknown_count = sum(1 for r in records if r.get("cost_unknown"))
 
@@ -877,6 +896,19 @@ def _summarize_agent_group(
             "router_version": router_version,
             "price_date": price_date,
             "local_model_calls_total": local_calls_total,
+            "support_check_calls_total": support_calls_total,
+            "support_check_latency_total_ms": support_lat_total,
+            "support_check_latency_mean_ms": round(support_lat_total / n, 2),
+            "support_checked_claims_total": support_checked_claims_total,
+            "support_supported_total": support_supported_total,
+            "support_unsupported_total": support_unsupported_total,
+            "support_uncertain_total": support_uncertain_total,
+            "support_checker_pass_rate": (
+                round(support_supported_total / support_checked_claims_total, 4)
+                if support_checked_claims_total > 0
+                else None
+            ),
+            "low_retrieval_triggered_tasks": low_ret_tasks,
             "cloud_calls_total": cloud_calls_total,
             "cloud_calls_mean": round(cloud_calls_total / n, 2),
             "local_independent_completed_count": local_indep_count,
@@ -897,7 +929,7 @@ def _summarize_agent_group(
             "cloud_uploaded_chars_total": sum(int(r.get("cloud_uploaded_chars") or 0) for r in records),
             "experiment_budget": experiment_budget,
             "note": (
-                f"Group {'C (Hybrid Router v1)' if execution_mode == 'hybrid' else 'D (Cloud Reference)'} "
+                f"Group {'B (Pure Local Agent)' if execution_mode == 'local' else (f'C (Hybrid Router {router_version})' if execution_mode == 'hybrid' else 'D (Cloud Reference)')} "
                 "dev-set evaluation; programmatic checks do not replace PR5 human blind grading."
             ),
         }

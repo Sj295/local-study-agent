@@ -125,3 +125,14 @@ def test_frozen_test_tasks_60_integrity_and_sha256() -> None:
             assert ref in valid_doc_keys, f"Unknown reference_doc_id {ref} in {t['id']}"
         for scope in t["doc_scope"]:
             assert scope in valid_doc_keys, f"Unknown doc_scope {scope} in {t['id']}"
+
+
+def test_frozen_pr5_experiment_manifest_matches_live_config_and_prompts() -> None:
+    from local_study_agent.freeze import verify_frozen_manifest
+
+    ok, mismatches, live = verify_frozen_manifest(PROJECT_ROOT)
+    assert ok, f"Frozen PR5 manifest verification failed: {mismatches}"
+    assert live["dataset_hashes"]["benchmarks/test_tasks_60.json"] == FROZEN_TEST_60_SHA256
+    assert len(live["frozen_config_sha256"]) == 64
+    assert len(live["prompt_templates_sha256"]) == 64
+    assert "check_support" in live["tool_allowlist"]

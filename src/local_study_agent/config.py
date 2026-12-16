@@ -127,6 +127,34 @@ class AgentConfig(BaseModel):
     enable_repair: bool = True
 
 
+class SupportCheckConfig(BaseModel):
+    """Configuration for PR4 citation-support checker (check_support)."""
+
+    enabled: bool = False  # Off by default in v1/local baseline; auto-enabled when router_version == "v2"
+    backend: Literal["local_llm"] = "local_llm"
+    mode: Literal["single", "batch"] = "single"
+    max_claims_per_task: int = Field(default=3, ge=1, le=8)
+    max_chunk_chars_per_claim: int = Field(default=650, ge=200, le=2000)
+    num_predict: int = Field(default=256, ge=64, le=1024)
+    treat_uncertain_as_failure: bool = False
+
+
+class RouterV2Config(BaseModel):
+    """Configuration for PR4 Router v2 triggers (semantic support + low retrieval confidence)."""
+
+    low_retrieval_score_threshold: float = Field(default=0.65, ge=0.0, le=1.0)
+    enable_support_trigger: bool = True
+    enable_low_retrieval_trigger: bool = True
+    synthesis_task_types: list[str] = Field(
+        default_factory=lambda: [
+            "cross_doc_compare",
+            "review_outline",
+            "quiz_generation",
+            "constrained_plan",
+        ]
+    )
+
+
 class AppConfig(BaseModel):
     profile: str = "default"
     project_root: str = "."
@@ -138,6 +166,8 @@ class AppConfig(BaseModel):
     retrieval: RetrievalConfig = Field(default_factory=RetrievalConfig)
     rag: RAGConfig = Field(default_factory=RAGConfig)
     agent: AgentConfig = Field(default_factory=AgentConfig)
+    support_check: SupportCheckConfig = Field(default_factory=SupportCheckConfig)
+    router_v2: RouterV2Config = Field(default_factory=RouterV2Config)
 
     def resolve_path(self, rel_or_abs: str) -> Path:
         p = Path(rel_or_abs)
@@ -240,6 +270,10 @@ def load_config(
         raw.setdefault("cloud_model", {})["enable_thinking"] = True
     elif cloud_thinking_env in {"false", "0", "no"}:
         raw.setdefault("cloud_model", {})["enable_thinking"] = False
+
+    cloud_router_env = os.getenv("CLOUD_ROUTER_VERSION", "").strip().lower()
+    if cloud_router_env in {"v1", "v2"}:
+        raw.setdefault("cloud_model", {})["router_version"] = cloud_router_env
 
     raw["project_root"] = str(root)
     return AppConfig.model_validate(raw)

@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from local_study_agent.config import load_config
+from local_study_agent.freeze import verify_frozen_manifest
 from local_study_agent.models.cloud import CloudOpenAIAdapter
 from local_study_agent.models.ollama import OllamaAdapter
 from local_study_agent.retrieval.index import VectorIndex
@@ -83,6 +84,18 @@ def main() -> None:
     sample_files = len([p for p in sample_dir.glob("*") if p.is_file()]) if sample_dir.exists() else 0
     corpus_files = len([p for p in corpus_dir.glob("*") if p.is_file()]) if corpus_dir.exists() else 0
 
+    try:
+        frozen_ok, frozen_mismatches, frozen_live = verify_frozen_manifest(project_root)
+        frozen_info = {
+            "verified": frozen_ok,
+            "freeze_version": frozen_live.get("freeze_version"),
+            "frozen_config_sha256": frozen_live.get("frozen_config_sha256"),
+            "prompt_templates_sha256": frozen_live.get("prompt_templates_sha256"),
+            "mismatches": frozen_mismatches,
+        }
+    except Exception as exc:
+        frozen_info = {"verified": False, "error": str(exc)}
+
     report = {
         "status": "ok" if ollama_info.get("reachable") and ollama_info.get("model_installed") else "warn",
         "python_version": sys.version.split()[0],
@@ -94,6 +107,7 @@ def main() -> None:
         "config": cfg.safe_dict(),
         "ollama": ollama_info,
         "cloud": cloud_info,
+        "frozen_pr5_config": frozen_info,
         "storage": {
             "db_path": str(db_path),
             "documents": doc_count,
@@ -111,13 +125,23 @@ def main() -> None:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return
 
-    print("=== LocalStudyAgent Doctor (PR3 / v0.3) ===")
+    print("=== LocalStudyAgent Doctor (PR4 / v0.4) ===")
     print(f"Python     : {report['python_version']} ({report['platform']})")
     print(f"Hardware   : {cpu_brand or report['machine']} | RAM: {mem_gib} GiB")
     print(f"Profile    : {cfg.profile} | Offline-first (default cloud_enabled={cfg.cloud_model.enabled})")
     print(
         f"Agent Cap  : max_steps={cfg.agent.max_steps}, max_retries={cfg.agent.max_retries_per_step}, "
         f"max_model_calls={cfg.agent.max_model_calls}, export_dir={cfg.paths.export_dir}"
+    )
+    print(
+        f"SupportChk : enabled={cfg.support_check.enabled} | mode={cfg.support_check.mode} "
+        f"| max_claims={cfg.support_check.max_claims_per_task} "
+        f"| router_v2_low_ret={cfg.router_v2.low_retrieval_score_threshold}"
+    )
+    print(
+        f"Frozen PR5 : verified={frozen_info.get('verified')} "
+        f"| version={frozen_info.get('freeze_version')} "
+        f"| sha256={str(frozen_info.get('frozen_config_sha256') or '')[:16]}..."
     )
     print(f"Ollama URL : {cfg.local_model.base_url} | reachable={ollama_info.get('reachable')}")
     if ollama_info.get("reachable"):

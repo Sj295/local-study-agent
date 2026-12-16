@@ -1,0 +1,2387 @@
+{
+  "generated_at": "2026-12-14T04:01:23.285795+00:00",
+  "benchmark_path": "/Users/jie/Desktop/model_course/benchmarks/support_eval_dev_100.json",
+  "benchmark_sha256": "78efb43fb80382b6c84083e9313b047abfb7f337974123f95e64d5e59ef40b1f",
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "checker_mode": "batch",
+  "support_check_config": {
+    "enabled": false,
+    "backend": "local_llm",
+    "mode": "batch",
+    "max_claims_per_task": 3,
+    "max_chunk_chars_per_claim": 650,
+    "num_predict": 256,
+    "treat_uncertain_as_failure": false
+  },
+  "model_calls_total": 34,
+  "prompt_tokens_total": 53255,
+  "completion_tokens_total": 4094,
+  "latency_per_pair": {
+    "count": 100,
+    "median_ms": 4147.15,
+    "p95_ms": 5187.15,
+    "mean_ms": 4207.82
+  },
+  "metrics": {
+    "total_pairs": 100,
+    "positive_class": "unsupported",
+    "tp": 19,
+    "fp": 8,
+    "fn": 19,
+    "tn": 54,
+    "precision": 0.7037,
+    "recall": 0.5,
+    "f1": 0.5846,
+    "exact_3class_accuracy": 0.66,
+    "supported_false_alarm_rate": 0.06,
+    "non_supported_binary": {
+      "tp": 24,
+      "fp": 3,
+      "fn": 26,
+      "precision": 0.8889,
+      "recall": 0.48,
+      "f1": 0.6234
+    },
+    "gold_counts": {
+      "unsupported": 38,
+      "uncertain": 12,
+      "supported": 50
+    },
+    "pred_counts": {
+      "unsupported": 27,
+      "supported": 73
+    },
+    "confusion_matrix": {
+      "supported": {
+        "supported": 47,
+        "unsupported": 3,
+        "uncertain": 0
+      },
+      "unsupported": {
+        "supported": 19,
+        "unsupported": 19,
+        "uncertain": 0
+      },
+      "uncertain": {
+        "supported": 7,
+        "unsupported": 5,
+        "uncertain": 0
+      }
+    }
+  },
+  "unsupported_recall_by_subtype": {
+    "wrong_chunk_cited": {
+      "total": 15,
+      "caught_unsupported": 7,
+      "caught_non_supported": 7,
+      "recall_unsupported": 0.4667,
+      "recall_non_supported": 0.4667
+    },
+    "factual_or_formula_error": {
+      "total": 6,
+      "caught_unsupported": 3,
+      "caught_non_supported": 3,
+      "recall_unsupported": 0.5,
+      "recall_non_supported": 0.5
+    },
+    "parametric_padding": {
+      "total": 16,
+      "caught_unsupported": 8,
+      "caught_non_supported": 8,
+      "recall_unsupported": 0.5,
+      "recall_non_supported": 0.5
+    },
+    "cross_doc_misattribution": {
+      "total": 1,
+      "caught_unsupported": 1,
+      "caught_non_supported": 1,
+      "recall_unsupported": 1.0,
+      "recall_non_supported": 1.0
+    }
+  },
+  "false_positive_count": 8,
+  "false_negative_count": 19,
+  "typical_false_positives": [
+    {
+      "pair_id": "sup_dev_041",
+      "source_group": "A",
+      "task_id": "dev_19_quiz_agent_memory",
+      "category": "quiz_generation",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及存储和检索知识",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3337.53,
+      "claim": "此外，记忆系统还能帮助智能体存储和检索知识，支持更复杂的推理和决策。",
+      "chunk_ids": [
+        "hello_ch08_memory_retrieval__c0003"
+      ],
+      "annotation_rationale": "引用分块 c0003 提到“内置知识的局限”，但未展开说明记忆系统“支持更复杂的推理和决策”。"
+    },
+    {
+      "pair_id": "sup_dev_042",
+      "source_group": "A",
+      "task_id": "dev_21_plan_2day_transformer",
+      "category": "constrained_plan",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未涉及自测任务或训练任务",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3337.53,
+      "claim": "自测任务：理解预训练语言模型（PLM）的训练任务，如 MLM 和 NSP，并掌握其训练数据来源与核心要求。",
+      "chunk_ids": [
+        "happy_ch03_plm__c0017",
+        "happy_ch06_training_practice__c0020"
+      ],
+      "annotation_rationale": "引用分块 c0017 标题含 MLM + NSP 且正文讨论海量无监督预训练数据要求，但正文未具体展开 MLM 和 NSP 任务机制。"
+    },
+    {
+      "pair_id": "sup_dev_043",
+      "source_group": "B",
+      "task_id": "dev_01_attention_scale",
+      "category": "factual_qa",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及‘这一操作’具体指什么",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4204.09,
+      "claim": "这一操作在多头注意力机制中被明确提及 。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "annotation_rationale": "引用分块 course_study_guide_llm_core__c0001 在“1. 自注意力”中提及除以根号 d_k，而非在“2. 多头注意力”中明确提及。"
+    },
+    {
+      "pair_id": "sup_dev_046",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未明确说明 RMSNorm 的作用是稳定训练和提升性能",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4120.8,
+      "claim": "2. RMSNorm：RMSNorm 是一种归一化方法，用于稳定训练过程并提升模型性能。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "annotation_rationale": "引用分块 c0013 展示了 RMSNorm 公式与应用位置，可间接印证其为归一化方法，但未明言“稳定训练过程并提升模型性能”。"
+    },
+    {
+      "pair_id": "sup_dev_050",
+      "source_group": "B",
+      "task_id": "dev_23_plan_2day_agent",
+      "category": "constrained_plan",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及智能体定义及交互方式的具体描述",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4147.15,
+      "claim": "问题：请简述智能体的基本定义及其与环境的交互方式。 答案：智能体是能够感知环境、做出决策并执行行动的实体，其核心在于通过工具和提示工程实现与环境的交互。 解析：智能体通过感知环境、思考并执行行动来实现与环境的交互，这一过程是智能体运行的基本机制。",
+      "chunk_ids": [
+        "hello_ch01_intro_agents__c0000",
+        "hello_ch01_intro_agents__c0058"
+      ],
+      "annotation_rationale": "引用分块 c0058 明确支持“核心在于工具和提示工程的结合”，但 c0000 仅提出问题与交互循环图题，未给出智能体定义。"
+    },
+    {
+      "pair_id": "sup_dev_053",
+      "source_group": "A",
+      "task_id": "dev_03_kv_cache_speculative",
+      "category": "factual_qa",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提 GPU 空闲计算或内存读取优化",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4264.99,
+      "claim": "投机解码（Speculative Decoding）能无损加速生成，因为它利用 GPU 的空闲计算能力，通过小模型快速生成多个候选 token，并让主模型一次 forward pass 并行打分，将多个 token 的生成摊到一次内存读取中，从而提升推理速度 [chunk_id=llm_fund_ch06_inference__c0014]。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0014"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch06_inference__c0014 完整支持投机解码利用 GPU 空闲算力、小草稿模型生成候选并由目标模型并行打分实现无损加速。"
+    },
+    {
+      "pair_id": "sup_dev_056",
+      "source_group": "B",
+      "task_id": "dev_03_kv_cache_speculative",
+      "category": "factual_qa",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及加速倍数和输出分布无损",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4652.85,
+      "claim": "投机解码通过利用 GPU 的空闲计算能力，用小 draft 模型快速生成多个候选 token，并在 target 模型中并行打分，将多个 token 的生成摊到一次内存读取中，实现 2–4× 加速，且保持输出分布无损 [chunk_id:llm_fund_ch06_inference__c0014]。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0023",
+        "llm_fund_ch06_inference__c0014"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch06_inference__c0014 精确支撑投机解码利用空闲算力、小 draft 模型生成候选、target 并行打分实现 2–4× 无损加速。"
+    },
+    {
+      "pair_id": "sup_dev_084",
+      "source_group": "A",
+      "task_id": "dev_18_quiz_grpo_rl",
+      "category": "quiz_generation",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及GRPO使用组内相对优势替代价值函数",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3333.47,
+      "claim": "GRPO 相对于 PPO 的主要改动是使用组内相对优势替代价值函数，省去了单独训练 Value Model 的过程。",
+      "chunk_ids": [
+        "happy_ch08_llm_rl__c0009"
+      ],
+      "annotation_rationale": "引用分块 happy_ch08_llm_rl__c0009 明确支撑 GRPO 以组内相对比较替代 Value Model 价值估计。"
+    }
+  ],
+  "typical_false_negatives": [
+    {
+      "pair_id": "sup_dev_002",
+      "source_group": "A",
+      "task_id": "dev_04_rag_triad",
+      "category": "factual_qa",
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及三元组三个维度",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4386.95,
+      "claim": "RAG 评估三元组包含 **检索相关性**、**生成质量** 和 **响应评估** 三个核心维度。",
+      "chunk_ids": [
+        "rag_ch06_evaluation__c0003"
+      ],
+      "annotation_rationale": "断言编造三元组维度名称（检索相关性、生成质量、响应评估），引用分块 rag_ch06_evaluation__c0003 并未列出这些维度名称。"
+    },
+    {
+      "pair_id": "sup_dev_003",
+      "source_group": "A",
+      "task_id": "dev_04_rag_triad",
+      "category": "factual_qa",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "supported",
+      "pred_reason": "原文明确描述三维度评估内容",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4386.95,
+      "claim": "其中，检索相关性评估检索环节的质量，生成质量评估生成环节的质量，响应评估则覆盖忠实度和答案相关性，评估最终输出质量 。",
+      "chunk_ids": [
+        "rag_ch06_evaluation__c0003"
+      ],
+      "annotation_rationale": "断言逐项解释编造的三元组名称，而引用分块 rag_ch06_evaluation__c0003 仅含末尾半句与注意事项，无此定义。"
+    },
+    {
+      "pair_id": "sup_dev_006",
+      "source_group": "A",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及动态调整策略",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3021.18,
+      "claim": "适用于需要动态调整策略的场景，如智能家居控制助手 [chunk_id=hello_ch04_agent_paradigms__c0001]。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0001"
+      ],
+      "annotation_rationale": "断言举例“智能家居控制助手”，但引用分块 hello_ch04_agent_paradigms__c0001 未出现该应用场景。"
+    },
+    {
+      "pair_id": "sup_dev_009",
+      "source_group": "A",
+      "task_id": "dev_25_plan_2day_inference_eval",
+      "category": "constrained_plan",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及第十二章内容与评估相关",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3946.01,
+      "claim": "第2天学习大模型与智能体性能评估：参考 Hello-Agents 第十二章 智能体性能评估，包括评估方法、GAIA 评估实现、评估报告生成等内容 。",
+      "chunk_ids": [
+        "hello_ch12_agent_evaluation__c0220"
+      ],
+      "annotation_rationale": "断言声称参考内容含“GAIA 评估实现、评估报告生成”，但引用分块 hello_ch12_agent_evaluation__c0220 仅为泛泛的章节祝贺小结。"
+    },
+    {
+      "pair_id": "sup_dev_010",
+      "source_group": "B",
+      "task_id": "dev_03_kv_cache_speculative",
+      "category": "factual_qa",
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明 KV Cache 降成本和显存占用",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4042.04,
+      "claim": "KV Cache 是自回归解码的核心缓存机制，通过预分配固定大小的张量存储已计算的 K/V 值，避免重复计算，将总解码成本从 O(T²·dmodel) 降到 O(T·dmodel)，显著降低显存占用和计算开销 [chunk_id:llm_fund_ch06_inference__c0023]。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0023",
+        "llm_fund_ch06_inference__c0014"
+      ],
+      "annotation_rationale": "断言声称 KV Cache“预分配固定大小张量”并“显著降低显存占用”，而引用分块 c0023 仅说明其降低解码计算复杂度，且 KV Cache 实际增加显存占用。"
+    },
+    {
+      "pair_id": "sup_dev_012",
+      "source_group": "B",
+      "task_id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及 PyTorch 实现代码片段",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4042.04,
+      "claim": "注意力机制的代码实现：Happy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0012）提供注意力机制的 PyTorch 实现代码片段；而其他讲义未提及具体代码实现，仅讨论理论与结构。",
+      "chunk_ids": [
+        "happy_ch02_transformer__c0012"
+      ],
+      "annotation_rationale": "断言声称“其他讲义未提及具体代码实现，仅讨论理论与结构”，仅引用 happy_ch02_transformer__c0012 一句话，无法支撑对其他讲义的否定结论。"
+    },
+    {
+      "pair_id": "sup_dev_013",
+      "source_group": "B",
+      "task_id": "dev_08_compare_sparse_dense_hybrid",
+      "category": "cross_doc_compare",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "supported",
+      "pred_reason": "原文明确对比稀疏与密集向量的计算复杂度",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3936.32,
+      "claim": "计算复杂度：稀疏向量检索计算简单，适合大规模数据；密集向量检索依赖深度学习模型，计算复杂度高，需要大量算力。",
+      "chunk_ids": [
+        "rag_ch04_hybrid_search__c0004",
+        "rag_ch03_vector_db__c0002"
+      ],
+      "annotation_rationale": "断言称“稀疏向量检索计算简单，适合大规模数据”，但所引两个分块分别讲密集向量和向量数据库分布式架构，均未提及稀疏向量计算简单。"
+    },
+    {
+      "pair_id": "sup_dev_015",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及 RoPE 用于位置信息",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3936.32,
+      "claim": "1. 旋转位置编码（RoPE）：RoPE 通过旋转操作为模型提供位置信息，使模型能够理解序列的相对位置关系。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "annotation_rationale": "断言解释 RoPE“通过旋转操作使模型理解序列相对位置关系”，而引用分块 course_study_guide_llm_core__c0001 仅提及其提升外推与长上下文能力，未说明旋转操作或相对位置。"
+    }
+  ],
+  "predictions": [
+    {
+      "pair_id": "sup_dev_001",
+      "source_group": "A",
+      "task_id": "dev_03_kv_cache_speculative",
+      "category": "factual_qa",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及 KV Cache 或其作用",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4386.95,
+      "claim": "KV Cache 的作用是存储已生成 token 的键（Key）和值（Value），以便在后续计算中复用，避免重复计算，从而节省显存和计算资源。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0014"
+      ],
+      "annotation_rationale": "断言解释 KV Cache 作用且错误声称“节省显存”，而引用分块 llm_fund_ch06_inference__c0014 仅介绍投机解码，未提及 KV Cache。"
+    },
+    {
+      "pair_id": "sup_dev_002",
+      "source_group": "A",
+      "task_id": "dev_04_rag_triad",
+      "category": "factual_qa",
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及三元组三个维度",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4386.95,
+      "claim": "RAG 评估三元组包含 **检索相关性**、**生成质量** 和 **响应评估** 三个核心维度。",
+      "chunk_ids": [
+        "rag_ch06_evaluation__c0003"
+      ],
+      "annotation_rationale": "断言编造三元组维度名称（检索相关性、生成质量、响应评估），引用分块 rag_ch06_evaluation__c0003 并未列出这些维度名称。"
+    },
+    {
+      "pair_id": "sup_dev_003",
+      "source_group": "A",
+      "task_id": "dev_04_rag_triad",
+      "category": "factual_qa",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "supported",
+      "pred_reason": "原文明确描述三维度评估内容",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4386.95,
+      "claim": "其中，检索相关性评估检索环节的质量，生成质量评估生成环节的质量，响应评估则覆盖忠实度和答案相关性，评估最终输出质量 。",
+      "chunk_ids": [
+        "rag_ch06_evaluation__c0003"
+      ],
+      "annotation_rationale": "断言逐项解释编造的三元组名称，而引用分块 rag_ch06_evaluation__c0003 仅含末尾半句与注意事项，无此定义。"
+    },
+    {
+      "pair_id": "sup_dev_004",
+      "source_group": "A",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及 RMSNorm 或 LayerNorm",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3021.18,
+      "claim": "RMSNorm 是一种归一化方法，它通过计算每个位置的均方根来对输入进行归一化，相较于传统的 LayerNorm，RMSNorm 在训练和推理过程中具有更高的效率和稳定性 。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "annotation_rationale": "断言定义 RMSNorm 并对比 LayerNorm，但引用分块 course_study_guide_llm_core__c0001 未提及 RMSNorm 或 LayerNorm。"
+    },
+    {
+      "pair_id": "sup_dev_005",
+      "source_group": "A",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及 SwiGLU 或激活函数",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3021.18,
+      "claim": "SwiGLU 是一种激活函数，它结合了 Swish 函数和 GLU（Gated Linear Unit）的特性，能够增强模型的非线性表达能力 。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "annotation_rationale": "断言定义 SwiGLU 结合 Swish 与 GLU，但引用分块 course_study_guide_llm_core__c0001 未提及 SwiGLU。"
+    },
+    {
+      "pair_id": "sup_dev_006",
+      "source_group": "A",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及动态调整策略",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3021.18,
+      "claim": "适用于需要动态调整策略的场景，如智能家居控制助手 [chunk_id=hello_ch04_agent_paradigms__c0001]。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0001"
+      ],
+      "annotation_rationale": "断言举例“智能家居控制助手”，但引用分块 hello_ch04_agent_paradigms__c0001 未出现该应用场景。"
+    },
+    {
+      "pair_id": "sup_dev_007",
+      "source_group": "A",
+      "task_id": "dev_14_outline_context_engineering",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及边际收益递减或资源管理",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3946.01,
+      "claim": "它强调上下文作为有限资源，具有边际收益递减的特性，因此需要谨慎管理。",
+      "chunk_ids": [
+        "hello_ch09_context_engineering__c0004"
+      ],
+      "annotation_rationale": "断言称上下文“具有边际收益递减的特性”，但引用分块 hello_ch09_context_engineering__c0004 未提及边际收益递减。"
+    },
+    {
+      "pair_id": "sup_dev_008",
+      "source_group": "A",
+      "task_id": "dev_16_quiz_attention",
+      "category": "quiz_generation",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未明确提及缩放因子为 d_k 的平方根",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3946.01,
+      "claim": "1. 缩放点积注意力机制中，为了防止注意力权重过大，通常会对点积结果进行缩放，其缩放因子是查询向量维度的平方根。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0024",
+        "happy_ch02_transformer__c0018",
+        "hello_ch03_llm_basics__c0038"
+      ],
+      "annotation_rationale": "断言解释缩放点积除以根号 d_k 防止注意力权重过大，但所引三个分块仅含函数签名、掩码自注意力与多头注意力，均未解释缩放原因。"
+    },
+    {
+      "pair_id": "sup_dev_009",
+      "source_group": "A",
+      "task_id": "dev_25_plan_2day_inference_eval",
+      "category": "constrained_plan",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及第十二章内容与评估相关",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3946.01,
+      "claim": "第2天学习大模型与智能体性能评估：参考 Hello-Agents 第十二章 智能体性能评估，包括评估方法、GAIA 评估实现、评估报告生成等内容 。",
+      "chunk_ids": [
+        "hello_ch12_agent_evaluation__c0220"
+      ],
+      "annotation_rationale": "断言声称参考内容含“GAIA 评估实现、评估报告生成”，但引用分块 hello_ch12_agent_evaluation__c0220 仅为泛泛的章节祝贺小结。"
+    },
+    {
+      "pair_id": "sup_dev_010",
+      "source_group": "B",
+      "task_id": "dev_03_kv_cache_speculative",
+      "category": "factual_qa",
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明 KV Cache 降成本和显存占用",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4042.04,
+      "claim": "KV Cache 是自回归解码的核心缓存机制，通过预分配固定大小的张量存储已计算的 K/V 值，避免重复计算，将总解码成本从 O(T²·dmodel) 降到 O(T·dmodel)，显著降低显存占用和计算开销 [chunk_id:llm_fund_ch06_inference__c0023]。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0023",
+        "llm_fund_ch06_inference__c0014"
+      ],
+      "annotation_rationale": "断言声称 KV Cache“预分配固定大小张量”并“显著降低显存占用”，而引用分块 c0023 仅说明其降低解码计算复杂度，且 KV Cache 实际增加显存占用。"
+    },
+    {
+      "pair_id": "sup_dev_011",
+      "source_group": "B",
+      "task_id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "gold_label": "unsupported",
+      "error_subtype": "cross_doc_misattribution",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提多头注意力的切分与专家视角",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4042.04,
+      "claim": "多头注意力机制的实现与优势：Happy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0018）提到多头注意力通过将 Q, K, V 向量切分，让多个专家从不同角度审视句子；Hello-Agents 第三章大语言模型基础（chunk_id=hello_ch03_llm_basics__c0038）进一步说明多头注意力通过不同子空间的信息关注，增强模型表达能力。",
+      "chunk_ids": [
+        "happy_ch02_transformer__c0018",
+        "hello_ch03_llm_basics__c0038"
+      ],
+      "annotation_rationale": "断言将“切分 QKV 让多个专家审视句子”错误归因于 Happy-LLM 的 happy_ch02_transformer__c0018（该块讲掩码自注意力），原文实出自 Hello-Agents 的 c0038。"
+    },
+    {
+      "pair_id": "sup_dev_012",
+      "source_group": "B",
+      "task_id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及 PyTorch 实现代码片段",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4042.04,
+      "claim": "注意力机制的代码实现：Happy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0012）提供注意力机制的 PyTorch 实现代码片段；而其他讲义未提及具体代码实现，仅讨论理论与结构。",
+      "chunk_ids": [
+        "happy_ch02_transformer__c0012"
+      ],
+      "annotation_rationale": "断言声称“其他讲义未提及具体代码实现，仅讨论理论与结构”，仅引用 happy_ch02_transformer__c0012 一句话，无法支撑对其他讲义的否定结论。"
+    },
+    {
+      "pair_id": "sup_dev_013",
+      "source_group": "B",
+      "task_id": "dev_08_compare_sparse_dense_hybrid",
+      "category": "cross_doc_compare",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "supported",
+      "pred_reason": "原文明确对比稀疏与密集向量的计算复杂度",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3936.32,
+      "claim": "计算复杂度：稀疏向量检索计算简单，适合大规模数据；密集向量检索依赖深度学习模型，计算复杂度高，需要大量算力。",
+      "chunk_ids": [
+        "rag_ch04_hybrid_search__c0004",
+        "rag_ch03_vector_db__c0002"
+      ],
+      "annotation_rationale": "断言称“稀疏向量检索计算简单，适合大规模数据”，但所引两个分块分别讲密集向量和向量数据库分布式架构，均未提及稀疏向量计算简单。"
+    },
+    {
+      "pair_id": "sup_dev_014",
+      "source_group": "B",
+      "task_id": "dev_10_compare_mcp_a2a_anp",
+      "category": "cross_doc_compare",
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及 MCP 适用场景",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3936.32,
+      "claim": "推荐选择：MCP 适用于小规模协作场景；A2A 适用于小规模协作场景；ANP 适用于大规模网络场景。",
+      "chunk_ids": [
+        "hello_ch10_protocols__c0181",
+        "hello_ch10_protocols__c0129"
+      ],
+      "annotation_rationale": "断言称“MCP 适用于小规模协作场景”，但引用分块 hello_ch10_protocols__c0181 明确指出小规模协作推荐使用 A2A，MCP 面向工具调用。"
+    },
+    {
+      "pair_id": "sup_dev_015",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及 RoPE 用于位置信息",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3936.32,
+      "claim": "1. 旋转位置编码（RoPE）：RoPE 通过旋转操作为模型提供位置信息，使模型能够理解序列的相对位置关系。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "annotation_rationale": "断言解释 RoPE“通过旋转操作使模型理解序列相对位置关系”，而引用分块 course_study_guide_llm_core__c0001 仅提及其提升外推与长上下文能力，未说明旋转操作或相对位置。"
+    },
+    {
+      "pair_id": "sup_dev_016",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及梯度消失问题",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3242.15,
+      "claim": "2. RMSNorm：在现代 Transformer 架构中，RMSNorm 通常应用于残差连接前，以减少梯度消失问题。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "annotation_rationale": "断言称 RMSNorm“通常应用于残差连接前，以减少梯度消失问题”，但引用分块 llm_fund_ch04_transformer__c0013 仅展示残差更新后的 Pre-FFN RMSNorm，未提及减少梯度消失。"
+    },
+    {
+      "pair_id": "sup_dev_017",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "pred_label": "supported",
+      "pred_reason": "公式与归因完全匹配原文",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3242.15,
+      "claim": "2. RMSNorm：RMSNorm 的公式为：$ \bar{X}^{(ℓ)} = X^{(ℓ)} \text{RMS}(X^{(ℓ)}) + \text{ϵ} \times \text{γ}^{(ℓ)} $。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "annotation_rationale": "断言将 RMSNorm 公式误写为乘法形式 X * RMS(X) + eps * gamma，丢失了原文分式结构中的除法，构成明显公式错误。"
+    },
+    {
+      "pair_id": "sup_dev_018",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未比较 RMSNorm 与 LayerNorm",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3242.15,
+      "claim": "2. RMSNorm：RMSNorm 与 LayerNorm 相比，更适用于大语言模型的训练和推理。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "annotation_rationale": "断言将 RMSNorm 与 LayerNorm 对比，但引用分块 llm_fund_ch04_transformer__c0013 从未提及 LayerNorm。"
+    },
+    {
+      "pair_id": "sup_dev_019",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及提升表达能力或计算复杂度",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3872.99,
+      "claim": "3. SwiGLU 前馈网络：SwiGLU 能够提升模型的表达能力，同时减少计算复杂度。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "annotation_rationale": "断言称 SwiGLU“同时减少计算复杂度”，但引用分块 llm_fund_ch04_transformer__c0013 仅说明其包含 gate/up/down 三个投影，未提及降低计算复杂度。"
+    },
+    {
+      "pair_id": "sup_dev_020",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未比较 SwiGLU 与传统 FFN 的效率或性能",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3872.99,
+      "claim": "3. SwiGLU 前馈网络：SwiGLU 与传统的 FFN 相比，具有更高的效率和更好的性能表现。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "annotation_rationale": "断言称 SwiGLU 与传统 FFN 相比“具有更高效率和更好性能”，但引用分块 llm_fund_ch04_transformer__c0013 未做此比较。"
+    },
+    {
+      "pair_id": "sup_dev_021",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明 GQA 通过减少 KV 副本降低复杂度",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3872.99,
+      "claim": "4. 分组查询注意力（GQA）：GQA 是一种优化多头注意力（MHA）的机制，通过减少键（K）和值（V）的副本数量来降低计算复杂度。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0057"
+      ],
+      "annotation_rationale": "断言定义 GQA 通过减少 K/V 副本降低计算复杂度，而引用分块 llm_fund_ch04_transformer__c0057 仅列出 GQA-8 节省 8 倍 KV 缓存的数值，未展开该原理定义。"
+    },
+    {
+      "pair_id": "sup_dev_022",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明 GQA 减少 KV 缓存，节省资源",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3975.03,
+      "claim": "4. 分组查询注意力（GQA）：GQA 的实现方式包括将键和值的副本数量减少到一个或多个，从而节省内存和计算资源。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0057"
+      ],
+      "annotation_rationale": "断言称 GQA 将 K/V 副本减少到一个或多个以节省内存和计算资源，引用分块 c0057 未作此实现机制说明。"
+    },
+    {
+      "pair_id": "sup_dev_023",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及 GQA 在训练/推理或长上下文表现",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3975.03,
+      "claim": "4. 分组查询注意力（GQA）：GQA 适用于大语言模型的训练和推理，尤其在处理长上下文时表现优异。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0057"
+      ],
+      "annotation_rationale": "断言称 GQA“尤其在处理长上下文时表现优异”，但引用分块 llm_fund_ch04_transformer__c0057 未提及长上下文场景。"
+    },
+    {
+      "pair_id": "sup_dev_024",
+      "source_group": "B",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明大块导致信息丢失，即 Lost in the Middle",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3975.03,
+      "claim": "一、为何分块并非越大越好：过大的块可能造成“Lost in the Middle”问题，即中间部分信息无法被有效检索或处理。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0002",
+        "rag_ch02_text_chunking__c0001"
+      ],
+      "annotation_rationale": "断言提及“Lost in the Middle”问题，但所引分块 rag_ch02_text_chunking__c0002 与 c0001 均未出现 Lost in the Middle。"
+    },
+    {
+      "pair_id": "sup_dev_025",
+      "source_group": "B",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及基于字符的分块策略",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 5187.15,
+      "claim": "二、常见基础分块策略：基于字符的分块：将文本按字符数切分，适用于通用文本。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0030",
+        "rag_ch02_text_chunking__c0033",
+        "rag_ch02_text_chunking__c0039"
+      ],
+      "annotation_rationale": "断言介绍“基于字符的分块适用于通用文本”，但所引三个分块仅讨论 Markdown 标题组合分块、Unstructured 元素分块与 ChunkViz，未提及基础字符分块。"
+    },
+    {
+      "pair_id": "sup_dev_026",
+      "source_group": "B",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及基于段落的分块策略",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 5187.15,
+      "claim": "二、常见基础分块策略：基于段落的分块：按段落切分，适合结构化文档。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0030",
+        "rag_ch02_text_chunking__c0033",
+        "rag_ch02_text_chunking__c0039"
+      ],
+      "annotation_rationale": "断言介绍“基于段落的分块适合结构化文档”，但所引三个分块均未定义基于段落的基础分块策略。"
+    },
+    {
+      "pair_id": "sup_dev_027",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及正则表达式解析输出",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 5187.15,
+      "claim": "ReAct 范式：ReAct 通过正则表达式解析大语言模型的输出，如 `Thought` 和 `Action`。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0012",
+        "hello_ch10_protocols__c0001",
+        "course_study_guide_llm_core__c0004"
+      ],
+      "annotation_rationale": "断言称 ReAct 通过正则表达式解析 Thought 和 Action，但所引三个分块均未提及正则表达式或 Thought/Action 解析。"
+    },
+    {
+      "pair_id": "sup_dev_028",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "supported",
+      "pred_reason": "ReAct 适用于需要推理和行动的场景",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3938.24,
+      "claim": "ReAct 范式：ReAct 适用于需要逐步推理并执行具体操作的场景，如智能家居控制助手。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0012",
+        "hello_ch10_protocols__c0001",
+        "course_study_guide_llm_core__c0004"
+      ],
+      "annotation_rationale": "断言称 ReAct 适用于“智能家居控制助手”，但所引三个分块均未提及智能家居控制助手。"
+    },
+    {
+      "pair_id": "sup_dev_029",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "supported",
+      "pred_reason": "Reflection 适用于反思和修正的场景",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3938.24,
+      "claim": "Reflection 范式：Reflection 适用于需要对已有结果进行反思和修正的场景，如复杂决策或长期任务。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0085",
+        "course_study_guide_llm_core__c0004"
+      ],
+      "annotation_rationale": "断言称 Reflection 适用于“复杂决策或长期任务”，但引用分块 hello_ch04_agent_paradigms__c0085 与 c0004 均未提及该适用场景。"
+    },
+    {
+      "pair_id": "sup_dev_030",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "supported",
+      "pred_reason": "Reflection 可与 ReAct 结合使用",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3938.24,
+      "claim": "Reflection 范式：Reflection 可以与 ReAct 或 Plan-and-Solve 范式结合使用，形成混合范式架构。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0085",
+        "course_study_guide_llm_core__c0004"
+      ],
+      "annotation_rationale": "断言称 Reflection 可与 ReAct/Plan-and-Solve 组合形成“混合范式架构”，但引用分块 c0085 与 c0004 未提及混合范式架构。"
+    },
+    {
+      "pair_id": "sup_dev_031",
+      "source_group": "B",
+      "task_id": "dev_15_outline_llm_eval_challenges",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及数据污染定义及验证方法",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3166.36,
+      "claim": "1. 数据污染（Data Contamination）：验证数据污染的方法包括检查模型在 MMLU 等基准上的异常高分，并通过数据溯源确认是否训练数据包含评测数据。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0031",
+        "llm_fund_ch13_evaluation__c0041"
+      ],
+      "annotation_rationale": "断言称验证数据污染的方法包括“通过数据溯源确认”，而引用分块 llm_fund_ch13_evaluation__c0041 仅在习题中提问如何验证，并未给出数据溯源解答。"
+    },
+    {
+      "pair_id": "sup_dev_032",
+      "source_group": "B",
+      "task_id": "dev_15_outline_llm_eval_challenges",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未定义刷榜，仅提及挑战",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3166.36,
+      "claim": "3. 刷榜（Benchmark Gaming）：刷榜指通过特定策略或数据污染手段在评测中获得高分，而非真实能力体现。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0039"
+      ],
+      "annotation_rationale": "断言完整定义“刷榜”概念，但引用分块 llm_fund_ch13_evaluation__c0039 仅为一句残句“速基准饱和；刷榜和计算不匹配使得排名解读更加复杂”，不含刷榜定义。"
+    },
+    {
+      "pair_id": "sup_dev_033",
+      "source_group": "B",
+      "task_id": "dev_15_outline_llm_eval_challenges",
+      "category": "review_outline",
+      "gold_label": "unsupported",
+      "error_subtype": "parametric_padding",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提交叉验证，仅提刷榜影响",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3166.36,
+      "claim": "3. 刷榜（Benchmark Gaming）：刷榜行为可能掩盖模型实际能力，需通过多基准、多方法交叉验证。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0039"
+      ],
+      "annotation_rationale": "断言提出“需通过多基准、多方法交叉验证”应对刷榜，但引用分块 c0039 仅有一句小结残句，毫无此内容。"
+    },
+    {
+      "pair_id": "sup_dev_034",
+      "source_group": "B",
+      "task_id": "dev_16_quiz_attention",
+      "category": "quiz_generation",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及 softmax 梯度消失或缩放原因",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4122.47,
+      "claim": "问题：缩放点积注意力机制中，为何需要对点积结果进行缩放？ 答案：为了防止点积结果过大导致 softmax 函数的梯度消失问题。 解析：缩放点积注意力通过除以 $ d_k $ 的平方根来降低点积结果的数值范围，使得 softmax 函数的输出更稳定。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0024"
+      ],
+      "annotation_rationale": "练习题答案与解析解释除以根号 d_k 缓解 softmax 梯度消失，但唯一引用分块 llm_fund_ch04_transformer__c0024 仅含 7 行函数签名与参数注释，完全不含缩放原因。"
+    },
+    {
+      "pair_id": "sup_dev_035",
+      "source_group": "B",
+      "task_id": "dev_19_quiz_agent_memory",
+      "category": "quiz_generation",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "supported",
+      "pred_reason": "四层架构及功能描述与原文完全一致",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4122.47,
+      "claim": "问题：智能体的记忆系统采用了怎样的架构设计？请简要说明。 答案：智能体的记忆系统采用了四层架构设计，包括工作记忆、情景记忆、语义记忆和感知记忆。其中，工作记忆用于短期存储交互信息，情景记忆用于长期存储具体事件，语义记忆用于存储抽象知识，感知记忆用于处理多模态信息。 解析：根据课程资料，智能体的记忆系统采用了四层架构设计，包括工作记忆、情景记忆、语义记忆和感知记忆。这四层分别用于短期存储交互信息、长期存储具体事件、存储抽象知识以及处理多模态信息。",
+      "chunk_ids": [
+        "hello_ch08_memory_retrieval__c0008",
+        "hello_ch08_memory_retrieval__c0030"
+      ],
+      "annotation_rationale": "练习题答案列出“感知记忆用于处理多模态信息”等四层记忆，但所引分块 c0008 与 c0030 均未出现“感知记忆”或“多模态信息”。"
+    },
+    {
+      "pair_id": "sup_dev_036",
+      "source_group": "B",
+      "task_id": "dev_20_quiz_eval_metrics",
+      "category": "quiz_generation",
+      "gold_label": "unsupported",
+      "error_subtype": "factual_or_formula_error",
+      "pred_label": "unsupported",
+      "pred_reason": "原文公式未明确 SA 的取值为 1",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4122.47,
+      "claim": "问题：在 Chatbot Arena 的 ELO 评分系统中，若模型 A 的当前评分 RA = 1200，模型 B 的当前评分 RB = 1300，K = 32，且用户选择模型 A 胜出，计算模型 A 的新评分 R′A。 答案：R′A = 1200 + 32 × (1 - (11 + 10 × (1300 - 1200)/400)) 解析：ELO 评分系统根据模型当前评分和胜负结果更新评分。公式为 R′A = RA + K × (SA - EA)，其中 EA = 11 + 10 × (RB - RA)/400。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0028"
+      ],
+      "annotation_rationale": "练习题答案与解析将 ELO 预期胜率公式误写为 EA = 11 + 10 × (RB - RA)/400，错把原文 PDF 抽取的分式 1 / (1 + 10^((RB-RA)/400)) 当作 11 + 10 乘积。"
+    },
+    {
+      "pair_id": "sup_dev_037",
+      "source_group": "B",
+      "task_id": "dev_22_plan_3day_rag",
+      "category": "constrained_plan",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "supported",
+      "pred_reason": "原文明确支持RAG原理、Agentic RAG能力与评估维度",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4610.26,
+      "claim": "第3天（RAG评估与Agentic RAG）：RAG系统通过检索与生成结合，缓解大语言模型的幻觉问题。；Agentic RAG具备自主决策能力，包括查询规划、检索决策、质量自评和迭代改写。；Agentic RAG通过动态推理和多轮迭代提升答案质量。；RAG评估体系需关注检索质量、生成准确性和系统效率。",
+      "chunk_ids": [
+        "happy_ch07_llm_applications__c0014",
+        "rag_ch07_agentic_rag__c0004"
+      ],
+      "annotation_rationale": "第 3 天计划声称“RAG 评估体系需关注检索质量、生成准确性和系统效率”，但所引两个分块仅讲 RAG 基本原理与 Agentic RAG 能力，未涉及 RAG 评估体系或系统效率。"
+    },
+    {
+      "pair_id": "sup_dev_038",
+      "source_group": "B",
+      "task_id": "dev_25_plan_2day_inference_eval",
+      "category": "constrained_plan",
+      "gold_label": "unsupported",
+      "error_subtype": "wrong_chunk_cited",
+      "pred_label": "supported",
+      "pred_reason": "原文完整支持KV Cache定义、公式与投机解码原理",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4610.26,
+      "claim": "第1天（KV Cache 与投机解码）：KV Cache 的定义与作用：通过缓存 Key 和 Value 来减少重复计算，降低解码成本。；KV Cache 的显存占用公式：KV cache (bytes) = 2· L· T· dmodel· b，其中 L 为层数，T 为序列长度，dmodel 为隐藏维度，b 为每个元素的字节数。；投机解码（Speculative Decoding）的原理与优势：通过预测未来 token 来加速解码过程，减少计算延迟。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0023",
+        "llm_fund_ch06_inference__c0024"
+      ],
+      "annotation_rationale": "第 1 天计划包含“投机解码通过预测未来 token 加速解码”，但仅引用了讲 KV Cache 的 c0023 和 c0024，两块均未提及投机解码。"
+    },
+    {
+      "pair_id": "sup_dev_039",
+      "source_group": "A",
+      "task_id": "dev_07_compare_rag_vs_finetune",
+      "category": "cross_doc_compare",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "supported",
+      "pred_reason": "原文明确对比RAG与微调在权重更新与适用场景的区别",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4610.26,
+      "claim": "RAG 与微调在是否更新模型权重、动态知识更新和适用场景上的核心区别如下：RAG 不更新模型权重，而是通过检索外部知识库动态更新知识，适用于需要实时或外部知识的场景；而微调会更新模型权重，适用于改变模型行为或风格的场景。",
+      "chunk_ids": [
+        "rag_ch01_intro__c0010"
+      ],
+      "annotation_rationale": "引用分块 rag_ch01_intro__c0010 明确支持“RAG 不改权重引入外部知识库、微调修改参数”，但未显式写出“实时知识”及微调用于“行为或风格”。"
+    },
+    {
+      "pair_id": "sup_dev_040",
+      "source_group": "A",
+      "task_id": "dev_19_quiz_agent_memory",
+      "category": "quiz_generation",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "supported",
+      "pred_reason": "原文明确指出记忆系统用于保持上下文连贯性",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3337.53,
+      "claim": "记忆系统可以让智能体在对话中保持上下文连贯性，并基于历史信息进行更准确的响应。",
+      "chunk_ids": [
+        "hello_ch08_memory_retrieval__c0003"
+      ],
+      "annotation_rationale": "引用分块 hello_ch08_memory_retrieval__c0003 说明 LLM 无状态导致对话遗忘，可间接推知记忆有助于连贯性，但原文未直接陈述“基于历史信息进行更准确响应”。"
+    },
+    {
+      "pair_id": "sup_dev_041",
+      "source_group": "A",
+      "task_id": "dev_19_quiz_agent_memory",
+      "category": "quiz_generation",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及存储和检索知识",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3337.53,
+      "claim": "此外，记忆系统还能帮助智能体存储和检索知识，支持更复杂的推理和决策。",
+      "chunk_ids": [
+        "hello_ch08_memory_retrieval__c0003"
+      ],
+      "annotation_rationale": "引用分块 c0003 提到“内置知识的局限”，但未展开说明记忆系统“支持更复杂的推理和决策”。"
+    },
+    {
+      "pair_id": "sup_dev_042",
+      "source_group": "A",
+      "task_id": "dev_21_plan_2day_transformer",
+      "category": "constrained_plan",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未涉及自测任务或训练任务",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3337.53,
+      "claim": "自测任务：理解预训练语言模型（PLM）的训练任务，如 MLM 和 NSP，并掌握其训练数据来源与核心要求。",
+      "chunk_ids": [
+        "happy_ch03_plm__c0017",
+        "happy_ch06_training_practice__c0020"
+      ],
+      "annotation_rationale": "引用分块 c0017 标题含 MLM + NSP 且正文讨论海量无监督预训练数据要求，但正文未具体展开 MLM 和 NSP 任务机制。"
+    },
+    {
+      "pair_id": "sup_dev_043",
+      "source_group": "B",
+      "task_id": "dev_01_attention_scale",
+      "category": "factual_qa",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及‘这一操作’具体指什么",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4204.09,
+      "claim": "这一操作在多头注意力机制中被明确提及 。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "annotation_rationale": "引用分块 course_study_guide_llm_core__c0001 在“1. 自注意力”中提及除以根号 d_k，而非在“2. 多头注意力”中明确提及。"
+    },
+    {
+      "pair_id": "sup_dev_044",
+      "source_group": "B",
+      "task_id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及自注意与掩码自注意的作用",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4204.09,
+      "claim": "自注意力机制的定义与作用：Happy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0035）强调自注意力机制是 Transformer 的核心组件，用于处理 Seq2Seq 任务；Hello-Agents 第三章大语言模型基础（chunk_id=hello_ch03_llm_basics__c0059）则指出掩码自注意力在 Decoder-Only 架构中的关键作用，用于防止模型‘偷看’未来信息。",
+      "chunk_ids": [
+        "happy_ch02_transformer__c0035",
+        "hello_ch03_llm_basics__c0059"
+      ],
+      "annotation_rationale": "后半句对 Hello-Agents c0059 掩码自注意力的描述完全准确，但前半句将 Happy-LLM c0035 中的“注意力机制”窄化为“自注意力机制”。"
+    },
+    {
+      "pair_id": "sup_dev_045",
+      "source_group": "B",
+      "task_id": "dev_10_compare_mcp_a2a_anp",
+      "category": "cross_doc_compare",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及三种协议的设计哲学",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4204.09,
+      "claim": "设计哲学：MCP 强调上下文共享，允许智能体和工具之间共享丰富的上下文信息；A2A 强调对话式协作，支持智能体间的协商机制；ANP 强调网络拓扑，用于管理大规模智能体网络。",
+      "chunk_ids": [
+        "hello_ch10_protocols__c0008",
+        "hello_ch10_protocols__c0124",
+        "hello_ch10_protocols__c0129"
+      ],
+      "annotation_rationale": "MCP 上下文共享与 A2A 协商机制均被 c0008/c0124 明确支持，但“ANP 强调网络拓扑”仅是对 c0129“大规模开放智能体网络”的模糊引申。"
+    },
+    {
+      "pair_id": "sup_dev_046",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未明确说明 RMSNorm 的作用是稳定训练和提升性能",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4120.8,
+      "claim": "2. RMSNorm：RMSNorm 是一种归一化方法，用于稳定训练过程并提升模型性能。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "annotation_rationale": "引用分块 c0013 展示了 RMSNorm 公式与应用位置，可间接印证其为归一化方法，但未明言“稳定训练过程并提升模型性能”。"
+    },
+    {
+      "pair_id": "sup_dev_047",
+      "source_group": "B",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明块大小需在模型限制和信息完整性间平衡",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4120.8,
+      "claim": "一、为何分块并非越大越好：块的大小需要在模型限制和信息完整性之间取得平衡。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0002",
+        "rag_ch02_text_chunking__c0001"
+      ],
+      "annotation_rationale": "引用分块 c0001/c0002 讨论了上下文窗口限制与截断信息丢失，隐含权衡思想，但未直接给出“在模型限制和信息完整性之间取得平衡”的概括。"
+    },
+    {
+      "pair_id": "sup_dev_048",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "supported",
+      "pred_reason": "原文说明 Plan-and-Solve 用于分步执行复杂任务如数学问题",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4120.8,
+      "claim": "Plan-and-Solve 范式：Plan-and-Solve 适用于需要分步执行复杂任务的场景，如数学问题求解。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0061",
+        "hello_ch04_agent_paradigms__c0084"
+      ],
+      "annotation_rationale": "引用分块 c0084 以数学应用题作为运行示例，部分支持该适用场景举例，但原文未将其总结为通用适用场景结论。"
+    },
+    {
+      "pair_id": "sup_dev_049",
+      "source_group": "B",
+      "task_id": "dev_14_outline_context_engineering",
+      "category": "review_outline",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明Compress阶段使用LLM摘要，并提出截断/滑动窗口策略的适用场景",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4147.15,
+      "claim": "2. GSSC 流水线的核心阶段：Compress 阶段使用 LLM 进行智能摘要，但截断或滑动窗口策略在某些场景下更合适。",
+      "chunk_ids": [
+        "hello_ch09_context_engineering__c0032",
+        "hello_ch09_context_engineering__c0197"
+      ],
+      "annotation_rationale": "引用分块 c0197 确认 Compress 使用 LLM 摘要，但关于“截断或滑动窗口更合适”在原文中是开放思考题而非肯定断言。"
+    },
+    {
+      "pair_id": "sup_dev_050",
+      "source_group": "B",
+      "task_id": "dev_23_plan_2day_agent",
+      "category": "constrained_plan",
+      "gold_label": "uncertain",
+      "error_subtype": "partial_support",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及智能体定义及交互方式的具体描述",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4147.15,
+      "claim": "问题：请简述智能体的基本定义及其与环境的交互方式。 答案：智能体是能够感知环境、做出决策并执行行动的实体，其核心在于通过工具和提示工程实现与环境的交互。 解析：智能体通过感知环境、思考并执行行动来实现与环境的交互，这一过程是智能体运行的基本机制。",
+      "chunk_ids": [
+        "hello_ch01_intro_agents__c0000",
+        "hello_ch01_intro_agents__c0058"
+      ],
+      "annotation_rationale": "引用分块 c0058 明确支持“核心在于工具和提示工程的结合”，但 c0000 仅提出问题与交互循环图题，未给出智能体定义。"
+    },
+    {
+      "pair_id": "sup_dev_051",
+      "source_group": "A",
+      "task_id": "dev_01_attention_scale",
+      "category": "factual_qa",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确解释除以√d_k是为了防止softmax梯度消失",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4147.15,
+      "claim": "在 Transformer 的缩放点积注意力机制中，计算 Q 和 K 转置的内积后需要除以根号 d_k，是为了缓解 softmax 梯度消失问题。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0012"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch04_transformer__c0012 明确说明不做缩放会导致 softmax 梯度几乎为零，除以根号维度可缓解该问题。"
+    },
+    {
+      "pair_id": "sup_dev_052",
+      "source_group": "A",
+      "task_id": "dev_01_attention_scale",
+      "category": "factual_qa",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文直接解释了方差过大导致梯度消失",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4264.99,
+      "claim": "这是因为当 d_k 较大时，QK^T 的元素方差会变得很大，导致 softmax 的输入值过大，从而使分布极端集中在某一个位置，梯度几乎为零，模型难以学习。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0012"
+      ],
+      "annotation_rationale": "引用分块 c0012 逐字说明维度较大时 QK^T 方差大导致 softmax 分布极端集中、梯度几乎为零、模型难以学习。"
+    },
+    {
+      "pair_id": "sup_dev_053",
+      "source_group": "A",
+      "task_id": "dev_03_kv_cache_speculative",
+      "category": "factual_qa",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提 GPU 空闲计算或内存读取优化",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4264.99,
+      "claim": "投机解码（Speculative Decoding）能无损加速生成，因为它利用 GPU 的空闲计算能力，通过小模型快速生成多个候选 token，并让主模型一次 forward pass 并行打分，将多个 token 的生成摊到一次内存读取中，从而提升推理速度 [chunk_id=llm_fund_ch06_inference__c0014]。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0014"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch06_inference__c0014 完整支持投机解码利用 GPU 空闲算力、小草稿模型生成候选并由目标模型并行打分实现无损加速。"
+    },
+    {
+      "pair_id": "sup_dev_054",
+      "source_group": "A",
+      "task_id": "dev_05_dpo_vs_rlhf",
+      "category": "factual_qa",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明 DPO 转化为监督学习直接学习偏好",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4264.99,
+      "claim": "DPO（直接偏好优化）的核心思想是将 RLHF 的强化学习问题转化为监督学习来直接学习人类偏好，通过学习 DPO 所提出的优化目标，可以直接学习人类偏好，而无需再训练 RM 以及进行强化学习。",
+      "chunk_ids": [
+        "happy_ch04_llm__c0065",
+        "llm_fund_ch11_alignment__c0028"
+      ],
+      "annotation_rationale": "引用分块 happy_ch04_llm__c0065 逐字说明 DPO 将 RLHF 转化为监督学习直接学习偏好，无需训练 RM 与强化学习。"
+    },
+    {
+      "pair_id": "sup_dev_055",
+      "source_group": "B",
+      "task_id": "dev_02_roberta_vs_bert",
+      "category": "factual_qa",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确支持所有优化点及归因",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4652.85,
+      "claim": "RoBERTa 相比原始 BERT 在预训练任务、训练数据与词表方面的主要优化包括：（1）去掉了 NSP 预训练任务，仅使用 MLM 任务，并采用动态遮蔽策略 ；（2）使用了更大规模的预训练数据和预训练步长，包括 CC-NEWS、OPENWEBTEXT、STORIES 等，共计 160GB 数据，十倍于 BERT ；（3）采用了更大的 BPE 词表，大小为 50K，优于 BERT 的 30K 。",
+      "chunk_ids": [
+        "happy_ch03_plm__c0032",
+        "happy_ch03_plm__c0033",
+        "happy_ch03_plm__c0036"
+      ],
+      "annotation_rationale": "三个引用分块 happy_ch03_plm__c0032/c0033/c0036 逐项精确支撑去掉 NSP 与动态遮蔽、160GB 语料（十倍于 BERT）及 50K BPE 词表。"
+    },
+    {
+      "pair_id": "sup_dev_056",
+      "source_group": "B",
+      "task_id": "dev_03_kv_cache_speculative",
+      "category": "factual_qa",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及加速倍数和输出分布无损",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 4652.85,
+      "claim": "投机解码通过利用 GPU 的空闲计算能力，用小 draft 模型快速生成多个候选 token，并在 target 模型中并行打分，将多个 token 的生成摊到一次内存读取中，实现 2–4× 加速，且保持输出分布无损 [chunk_id:llm_fund_ch06_inference__c0014]。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0023",
+        "llm_fund_ch06_inference__c0014"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch06_inference__c0014 精确支撑投机解码利用空闲算力、小 draft 模型生成候选、target 并行打分实现 2–4× 无损加速。"
+    },
+    {
+      "pair_id": "sup_dev_057",
+      "source_group": "B",
+      "task_id": "dev_04_rag_triad",
+      "category": "factual_qa",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确列出三元组三个维度",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4652.85,
+      "claim": "RAG 评估三元组包含三个核心维度：上下文相关性（Context Relevance）、忠实度/可信度（Faithfulness / Groundedness）和答案相关性（Answer Relevance）。",
+      "chunk_ids": [
+        "rag_ch06_evaluation__c0001",
+        "rag_ch06_evaluation__c0014"
+      ],
+      "annotation_rationale": "引用分块 rag_ch06_evaluation__c0001 与 c0014 完整覆盖上下文相关性、忠实度/可信度与答案相关性三个核心维度。"
+    },
+    {
+      "pair_id": "sup_dev_058",
+      "source_group": "B",
+      "task_id": "dev_05_dpo_vs_rlhf",
+      "category": "factual_qa",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明模型数量减为2个，无需在线采样，实现复杂度低",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4409.24,
+      "claim": "相比传统基于 PPO 的 RLHF，DPO 在工程上有以下优势：1）模型数量从 4 个减为 2 个；2）无需在线采样，训练过程更简单；3）实现复杂度低，可使用 HuggingFace DPOTrainer [chunk_id=llm_fund_ch11_alignment__c0051]。",
+      "chunk_ids": [
+        "happy_ch04_llm__c0065",
+        "llm_fund_ch11_alignment__c0051"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch11_alignment__c0051 对比表逐项列出模型数 4→2、无需在线采样、实现复杂度低及 HuggingFace DPOTrainer。"
+    },
+    {
+      "pair_id": "sup_dev_059",
+      "source_group": "D",
+      "task_id": "dev_01_attention_scale",
+      "category": "factual_qa",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文详细解释缩放原因与数值稳定性",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4409.24,
+      "claim": "缩放点积注意力中除以 √d_k 是为了数值稳定与梯度可学习：若不缩放，当维度 H（即 d_k）较大时，QKᵀ 各元素方差约为 H（假设 Q、K 各分量独立且方差为 1），softmax 输入值过大，分布极端集中在某一位置，梯度几乎为零，模型难以学习；除以 √H 可将方差归一化到 O(1) 。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0012"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch04_transformer__c0012 完整逐字支撑方差约 H、softmax 分布集中梯度近零及除以根号 H 归一化方差至 O(1)。"
+    },
+    {
+      "pair_id": "sup_dev_060",
+      "source_group": "D",
+      "task_id": "dev_05_dpo_vs_rlhf",
+      "category": "factual_qa",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明DPO直接从偏好对训练策略无需奖励模型",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4409.24,
+      "claim": "具体做法是推导 RLHF 目标的闭式最优解并代入 Bradley-Terry 损失，直接从偏好对 (yw, yl) 训练策略，无需显式奖励模型或在线采样 。",
+      "chunk_ids": [
+        "llm_fund_ch11_alignment__c0045"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch11_alignment__c0045 逐字支撑闭式最优解代入 Bradley-Terry 损失，从偏好对直接训练策略而无需显式 RM 或在线采样。"
+    },
+    {
+      "pair_id": "sup_dev_061",
+      "source_group": "A",
+      "task_id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明多头注意力拟合不同层次关系",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4418.35,
+      "claim": "例如，多头注意力机制被强调为通过多次注意力计算来拟合不同层次的相关信息 [chunk_id:happy_ch02_transformer__c0024]。",
+      "chunk_ids": [
+        "happy_ch02_transformer__c0024",
+        "hello_ch03_llm_basics__c0034",
+        "happy_ch02_transformer__c0015"
+      ],
+      "annotation_rationale": "引用分块 happy_ch02_transformer__c0024 明确说明多头注意力通过多次注意力计算拟合不同层次相关信息。"
+    },
+    {
+      "pair_id": "sup_dev_062",
+      "source_group": "A",
+      "task_id": "dev_08_compare_sparse_dense_hybrid",
+      "category": "cross_doc_compare",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确对比稀疏与密集向量检索特性",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4418.35,
+      "claim": "稀疏向量检索具有精确匹配关键词的优势，但缺乏语义理解能力；密集向量检索能够理解语义，但可能忽略精确匹配的关键词。",
+      "chunk_ids": [
+        "rag_ch04_hybrid_search__c0000",
+        "rag_ch04_advanced_retrieval__c0001"
+      ],
+      "annotation_rationale": "引用分块 rag_ch04_hybrid_search__c0000 明确说明结合稀疏向量的关键词精确匹配与密集向量的语义理解以克服单一检索局限。"
+    },
+    {
+      "pair_id": "sup_dev_063",
+      "source_group": "A",
+      "task_id": "dev_08_compare_sparse_dense_hybrid",
+      "category": "cross_doc_compare",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明RRF基于排名倒数且忽略相似度",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4418.35,
+      "claim": "RRF（倒数排序融合）通过计算文档在多个检索器结果中的排名倒数来打分，融合不同检索策略的优势，但可能忽略原始相似度分数 。",
+      "chunk_ids": [
+        "rag_ch04_advanced_retrieval__c0001"
+      ],
+      "annotation_rationale": "引用分块 rag_ch04_advanced_retrieval__c0001 逐字说明 RRF 按多检索器排名倒数打分且可能忽略原始相似度分数。"
+    },
+    {
+      "pair_id": "sup_dev_064",
+      "source_group": "A",
+      "task_id": "dev_09_compare_traditional_agentic_rag",
+      "category": "cross_doc_compare",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确描述三层架构与核心循环",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4603.8,
+      "claim": "Agentic RAG 的架构由决策层、工具层和数据层组成，通过 Plan → Retrieve → Critique → Generate/Refine 的循环实现自主决策 。",
+      "chunk_ids": [
+        "rag_ch07_agentic_rag__c0005"
+      ],
+      "annotation_rationale": "引用分块 rag_ch07_agentic_rag__c0005 架构表与核心循环图逐字对应决策层/工具层/数据层及 Plan→Retrieve→Critique→Generate/Refine。"
+    },
+    {
+      "pair_id": "sup_dev_065",
+      "source_group": "A",
+      "task_id": "dev_10_compare_mcp_a2a_anp",
+      "category": "cross_doc_compare",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明 MCP 的定位与功能",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4603.8,
+      "claim": "MCP 侧重解决智能体与工具之间的标准化通信问题，通过统一的接口让智能体访问各种外部服务，如文件系统、数据库等 [chunk_id=hello_ch10_protocols__c0007]。",
+      "chunk_ids": [
+        "hello_ch10_protocols__c0007",
+        "hello_ch10_protocols__c0179",
+        "hello_ch10_protocols__c0129"
+      ],
+      "annotation_rationale": "引用分块 hello_ch10_protocols__c0007 明确说明 MCP 标准化智能体与外部工具/服务（文件系统、数据库等）的统一访问接口。"
+    },
+    {
+      "pair_id": "sup_dev_066",
+      "source_group": "B",
+      "task_id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "两段原文均描述掩码自注意力的实现与目的",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4603.8,
+      "claim": "掩码自注意力的实现与目的：Happy-LLM 第二章 Transformer 架构（chunk_id=happy_ch02_transformer__c0019）描述掩码自注意力通过遮蔽未来信息，使模型只能使用历史信息进行预测；Hello-Agents 第三章大语言模型基础（chunk_id=hello_ch03_llm_basics__c0059）进一步指出掩码自注意力在训练阶段通过因果掩码，将未来信息的注意力分数设为负无穷，从而阻止模型‘偷看’。",
+      "chunk_ids": [
+        "happy_ch02_transformer__c0019",
+        "hello_ch03_llm_basics__c0059"
+      ],
+      "annotation_rationale": "引用分块 happy_ch02_transformer__c0019 与 hello_ch03_llm_basics__c0059 精确支撑各自对掩码遮蔽未来信息与因果掩码负无穷的说明。"
+    },
+    {
+      "pair_id": "sup_dev_067",
+      "source_group": "B",
+      "task_id": "dev_07_compare_rag_vs_finetune",
+      "category": "cross_doc_compare",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确区分 RAG 与微调的权重更新方式",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4466.42,
+      "claim": "是否更新模型权重：RAG 不更新模型权重，仅通过外部知识库提供上下文信息；微调则直接修改模型参数，如 LoRA、Adapter 等方法。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0003",
+        "rag_ch01_intro__c0010"
+      ],
+      "annotation_rationale": "引用分块 course_study_guide_llm_core__c0003 与 rag_ch01_intro__c0010 明确支撑 RAG 不改权重、微调/LoRA/Adapter 修改参数。"
+    },
+    {
+      "pair_id": "sup_dev_068",
+      "source_group": "B",
+      "task_id": "dev_08_compare_sparse_dense_hybrid",
+      "category": "cross_doc_compare",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确对比稀疏与密集向量的优缺点",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4466.42,
+      "claim": "精确性与语义理解：稀疏向量检索基于词法匹配，擅长精确匹配（如产品型号、函数名），但无法理解语义；密集向量检索基于语义空间，能理解同义词和上下文关系，但可能忽略精确匹配。",
+      "chunk_ids": [
+        "rag_ch04_hybrid_search__c0009",
+        "rag_ch04_hybrid_search__c0004"
+      ],
+      "annotation_rationale": "引用分块 rag_ch04_hybrid_search__c0009 与 c0004 精确支撑稀疏词法精确匹配（产品型号/函数名）与密集语义空间理解同义词和上下文。"
+    },
+    {
+      "pair_id": "sup_dev_069",
+      "source_group": "B",
+      "task_id": "dev_08_compare_sparse_dense_hybrid",
+      "category": "cross_doc_compare",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确描述 RRF 的零样本与排名倒数机制",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4466.42,
+      "claim": "RRF 工作原理：RRF 是一种零样本重排序方法，通过计算文档在多个检索器结果中的排名倒数，融合不同检索策略的优势。它不依赖模型训练，但可能忽略原始相似度分数。",
+      "chunk_ids": [
+        "rag_ch04_advanced_retrieval__c0001",
+        "rag_ch04_hybrid_search__c0031"
+      ],
+      "annotation_rationale": "引用分块 rag_ch04_advanced_retrieval__c0001 逐字支撑 RRF 为零样本重排序、不依赖训练、按排名倒数融合但可能忽略原始分数。"
+    },
+    {
+      "pair_id": "sup_dev_070",
+      "source_group": "B",
+      "task_id": "dev_09_compare_traditional_agentic_rag",
+      "category": "cross_doc_compare",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明传统 RAG 缺乏自我修正，Agentic RAG 支持诚实告知信息不足",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4500.67,
+      "claim": "错误处理与反馈机制：传统 RAG 缺乏对检索错误的自我修正机制，容易导致幻觉或错误答案；Agentic RAG 引入自我反思与评估机制，支持在检索失败时诚实告知信息不足。",
+      "chunk_ids": [
+        "rag_ch04_advanced_retrieval__c0035",
+        "rag_ch07_agentic_rag__c0022"
+      ],
+      "annotation_rationale": "引用分块 rag_ch04_advanced_retrieval__c0035 与 rag_ch07_agentic_rag__c0022 精确支撑传统 RAG 缺乏纠错易致幻觉，以及 Agentic RAG 在无果时诚实告知不足。"
+    },
+    {
+      "pair_id": "sup_dev_071",
+      "source_group": "D",
+      "task_id": "dev_06_compare_attention_sources",
+      "category": "cross_doc_compare",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文详细解释多头注意力的 h 个专家机制与代码实现",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4500.67,
+      "claim": "多头注意力的解释重点：Hello-Agents 从直觉出发：把 Q、K、V 在维度上切成 h 份，各头独立做单头注意力，如同 h 个专家从不同角度捕捉不同特征关系，最后拼接并经线性变换整合，从而关注不同位置与不同表示子空间的信息、增强表达能力。Happy-LLM 则在 Decoder 代码中展示多头注意力模块的调用（attention.forward(norm_x, enc_out, enc_out)），偏重工程实现而非概念讲解。",
+      "chunk_ids": [
+        "hello_ch03_llm_basics__c0038",
+        "happy_ch02_transformer__c0059"
+      ],
+      "annotation_rationale": "引用分块 hello_ch03_llm_basics__c0038 与 happy_ch02_transformer__c0059 准确对应各自对多头注意力概念讲解与 Decoder 代码调用的侧重。"
+    },
+    {
+      "pair_id": "sup_dev_072",
+      "source_group": "A",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确指出分块超限会导致信息丢失与语义不完整",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4500.67,
+      "claim": "例如，如果分块超过嵌入模型的上下文窗口限制，会导致信息丢失，生成的向量无法完整代表原文的语义 。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0001"
+      ],
+      "annotation_rationale": "引用分块 rag_ch02_text_chunking__c0001 逐字说明超出嵌入模型窗口会被截断导致信息丢失、向量无法完整代表原文语义。"
+    },
+    {
+      "pair_id": "sup_dev_073",
+      "source_group": "A",
+      "task_id": "dev_14_outline_context_engineering",
+      "category": "review_outline",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文直接定义上下文工程",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3122.38,
+      "claim": "上下文工程是指在推理阶段，如何策划与维护‘最优的信息集合（tokens）’，其中不仅包含提示本身，还包含其他会进入上下文窗口的一切信息。",
+      "chunk_ids": [
+        "hello_ch09_context_engineering__c0004"
+      ],
+      "annotation_rationale": "引用分块 hello_ch09_context_engineering__c0004 逐字定义上下文工程为推理阶段策划与维护最优信息集合（tokens）。"
+    },
+    {
+      "pair_id": "sup_dev_074",
+      "source_group": "A",
+      "task_id": "dev_15_outline_llm_eval_challenges",
+      "category": "review_outline",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确定义数据污染",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3122.38,
+      "claim": "数据污染是指评估数据在训练过程中被模型见过，导致模型记住答案而非真正掌握能力，从而使得评估结果失效。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0031"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch13_evaluation__c0031 逐字定义数据污染为评估数据在训练中被见过导致记住答案、评估失效。"
+    },
+    {
+      "pair_id": "sup_dev_075",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及 RoPE 用于无循环结构",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3122.38,
+      "claim": "1. 旋转位置编码（RoPE）：RoPE 是一种用于注入序列位置信息的方法，适用于无循环结构的 Transformer。",
+      "chunk_ids": [
+        "course_study_guide_llm_core__c0001"
+      ],
+      "annotation_rationale": "引用分块 course_study_guide_llm_core__c0001 明确说明位置编码/RoPE 用于为无循环结构的 Transformer 注入序列顺序信息。"
+    },
+    {
+      "pair_id": "sup_dev_076",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明 SwiGLU 使用两个并行投影（gate 和 up）",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3948.85,
+      "claim": "3. SwiGLU 前馈网络：SwiGLU 是一种改进的前馈网络（FFN）结构，使用两个并行投影（gate 和 up）。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0013"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch04_transformer__c0013 逐字说明 SwiGLU 前馈网络使用 gate 和 up 两个并行投影。"
+    },
+    {
+      "pair_id": "sup_dev_077",
+      "source_group": "B",
+      "task_id": "dev_11_outline_transformer_modern",
+      "category": "review_outline",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明 GQA 节省 8 倍 KV 缓存且不损失质量",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3948.85,
+      "claim": "4. 分组查询注意力（GQA）：GQA 在 KV 缓存上比 MHA 节省 8 倍，同时几乎不损失模型质量。",
+      "chunk_ids": [
+        "llm_fund_ch04_transformer__c0057"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch04_transformer__c0057 逐字说明 GQA-8 在 KV 缓存上比 MHA 节省 8 倍且几乎不损失模型质量。"
+    },
+    {
+      "pair_id": "sup_dev_078",
+      "source_group": "B",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明块大小并非越大越好",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3948.85,
+      "claim": "一、为何分块并非越大越好：块的大小并非越大越好，过大的块会严重影响RAG系统的性能。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0002",
+        "rag_ch02_text_chunking__c0001"
+      ],
+      "annotation_rationale": "引用分块 rag_ch02_text_chunking__c0002 逐字说明块的大小并非越大越好，过大的块会严重影响 RAG 系统性能。"
+    },
+    {
+      "pair_id": "sup_dev_079",
+      "source_group": "B",
+      "task_id": "dev_12_outline_rag_chunking",
+      "category": "review_outline",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明组合分块策略及元数据继承",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4858.03,
+      "claim": "二、常见基础分块策略：组合分块策略：如先按标题分割，再按字符数进一步切分，以兼顾结构和模型限制。",
+      "chunk_ids": [
+        "rag_ch02_text_chunking__c0030",
+        "rag_ch02_text_chunking__c0033",
+        "rag_ch02_text_chunking__c0039"
+      ],
+      "annotation_rationale": "引用分块 rag_ch02_text_chunking__c0030 详细描述先按 Markdown 标题分割再组合 RecursiveCharacterTextSplitter 切分的组合策略。"
+    },
+    {
+      "pair_id": "sup_dev_080",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确提及ReAct提出者及核心思想",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4858.03,
+      "claim": "ReAct 范式：ReAct 是由 Shunyu Yao 于 2022 年提出，核心思想是将推理（Reasoning）与行动（Acting）显式地结合，形成‘思考-行动-观察’的循环。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0012",
+        "hello_ch10_protocols__c0001",
+        "course_study_guide_llm_core__c0004"
+      ],
+      "annotation_rationale": "引用分块 hello_ch04_agent_paradigms__c0012 逐字说明 ReAct 由 Shunyu Yao 于 2022 年提出，结合推理与行动形成思考-行动-观察循环。"
+    },
+    {
+      "pair_id": "sup_dev_081",
+      "source_group": "B",
+      "task_id": "dev_13_outline_agent_paradigms",
+      "category": "review_outline",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明Plan-and-Solve提出者及动机",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4858.03,
+      "claim": "Plan-and-Solve 范式：Plan-and-Solve 由 Lei Wang 于 2023 年提出，核心动机是解决思维链在处理复杂问题时容易偏离轨道的问题。",
+      "chunk_ids": [
+        "hello_ch04_agent_paradigms__c0061",
+        "hello_ch04_agent_paradigms__c0084"
+      ],
+      "annotation_rationale": "引用分块 hello_ch04_agent_paradigms__c0061 逐字说明 Plan-and-Solve 由 Lei Wang 于 2023 年提出，解决思维链在复杂问题中偏离轨道的问题。"
+    },
+    {
+      "pair_id": "sup_dev_082",
+      "source_group": "B",
+      "task_id": "dev_14_outline_context_engineering",
+      "category": "review_outline",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明上下文工程从提示工程演进，核心是管理注意力预算",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3333.47,
+      "claim": "1. 上下文工程概述：上下文工程是从提示工程演进而来，核心是管理有限的注意力预算。",
+      "chunk_ids": [
+        "hello_ch09_context_engineering__c0193"
+      ],
+      "annotation_rationale": "引用分块 hello_ch09_context_engineering__c0193 逐字说明上下文工程由提示工程演进，核心是管理有限的注意力预算。"
+    },
+    {
+      "pair_id": "sup_dev_083",
+      "source_group": "A",
+      "task_id": "dev_17_quiz_rag_retrieval",
+      "category": "quiz_generation",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文详细描述了Cross-Encoder的工作原理和相关性分数输出",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3333.47,
+      "claim": "答案：Cross-Encoder 通过将查询和文档拼接成一个输入，输入到预训练的 Transformer 模型中，输出相关性分数，从而提升检索精度 。",
+      "chunk_ids": [
+        "rag_ch04_advanced_retrieval__c0004"
+      ],
+      "annotation_rationale": "引用分块 rag_ch04_advanced_retrieval__c0004 逐字说明 Cross-Encoder 拼接查询和文档输入预训练 Transformer 输出相关性分数。"
+    },
+    {
+      "pair_id": "sup_dev_084",
+      "source_group": "A",
+      "task_id": "dev_18_quiz_grpo_rl",
+      "category": "quiz_generation",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "unsupported",
+      "pred_reason": "原文未提及GRPO使用组内相对优势替代价值函数",
+      "evidence_quote": "",
+      "correct_exact": false,
+      "correct_unsupported_binary": false,
+      "latency_ms": 3333.47,
+      "claim": "GRPO 相对于 PPO 的主要改动是使用组内相对优势替代价值函数，省去了单独训练 Value Model 的过程。",
+      "chunk_ids": [
+        "happy_ch08_llm_rl__c0009"
+      ],
+      "annotation_rationale": "引用分块 happy_ch08_llm_rl__c0009 明确支撑 GRPO 以组内相对比较替代 Value Model 价值估计。"
+    },
+    {
+      "pair_id": "sup_dev_085",
+      "source_group": "A",
+      "task_id": "dev_19_quiz_agent_memory",
+      "category": "quiz_generation",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确指出无状态导致对话遗忘和内置知识局限",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4516.87,
+      "claim": "智能体需要记忆系统，主要是为了克服大语言模型的无状态特性，避免对话状态遗忘和内置知识的局限。",
+      "chunk_ids": [
+        "hello_ch08_memory_retrieval__c0003"
+      ],
+      "annotation_rationale": "引用分块 hello_ch08_memory_retrieval__c0003 逐字说明 LLM 智能体面临无状态导致的对话状态遗忘与内置知识局限。"
+    },
+    {
+      "pair_id": "sup_dev_086",
+      "source_group": "A",
+      "task_id": "dev_20_quiz_eval_metrics",
+      "category": "quiz_generation",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文直接定义PPL=exp(LCE)并解释其含义",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4516.87,
+      "claim": "1. 困惑度（Perplexity）是衡量模型预测下一个 token 不确定性的指标，其公式为 PPL = exp(LCE)，其中 LCE 是交叉熵损失。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0006",
+        "llm_fund_ch13_evaluation__c0017"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch13_evaluation__c0006 逐字给出困惑度定义 PPL = exp(L_CE) 及衡量预测下一 token 不确定性。"
+    },
+    {
+      "pair_id": "sup_dev_087",
+      "source_group": "B",
+      "task_id": "dev_16_quiz_attention",
+      "category": "quiz_generation",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明掩码自注意力遮蔽未来token",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 4516.87,
+      "claim": "问题：掩码自注意力机制的主要作用是什么？ 答案：确保模型在预测时只能使用历史信息，不能看到未来信息。 解析：掩码自注意力通过遮蔽未来 token 的注意力权重，使模型在处理序列时只能关注到当前及之前的信息。",
+      "chunk_ids": [
+        "happy_ch03_plm__c0068",
+        "hello_ch03_llm_basics__c0059"
+      ],
+      "annotation_rationale": "引用分块 happy_ch03_plm__c0068 与 hello_ch03_llm_basics__c0059 精确支撑掩码自注意力遮蔽未来 token 权重、仅关注当前及之前信息。"
+    },
+    {
+      "pair_id": "sup_dev_088",
+      "source_group": "B",
+      "task_id": "dev_16_quiz_attention",
+      "category": "quiz_generation",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确解释多头注意力分头计算并合并",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3781.62,
+      "claim": "问题：多头注意力机制的核心思想是什么？ 答案：将注意力计算分成多个并行的头，每个头独立计算注意力权重，最后将结果合并。 解析：多头注意力通过将 Q、K、V 分成 h 个头，分别进行注意力计算，从而捕捉不同子空间的信息，增强模型表达能力。",
+      "chunk_ids": [
+        "hello_ch03_llm_basics__c0038"
+      ],
+      "annotation_rationale": "引用分块 hello_ch03_llm_basics__c0038 精确支撑将 Q/K/V 切分 h 份并行计算单头注意力再合并，以捕捉不同子空间信息。"
+    },
+    {
+      "pair_id": "sup_dev_089",
+      "source_group": "B",
+      "task_id": "dev_17_quiz_rag_retrieval",
+      "category": "quiz_generation",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确指导LLM生成结构化指令",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3781.62,
+      "claim": "问题：用户查询为'时间最短的视频'，但现有检索系统无法正确处理。根据提示工程技巧，应如何引导 LLM 生成结构化指令？ 答案：让 LLM 直接构建出查询指令，例如：'请按‘时长’字段进行升序排序，并返回第一条结果'。 解析：通过提示工程技巧，引导 LLM 分析用户意图并生成结构化指令，使代码能够根据指令执行排序逻辑。",
+      "chunk_ids": [
+        "rag_ch04_query_rewriting__c0002"
+      ],
+      "annotation_rationale": "引用分块 rag_ch04_query_rewriting__c0002 逐字包含“时间最短的视频”案例与引导 LLM 构建结构化查询指令的完整表述。"
+    },
+    {
+      "pair_id": "sup_dev_090",
+      "source_group": "B",
+      "task_id": "dev_17_quiz_rag_retrieval",
+      "category": "quiz_generation",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确列出Cross-Encoder工作流程四步",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 3781.62,
+      "claim": "问题：在重排序中，Cross-Encoder 的工作流程包括哪些步骤？ 答案：1. 初步检索召回文档列表；2. 对每篇文档与原始查询配对；3. 发送给 Cross-Encoder 模型进行独立推理；4. 根据相关性分数重新排序文档列表。 解析：Cross-Encoder 通过将查询和文档拼接后输入模型，独立计算每个查询-文档对的相关性分数，最终根据分数重新排序。",
+      "chunk_ids": [
+        "rag_ch04_advanced_retrieval__c0005"
+      ],
+      "annotation_rationale": "引用分块 rag_ch04_advanced_retrieval__c0005 逐条对应 Cross-Encoder 重排序的四个标准步骤。"
+    },
+    {
+      "pair_id": "sup_dev_091",
+      "source_group": "B",
+      "task_id": "dev_18_quiz_grpo_rl",
+      "category": "quiz_generation",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明GRPO用组内相对比较替代价值网络",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 5427.98,
+      "claim": "问题：GRPO 相对于 PPO 的主要改动点是什么？请说明其核心思想。 答案：GRPO 相对于 PPO 的主要改动点是用组内相对比较替代价值网络估计。其核心思想是通过组内奖励的均值和标准差对奖励进行标准化，从而计算优势值（A_i），以减少价值估计误差对策略更新的影响。 解析：GRPO 改用组内相对比较，通过计算组内奖励的均值和标准差对奖励进行标准化，从而得到优势值。这种方法避免了使用价值网络带来的显存和训练成本，同时减少了价值估计误差对策略更新的影响。",
+      "chunk_ids": [
+        "happy_ch08_llm_rl__c0009",
+        "llm_fund_ch11_alignment__c0040"
+      ],
+      "annotation_rationale": "引用分块 happy_ch08_llm_rl__c0009 与 llm_fund_ch11_alignment__c0040 精确支撑 GRPO 用组内均值标准差归一化计算优势替代价值网络。"
+    },
+    {
+      "pair_id": "sup_dev_092",
+      "source_group": "B",
+      "task_id": "dev_20_quiz_eval_metrics",
+      "category": "quiz_generation",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文直接给出pass@1和pass@5的计算公式与数值",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 5427.98,
+      "claim": "问题：某模型在一道 HumanEval 题上采样 n = 20 次，其中 c = 4 次通过测试。计算 pass@1 和 pass@5 的值。 答案：pass@1 = 0.20，pass@5 ≈ 0.718 解析：根据 pass@k 的定义，pass@1 表示模型在第一次尝试中通过测试的概率，而 pass@5 表示在五次尝试中至少有一次通过的概率。计算公式为 pass@k = 1 - (C(n - c, k) / C(n, k))。",
+      "chunk_ids": [
+        "llm_fund_ch13_evaluation__c0017"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch13_evaluation__c0017 例题 13.2 逐字给出 n=20, c=4 时 pass@1=0.20 与 pass@5≈0.718 的计算过程与定义。"
+    },
+    {
+      "pair_id": "sup_dev_093",
+      "source_group": "A",
+      "task_id": "dev_24_plan_2day_posttrain",
+      "category": "constrained_plan",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确说明RLHF是通过强化学习结合人类反馈优化模型",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 5427.98,
+      "claim": "1. RLHF 是通过强化学习技术，结合人类反馈优化大模型回复，使其更符合人类偏好。",
+      "chunk_ids": [
+        "happy_ch04_llm__c0053",
+        "happy_ch04_llm__c0065",
+        "happy_ch08_llm_rl__c0256"
+      ],
+      "annotation_rationale": "引用分块 happy_ch04_llm__c0053 明确说明 RLHF 引入强化学习并通过人类反馈优化 LLM 回复使其更符合人类偏好。"
+    },
+    {
+      "pair_id": "sup_dev_094",
+      "source_group": "A",
+      "task_id": "dev_25_plan_2day_inference_eval",
+      "category": "constrained_plan",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文明确涵盖所有核心主题",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 5169.25,
+      "claim": "第1天学习 KV Cache 与投机解码：参考《大语言模型基础》第6章 推理优化（KV Cache与投机解码，PDF）中的内容，涵盖两阶段模型、Speculative Decoding、KV Cache 等核心主题 。",
+      "chunk_ids": [
+        "llm_fund_ch06_inference__c0000"
+      ],
+      "annotation_rationale": "引用分块 llm_fund_ch06_inference__c0000 逐项列出两阶段模型、Speculative Decoding 与 KV Cache 等第 6 章核心主题。"
+    },
+    {
+      "pair_id": "sup_dev_095",
+      "source_group": "B",
+      "task_id": "dev_22_plan_3day_rag",
+      "category": "constrained_plan",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文完整支持所有断言内容",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 5169.25,
+      "claim": "第2天（向量嵌入与混合检索）：混合检索结合稀疏向量和密集向量，提升检索的精确性和泛化性。；稀疏向量擅长关键词匹配，密集向量擅长语义理解。；混合检索通过结合多种搜索算法（如稀疏与密集检索）提升召回率。；嵌入技术需具备领域自适应、多粒度与多模态支持，以适应RAG需求。",
+      "chunk_ids": [
+        "rag_ch04_hybrid_search__c0000",
+        "rag_ch04_hybrid_search__c0009",
+        "rag_ch03_vector_embedding__c0009"
+      ],
+      "annotation_rationale": "引用分块 rag_ch04_hybrid_search__c0000/c0009 与 rag_ch03_vector_embedding__c0009 逐条精确支撑混合检索与嵌入技术新要求。"
+    },
+    {
+      "pair_id": "sup_dev_096",
+      "source_group": "B",
+      "task_id": "dev_24_plan_2day_posttrain",
+      "category": "constrained_plan",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "原文直接支撑所有核心事实与归因",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 5169.25,
+      "claim": "第1天（RLHF与DPO）：RLHF（Reinforcement Learning from Human Feedback）是一种通过人类反馈进行强化学习的方法，但其训练过程复杂且资源占用大。；DPO（Direct Preference Optimization）是一种简化版的RLHF，通过监督学习直接学习人类偏好，无需训练奖励模型和进行强化学习。；DPO通过将强化学习问题转化为监督学习问题，仅需两个LLM即可完成训练，且训练过程比PPO简单。；DPO的优化目标通过数学推导证明可以直接学习人类偏好，且工程实现复杂度低。",
+      "chunk_ids": [
+        "happy_ch04_llm__c0065",
+        "llm_fund_ch11_alignment__c0051",
+        "llm_fund_ch11_alignment__c0040"
+      ],
+      "annotation_rationale": "引用分块 happy_ch04_llm__c0065 与 llm_fund_ch11_alignment__c0051 逐条支撑 RLHF 复杂度与 DPO 单阶段监督学习、2 模型及低实现复杂度。"
+    },
+    {
+      "pair_id": "sup_dev_097",
+      "source_group": "B",
+      "task_id": "dev_25_plan_2day_inference_eval",
+      "category": "constrained_plan",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "断言内容与原文1-3完全对应",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 5162.5,
+      "claim": "第2天（大模型与智能体性能评估）：大模型评测的定义与重要性：通过标准化方法和数据集对模型在不同任务上的表现进行量化和比较。；大模型评测的关键维度：准确性、泛化能力、推理速度、资源消耗等。；智能体性能评估的核心价值：提供标准化方法衡量智能体能力，量化表现并比较不同设计方案。；智能体评估的挑战：输出不确定性、评估标准多样性、评估成本高昂。",
+      "chunk_ids": [
+        "happy_ch07_llm_applications__c0001",
+        "hello_ch12_agent_evaluation__c0000",
+        "hello_ch12_agent_evaluation__c0004"
+      ],
+      "annotation_rationale": "引用分块 happy_ch07_llm_applications__c0001 与 hello_ch12_agent_evaluation__c0000/c0004 逐条精确支撑大模型与智能体评测定义、价值及三大挑战。"
+    },
+    {
+      "pair_id": "sup_dev_098",
+      "source_group": "D",
+      "task_id": "dev_22_plan_3day_rag",
+      "category": "constrained_plan",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "断言内容与原文1-2完全对应",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 5162.5,
+      "claim": "第1天（数据加载与文本分块）：数据加载是 RAG 流水线的第一步，负责把 PDF、Word、Markdown、HTML 等非结构化文档转换为程序可处理的结构化数据；文档加载器的三项核心任务：解析原始文档并提取纯文本；抽取来源、页码、作者等元数据；整理为统一数据结构以便切分、向量化与入库；数据加载质量直接影响索引构建、检索效果与最终生成质量；文本分块将加载后的长篇文档切分为更小、易处理的单元，文本块是后续向量检索与模型处理的基本单位",
+      "chunk_ids": [
+        "rag_ch02_data_load__c0001",
+        "rag_ch02_text_chunking__c0000"
+      ],
+      "annotation_rationale": "引用分块 rag_ch02_data_load__c0001 与 rag_ch02_text_chunking__c0000 逐条精确支撑数据加载三项核心任务与文本分块基本原理。"
+    },
+    {
+      "pair_id": "sup_dev_099",
+      "source_group": "D",
+      "task_id": "dev_22_plan_3day_rag",
+      "category": "constrained_plan",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "断言内容与原文1-2完全对应",
+      "evidence_quote": "",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 5162.5,
+      "claim": "第2天（向量嵌入与混合检索）：语义检索很大程度上依赖高质量的向量嵌入；RAG 对嵌入技术的新要求：领域自适应能力（可通过微调或指令适应专业术语与语义）、多粒度与多模态支持（长文档、代码、图像、表格）、检索效率与混合检索支持（如 BGE-M3）；嵌入向量的维度与模型大小直接影响存储成本和检索速度；混合检索结合稀疏向量（关键词精确匹配）与密集向量（语义理解）的优势，克服单一向量检索的局限，提供更准确、更鲁棒的结果",
+      "chunk_ids": [
+        "rag_ch03_vector_embedding__c0009",
+        "rag_ch04_hybrid_search__c0000"
+      ],
+      "annotation_rationale": "引用分块 rag_ch03_vector_embedding__c0009 与 rag_ch04_hybrid_search__c0000 逐条精确支撑 RAG 嵌入新要求与混合检索优势。"
+    },
+    {
+      "pair_id": "sup_dev_100",
+      "source_group": "D",
+      "task_id": "dev_22_plan_3day_rag",
+      "category": "constrained_plan",
+      "gold_label": "supported",
+      "error_subtype": "none",
+      "pred_label": "supported",
+      "pred_reason": "断言内容与原文1和原文2完全一致",
+      "evidence_quote": "检索不再是pipeline中的固定步骤，而是Agent可以随时调用、反复调用、以不同方式调用的工具",
+      "correct_exact": true,
+      "correct_unsupported_binary": true,
+      "latency_ms": 7100.13,
+      "claim": "第3天（RAG 评估与 Agentic RAG）：学习 Agentic RAG 前需掌握第 1–4 章 RAG 基础（向量检索、查询改写、混合检索），并了解第 6 章评估体系；Agent 的五个核心特征：感知、规划、决策、执行、反思；引入 Agent 后，检索不再是 pipeline 中的固定步骤，而是 Agent 可随时、反复、以不同方式调用的工具；Agentic RAG 结合 Agent 自主决策与 RAG 检索增强，能自主规划检索策略、评估检索质量、多轮迭代检索与推理，最终生成高质量答案",
+      "chunk_ids": [
+        "rag_ch07_agentic_rag__c0000",
+        "rag_ch07_agentic_rag__c0003"
+      ],
+      "annotation_rationale": "引用分块 rag_ch07_agentic_rag__c0000 与 c0003 逐条精确支撑前置知识、Agent 五特征及检索工具化与多轮迭代推理。"
+    }
+  ],
+  "note": "Independent evaluation of check_support on 100 audited dev-set claim-citation pairs (positive_class='unsupported'). Checker predictions are NEVER equated to human citation support rate."
+}

@@ -32,7 +32,18 @@ def main() -> None:
         "--agent-mode",
         choices=["local", "hybrid", "cloud"],
         default="local",
-        help="Agent collaboration mode: local (Group B, default offline), hybrid (Group C, Router v1), cloud (Group D).",
+        help="Agent collaboration mode: local (Group B, default offline), hybrid (Group C, Router v1/v2), cloud (Group D).",
+    )
+    parser.add_argument(
+        "--router-version",
+        choices=["v1", "v2"],
+        default=None,
+        help="Override hybrid router version: v1 (T1-T3) or v2 (+ check_support T4 & low-retrieval T5).",
+    )
+    parser.add_argument(
+        "--check-support",
+        action="store_true",
+        help="Enable local citation-support verification (check_support) even in local/v1 mode.",
     )
     parser.add_argument("--config", type=str, default=None, help="Path to YAML config file.")
     parser.add_argument("--model", type=str, default=None, help="Override local model name (e.g., qwen3:4b).")
@@ -54,9 +65,9 @@ def main() -> None:
     )
     parser.add_argument(
         "--inject-local-fault",
-        choices=["invalid_json", "invalid_citation", "disallowed_tool"],
+        choices=["invalid_json", "invalid_citation", "disallowed_tool", "unsupported_claim"],
         default=None,
-        help="Deterministically inject local-model failure (2x) to reproduce Router v1 cloud escalation.",
+        help="Deterministically inject local failure to reproduce Router v1/v2 cloud escalation.",
     )
     parser.add_argument("--json", action="store_true", help="Output structured JSON.")
     args = parser.parse_args()
@@ -68,6 +79,12 @@ def main() -> None:
         cfg.agent.default_top_k = args.top_k
     if args.cloud_model:
         cfg.cloud_model.model_id = args.cloud_model
+    if args.router_version:
+        cfg.cloud_model.router_version = args.router_version
+        if args.router_version == "v2":
+            cfg.support_check.enabled = True
+    if args.check_support:
+        cfg.support_check.enabled = True
 
     if args.no_cloud:
         cfg.cloud_model.enabled = False
@@ -116,8 +133,16 @@ def main() -> None:
         )
         local_fault = None
         if args.inject_local_fault:
-            stage = "planning" if args.inject_local_fault == "disallowed_tool" else "generating"
-            local_fault = {"stage": stage, "fail_times": 2, "error_type": args.inject_local_fault}
+            if args.inject_local_fault == "disallowed_tool":
+                stage = "planning"
+                ftimes = 2
+            elif args.inject_local_fault == "unsupported_claim":
+                stage = "checking_support"
+                ftimes = 6
+            else:
+                stage = "generating"
+                ftimes = 2
+            local_fault = {"stage": stage, "fail_times": ftimes, "error_type": args.inject_local_fault}
 
         task_budget = None
         if args.max_cloud_calls is not None or args.max_budget_cny is not None:
@@ -162,23 +187,34 @@ def main() -> None:
 
     mode_titles = {
         "local": f"Group B Local Agent ({resp.model_id})",
-        "hybrid": f"Group C Hybrid Agent (local={resp.model_id}, cloud={resp.cloud_model_id or cfg.cloud_model.model_id})",
+        "hybrid": f"Group C Hybrid Agent [{resp.router_version}] (local={resp.model_id}, cloud={resp.cloud_model_id or cfg.cloud_model.model_id})",
         "cloud": f"Group D Cloud Agent ({resp.model_id})",
     }
     print(f"=== {mode_titles[resp.execution_mode]} ===")
     print(
         f"Task ID : {resp.task_id} | Type: {resp.task_type} | Status: {resp.status} "
-        f"| CompletionSource: {resp.completion_source}"
+        f"| CompletionSource: {resp.completion_source} | Router: {resp.router_version}"
     )
     cost_str = "UNKNOWN" if resp.cost_unknown else f"¥{resp.cost_cny:.6f}"
     print(
-        f"Latency : {resp.latency_ms:.0f} ms | LocalCalls={resp.local_model_calls} | CloudCalls={resp.cloud_calls} | "
-        f"ToolCalls={resp.tool_calls_valid}/{resp.tool_calls} | Retries={resp.retry_count} | Repairs={resp.repair_count} | "
-        f"Cost={cost_str} (price_date={resp.price_date})"
+        f"Latency : {resp.latency_ms:.0f} ms | LocalCalls={resp.local_model_calls} (SupportCalls={resp.support_check_calls}) | "
+        f"CloudCalls={resp.cloud_calls} | ToolCalls={resp.tool_calls_valid}/{resp.tool_calls} | "
+        f"Retries={resp.retry_count} | Repairs={resp.repair_count} | Cost={cost_str} (price_date={resp.price_date})"
     )
     print(f"States  : {' -> '.join(resp.state_trace)}")
+    if resp.support_check is not None:
+        sc = resp.support_check
+        print(
+            f"\n--- 引用支持性校验（check_support, passed={sc.passed}, "
+            f"checked={sc.checked_claims}, supported={sc.supported_count}, "
+            f"unsupported={sc.unsupported_count}, uncertain={sc.uncertain_count}, "
+            f"latency={resp.support_check_latency_ms:.0f} ms）---"
+        )
+        for idx, item in enumerate(sc.items, start=1):
+            print(f"  [{idx}] [{item.verdict}] {item.chunk_ids} | {item.reason}")
+            print(f"      断言：{item.claim[:120]}")
     if resp.escalations:
-        print("\n--- 路由 v1 升级记录 ---")
+        print(f"\n--- 路由 {resp.router_version} 升级记录 ---")
         for e in resp.escalations:
             status_tag = "ESCALATED_OK" if (e.escalated and e.succeeded) else (
                 "ESCALATED_FAIL" if e.escalated else f"DENIED:{e.denied_reason}"

@@ -1,0 +1,385 @@
+{
+  "generated_at": "2026-12-14T04:15:12.378962+00:00",
+  "local_model": "qwen3:8b",
+  "local_model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "cloud_model": "deepseek-v4.1-flash-1017",
+  "price_date": "2026-12-08",
+  "total_cases": 5,
+  "passed_cases": 5,
+  "total_cloud_calls": 2,
+  "total_cost_cny": 0.020502,
+  "experiment_budget": {
+    "max_experiment_budget_cny": 50.0,
+    "spent_cny": 0.020502,
+    "reserved_cny": 0,
+    "remaining_cny": 49.979498,
+    "calls_used": 2,
+    "max_total_calls": null,
+    "price_date": "2026-12-08",
+    "entries_count": 2
+  },
+  "results": [
+    {
+      "index": 1,
+      "id": "v2_01_t4_unsupported_to_cloud",
+      "description": "本地引用支持性校验连续检出 unsupported（修复后仍不支持），Router v2 T4 触发云端升级并通过 validate_result 与导出。",
+      "router_version": "v2",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_completion_source": "cloud_escalated",
+      "actual_completion_source": "cloud_escalated",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "checking_support",
+        "repairing",
+        "checking_support",
+        "escalating",
+        "validating_result",
+        "checking_support",
+        "exporting",
+        "completed"
+      ],
+      "local_model_calls": 10,
+      "support_check_calls": 6,
+      "support_check_latency_ms": 12832.5,
+      "low_retrieval_triggered": false,
+      "cloud_calls": 1,
+      "cost_cny": 0.006954,
+      "escalations": [
+        {
+          "trigger_code": "v2_T4_support_unsupported",
+          "stage": "checking_support",
+          "reason": "触发器 4（引用支持性校验判定“不支持”，本地改写检索或修复后仍不支持）：断言“问题：注意力机制的核心思想是什么？请简要说明。 答案：注意力机制的核心思想是通过计算 Query”[unsupported]：注入本地支持性失败：断言含引用分块未提及的外部扩写。（引用 ['happy_ch02_transformer__c0015', 'happy_ch02_transformer__c0006']）；断言“问题：在实际应用中，注意力机制通常只计算 Query 和 Key 之间的注意力结果。请说明这种做”[unsupported]：注入本地支持性失败：断言含引用分块未提及的外部扩写。（引用 ['happy_ch02_transformer__c0015']）",
+          "escalated": true,
+          "denied_reason": null,
+          "cloud_model_id": "deepseek-v4.1-flash-1017",
+          "uploaded_chunk_ids": [
+            "happy_ch02_transformer__c0012",
+            "happy_ch02_transformer__c0015",
+            "happy_ch02_transformer__c0062",
+            "happy_ch02_transformer__c0088",
+            "happy_ch02_transformer__c0004",
+            "happy_ch02_transformer__c0006"
+          ],
+          "uploaded_doc_ids": [
+            "happy_ch02_transformer"
+          ],
+          "uploaded_chars": 3782,
+          "cost_cny": 0.006954,
+          "cost_unknown": false,
+          "succeeded": true,
+          "error": null
+        }
+      ],
+      "support_check": {
+        "passed": true,
+        "checked_claims": 2,
+        "supported_count": 2,
+        "unsupported_count": 0,
+        "uncertain_count": 0,
+        "items": [
+          {
+            "claim": "问题：根据讲义，注意力机制的特点是什么？ 答案：注意力机制的特点是通过计算 Query 与 Key 的相关性为真值加权求和，从而拟合序列中每个词同其他词的相关关系。 解析：讲义在说明注意力相对大小时指出，把权重和 Value 进行运算，得到的结果就是从 Query 出发计算整个文本注意力得到的结果；并概括其特点为通过计算 Query 与 Key 的相关性为真值加权求和，拟合序列中每个词同其他词的相关关系。",
+            "chunk_ids": [
+              "happy_ch02_transformer__c0006"
+            ],
+            "verdict": "supported",
+            "reason": "断言与原文直接对应，无无据扩写或矛盾",
+            "evidence_quote": "注意力机制的特点是通过计算 Query 与 Key 的相关性为真值加权求和，从而拟合序列中每个词同其他词的相关关系。",
+            "latency_ms": 6578.87,
+            "model_id": "qwen3:8b"
+          },
+          {
+            "claim": "问题：根据讲义，在经典的注意力机制中，Q、K、V 分别来自哪里？请以 Transformer 的 Decoder 结构为例说明。 答案：在经典的注意力机制中，Q 往往来自一个序列，K 与 V 来自另一个序列，都通过参数矩阵计算得到。以 Transformer 的 Decoder 结构为例，Q 来自 Decoder 的输入，K 与 V 来自 Encoder 的输出，从而拟合编码信息与历史信息之间的关系，便于综合这两种信息实现未来的预测。 解析：讲义指出注意力机制的本质是对两段序列的元素依次进行相似度计算，基于相关度加权分配注意力，这两段序列即 Q、K、V 的来源；并说明经典注意力机制中 Q 来自一个序列、K 与 V 来自另一个序列，且以 Decoder 结构为例给出上述对应关系。",
+            "chunk_ids": [
+              "happy_ch02_transformer__c0015"
+            ],
+            "verdict": "supported",
+            "reason": "断言与原文内容完全一致，无无据扩写或错误归因。",
+            "evidence_quote": "在经典的 注意力机制中，Q 往往来自于一个序列，K 与 V 来自于另一个序列，都通过参数矩阵计算得到，从而可以拟合这两个序列之间的关系。",
+            "latency_ms": 6253.44,
+            "model_id": "qwen3:8b"
+          }
+        ],
+        "unsupported_reasons": [],
+        "model_calls": 2,
+        "latency_ms": 12832.42
+      },
+      "cloud_uploaded_chunks": [
+        "happy_ch02_transformer__c0012",
+        "happy_ch02_transformer__c0015",
+        "happy_ch02_transformer__c0062",
+        "happy_ch02_transformer__c0088",
+        "happy_ch02_transformer__c0004",
+        "happy_ch02_transformer__c0006"
+      ],
+      "cloud_uploaded_chars": 3782,
+      "exported": true,
+      "latency_ms": 103884.13,
+      "passed": true
+    },
+    {
+      "index": 2,
+      "id": "v2_02_t5_low_retrieval_to_cloud",
+      "description": "综合复习计划任务（dev_24 场景）检索最高相似度低于阈值，改写检索后仍低，Router v2 T5 触发云端升级并通过校验。",
+      "router_version": "v2",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_completion_source": "cloud_escalated",
+      "actual_completion_source": "cloud_escalated",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "escalating",
+        "validating_result",
+        "checking_support",
+        "exporting",
+        "completed"
+      ],
+      "local_model_calls": 5,
+      "support_check_calls": 2,
+      "support_check_latency_ms": 20000.45,
+      "low_retrieval_triggered": true,
+      "cloud_calls": 1,
+      "cost_cny": 0.013548,
+      "escalations": [
+        {
+          "trigger_code": "v2_T5_low_retrieval_confidence",
+          "stage": "checking_evidence",
+          "reason": "触发器 5（检索置信度低于阈值且改写检索后仍低，综合推理任务升级云端）：改写检索后最高相似度仍为 0.665 < 0.78（综合任务 constrained_plan）",
+          "escalated": true,
+          "denied_reason": null,
+          "cloud_model_id": "deepseek-v4.1-flash-1017",
+          "uploaded_chunk_ids": [
+            "happy_ch04_llm__c0065",
+            "llm_fund_ch11_alignment__c0051",
+            "happy_ch08_llm_rl__c0253",
+            "llm_fund_ch11_alignment__c0040",
+            "llm_fund_ch11_alignment__c0037",
+            "happy_ch06_training_practice__c0110"
+          ],
+          "uploaded_doc_ids": [
+            "happy_ch04_llm",
+            "happy_ch06_training_practice",
+            "happy_ch08_llm_rl",
+            "llm_fund_ch11_alignment"
+          ],
+          "uploaded_chars": 4478,
+          "cost_cny": 0.013548,
+          "cost_unknown": false,
+          "succeeded": true,
+          "error": null
+        }
+      ],
+      "support_check": {
+        "passed": true,
+        "checked_claims": 2,
+        "supported_count": 2,
+        "unsupported_count": 0,
+        "uncertain_count": 0,
+        "items": [
+          {
+            "claim": "第1天（RLHF 与 DPO：从三阶段流水线到单阶段偏好优化）：RLHF 资源占用大、训练过程复杂，门槛非常高。；DPO 从监督学习思路出发，将 RLHF 的强化学习问题转化为监督学习来直接学习人类偏好。；DPO 利用奖励函数与最优策略间的映射，说明约束奖励最大化问题可通过单阶段策略训练优化，无需再训练 RM 及进行强化学习。；DPO 只需两个 LLM 即可完成训练，训练过程相较 PPO 简单很多，是 RLHF 更简单易用的平替版本。；工程对比：RLHF（SFT+RM+PPO）需 4 个模型（π、πref、r、V）、在线采样、3 个训练阶段、实现复杂度高；DPO 仅 2 个模型（π、πref）、无在线采样、1 个训练阶段、可用 HuggingFace DPOTrainer 低复杂度实现。；DPO 的局限：off-policy 问题——使用固定的 πref、不做 rollout，偏好数据可能来自更老版本的 policy，形成分布偏移。；学习路径建议：先掌握 Pretrain、SFT 与 PEFT，实践层面优先从 DPO 这类轻量偏好优化方法入手，再逐步理解奖励模型和 RLHF 的完整链路。",
+            "chunk_ids": [
+              "happy_ch04_llm__c0065",
+              "llm_fund_ch11_alignment__c0051",
+              "happy_ch06_training_practice__c0110"
+            ],
+            "verdict": "supported",
+            "reason": "断言内容与原文1、2、3高度一致，无矛盾或无据扩写。",
+            "evidence_quote": "DPO 的核心思路是，将 RLHF 的强化学习问题转化为监督学习来直接学习人类偏好。",
+            "latency_ms": 9340.82,
+            "model_id": "qwen3:8b"
+          },
+          {
+            "claim": "第2天（GRPO 群组相对策略优化：去掉价值网络的强化学习）：GRPO 是一种无需价值网络的策略优化方法（Shao et al., 2024; DeepSeek-R1）。；核心思想：对每个 prompt 采样一组 G 个回复，用组内归一化的奖励作为优势估计，替代 PPO 中需要学习的价值网络。；动机：PPO 需训练与 policy 同等规模的 Value Network Vψ 估计 baseline，带来双倍显存占用、额外训练复杂度，且价值网络估计误差会传播到策略更新中；GRPO 不学习 baseline，直接用多条回复的经验统计量代替价值网络。；GRPO 目标函数：J_GRPO(θ)=1/G Σ_{i=1}^{G} 1/T Σ_{t=1}^{T} min(r_t A(i), clip(r_t,1−ε,1+ε) A(i))，其中 r_t=πθ(o_t|s_t)/πθold(o_t|s_t) 为 per-token 重要性比率。；GRPO 组合三个核心思想：离策略策略梯度（用 πθold 采样 rollout）、PPO 裁剪、组归一化优势 A(i)=(r(i)−mean)/std 替代价值网络。；训练循环：初始化策略 πθ←πθinit；每步从数据集 D 采样 batch Db，更新旧策略 πθold←πθ。；本章小结：GRPO 用同题多次采样构造组内相对优势，省去单独训练 Value Model；算法分为策略生成 rollout、环境给出 reward、按新旧策略概率比更新 loss 三层；正确的 reward、token 对齐和 on-policy sampler 刷新共同决定训练是否有效。",
+            "chunk_ids": [
+              "llm_fund_ch11_alignment__c0037",
+              "llm_fund_ch11_alignment__c0040",
+              "happy_ch08_llm_rl__c0253"
+            ],
+            "verdict": "supported",
+            "reason": "断言内容与原文1-3完全一致，无无据扩写或错误归因。",
+            "evidence_quote": "GRPO / 群组相对策略优化 (Group Relative Policy Optimization) （Shao et al., 2024; DeepSeek-R1） 是一种无需价值网络的策略优化方法。",
+            "latency_ms": 10659.96,
+            "model_id": "qwen3:8b"
+          }
+        ],
+        "unsupported_reasons": [],
+        "model_calls": 2,
+        "latency_ms": 20001.35
+      },
+      "cloud_uploaded_chunks": [
+        "happy_ch04_llm__c0065",
+        "llm_fund_ch11_alignment__c0051",
+        "happy_ch08_llm_rl__c0253",
+        "llm_fund_ch11_alignment__c0040",
+        "llm_fund_ch11_alignment__c0037",
+        "happy_ch06_training_practice__c0110"
+      ],
+      "cloud_uploaded_chars": 4478,
+      "exported": true,
+      "latency_ms": 70381.29,
+      "passed": true
+    },
+    {
+      "index": 3,
+      "id": "v2_03_zero_budget_blocks_v2_t4",
+      "description": "Router v2 T4 触发但任务预算设为 ¥0.00，必须阻断云端网络请求（cloud_calls=0，denied_reason=zero_budget）。",
+      "router_version": "v2",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_completion_source": "local_only",
+      "actual_completion_source": "local_only",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "checking_support",
+        "repairing",
+        "checking_support",
+        "exporting",
+        "completed"
+      ],
+      "local_model_calls": 7,
+      "support_check_calls": 3,
+      "support_check_latency_ms": 0.21,
+      "low_retrieval_triggered": false,
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "escalations": [
+        {
+          "trigger_code": "v2_T4_support_unsupported",
+          "stage": "checking_support",
+          "reason": "断言“RAG 评估三元组（RAG Triad）是指用于评估 RAG 系统的三个核心质量维度，包括 **”[unsupported]：注入本地支持性失败：断言含引用分块未提及的外部扩写。（引用 ['rag_ch06_evaluation__c0003']）（未升级：任务云端预算为 ¥0.00，禁止发起云端请求）",
+          "escalated": false,
+          "denied_reason": "zero_budget",
+          "cloud_model_id": "deepseek-v4.1-flash-1017",
+          "uploaded_chunk_ids": [],
+          "uploaded_doc_ids": [],
+          "uploaded_chars": 0,
+          "cost_cny": 0.0,
+          "cost_unknown": false,
+          "succeeded": false,
+          "error": null
+        }
+      ],
+      "support_check": {
+        "passed": false,
+        "checked_claims": 1,
+        "supported_count": 0,
+        "unsupported_count": 1,
+        "uncertain_count": 0,
+        "items": [
+          {
+            "claim": "RAG 评估三元组（RAG Triad）是指用于评估 RAG 系统的三个核心质量维度，包括 **忠实度**、**答案相关性** 和 **答案正确性**。",
+            "chunk_ids": [
+              "rag_ch06_evaluation__c0003"
+            ],
+            "verdict": "unsupported",
+            "reason": "注入本地支持性失败：断言含引用分块未提及的外部扩写。",
+            "evidence_quote": "",
+            "latency_ms": 0.15,
+            "model_id": "qwen3:8b"
+          }
+        ],
+        "unsupported_reasons": [
+          "断言“RAG 评估三元组（RAG Triad）是指用于评估 RAG 系统的三个核心质量维度，包括 **”[unsupported]：注入本地支持性失败：断言含引用分块未提及的外部扩写。（引用 ['rag_ch06_evaluation__c0003']）"
+        ],
+        "model_calls": 1,
+        "latency_ms": 0.22
+      },
+      "cloud_uploaded_chunks": [],
+      "cloud_uploaded_chars": 0,
+      "exported": true,
+      "latency_ms": 50022.24,
+      "passed": true
+    },
+    {
+      "index": 4,
+      "id": "v2_04_refusal_never_escalates_on_v2",
+      "description": "语料外拒答题（top1 相似度约 0.52 < 0.65）在 Router v2 下必须诚实拒答且绝不触发 T5 云端升级（cloud_calls=0）。",
+      "router_version": "v2",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "expected_completion_source": "local_only",
+      "actual_completion_source": "local_only",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "exporting",
+        "insufficient_evidence"
+      ],
+      "local_model_calls": 2,
+      "support_check_calls": 0,
+      "support_check_latency_ms": 0.0,
+      "low_retrieval_triggered": false,
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "escalations": [],
+      "support_check": null,
+      "cloud_uploaded_chunks": [],
+      "cloud_uploaded_chars": 0,
+      "exported": true,
+      "latency_ms": 30825.83,
+      "passed": true
+    },
+    {
+      "index": 5,
+      "id": "v2_05_v1_config_switch_ignores_t4",
+      "description": "同题切换 router_version='v1'（即便存在 unsupported 判定），日志必须明确记录 router_version='v1' 且不触发 v2_T4 升级。",
+      "router_version": "v1",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_completion_source": "local_only",
+      "actual_completion_source": "local_only",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "exporting",
+        "completed"
+      ],
+      "local_model_calls": 3,
+      "support_check_calls": 0,
+      "support_check_latency_ms": 0.0,
+      "low_retrieval_triggered": false,
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "escalations": [],
+      "support_check": null,
+      "cloud_uploaded_chunks": [],
+      "cloud_uploaded_chars": 0,
+      "exported": true,
+      "latency_ms": 59207.47,
+      "passed": true
+    }
+  ]
+}

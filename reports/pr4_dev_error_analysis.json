@@ -1,0 +1,1303 @@
+{
+  "generated_at": "2026-12-14T03:35:14.105822+00:00",
+  "benchmark_path": "benchmarks/dev_tasks_30.json",
+  "support_annotation_path": "benchmarks/support_eval_dev_100.json",
+  "support_annotation_sha256": "78efb43fb80382b6c84083e9313b047abfb7f337974123f95e64d5e59ef40b1f",
+  "groups": {
+    "group_a_dev30": {
+      "group": "A (Plain RAG, dev30)",
+      "evaluated_tasks": 30,
+      "programmatic_strict_failures": 6,
+      "tasks_with_any_audited_issue": 16,
+      "total_issue_instances": 21,
+      "error_breakdown": {
+        "unsupported_citation": {
+          "task_count": 7,
+          "task_rate": 0.2333,
+          "share_of_all_issues": 0.3333,
+          "representative_tasks": [
+            "dev_03_kv_cache_speculative",
+            "dev_04_rag_triad",
+            "dev_11_outline_transformer_modern",
+            "dev_13_outline_agent_paradigms"
+          ]
+        },
+        "retrieval_miss": {
+          "task_count": 8,
+          "task_rate": 0.2667,
+          "share_of_all_issues": 0.381,
+          "representative_tasks": [
+            "dev_06_compare_attention_sources",
+            "dev_08_compare_sparse_dense_hybrid",
+            "dev_11_outline_transformer_modern",
+            "dev_16_quiz_attention"
+          ]
+        },
+        "format_or_count_error": {
+          "task_count": 6,
+          "task_rate": 0.2,
+          "share_of_all_issues": 0.2857,
+          "representative_tasks": [
+            "dev_16_quiz_attention",
+            "dev_17_quiz_rag_retrieval",
+            "dev_18_quiz_grpo_rl",
+            "dev_19_quiz_agent_memory"
+          ]
+        },
+        "plan_or_intent_error": {
+          "task_count": 0,
+          "task_rate": 0.0,
+          "share_of_all_issues": 0.0,
+          "representative_tasks": []
+        },
+        "false_refusal": {
+          "task_count": 0,
+          "task_rate": 0.0,
+          "share_of_all_issues": 0.0,
+          "representative_tasks": []
+        },
+        "tool_arg_or_call_error": {
+          "task_count": 0,
+          "task_rate": 0.0,
+          "share_of_all_issues": 0.0,
+          "representative_tasks": []
+        }
+      },
+      "per_task": [
+        {
+          "task_id": "dev_01_attention_scale",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6725,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_02_roberta_vs_bert",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7823,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_03_kv_cache_speculative",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6919,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "仅引用投机解码分块 c0014 回答 KV Cache 并误称节省显存"
+          ]
+        },
+        {
+          "task_id": "dev_04_rag_triad",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7581,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "引用残句分块 c0003 并编造三元组维度名称"
+          ]
+        },
+        {
+          "task_id": "dev_05_dpo_vs_rlhf",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7271,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_06_compare_attention_sources",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.5,
+          "top1_score": 0.7366,
+          "error_categories": [
+            "retrieval_miss"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.50）"
+          ]
+        },
+        {
+          "task_id": "dev_07_compare_rag_vs_finetune",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7159,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_08_compare_sparse_dense_hybrid",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.5,
+          "top1_score": 0.7576,
+          "error_categories": [
+            "retrieval_miss"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.50）"
+          ]
+        },
+        {
+          "task_id": "dev_09_compare_traditional_agentic_rag",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7162,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_10_compare_mcp_a2a_anp",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.8373,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_11_outline_transformer_modern",
+          "category": "review_outline",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.0,
+          "top1_score": 0.7052,
+          "error_categories": [
+            "retrieval_miss",
+            "unsupported_citation"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.00）",
+            "仅引用导引 c0001 却参数化补写 RMSNorm/SwiGLU 定义"
+          ]
+        },
+        {
+          "task_id": "dev_12_outline_rag_chunking",
+          "category": "review_outline",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6789,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_13_outline_agent_paradigms",
+          "category": "review_outline",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7875,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "引用导言 c0001 却补写原文未提及的智能家居助手示例"
+          ]
+        },
+        {
+          "task_id": "dev_14_outline_context_engineering",
+          "category": "review_outline",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7665,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "引用 c0004 却补写原文未提及的边际收益递减特性"
+          ]
+        },
+        {
+          "task_id": "dev_15_outline_llm_eval_challenges",
+          "category": "review_outline",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7524,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_16_quiz_attention",
+          "category": "quiz_generation",
+          "strict_check_passed": false,
+          "strict_check_issues": [
+            "quiz_missing_answer_or_explanation",
+            "low_keyword_coverage:0/2"
+          ],
+          "doc_recall": 0.5,
+          "top1_score": 0.7022,
+          "error_categories": [
+            "retrieval_miss",
+            "unsupported_citation",
+            "format_or_count_error"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.50）",
+            "引用函数签名 c0024 却解释根号 d_k 缩放原因",
+            "严格格式/数量约束未通过：['quiz_missing_answer_or_explanation', 'low_keyword_coverage:0/2']"
+          ]
+        },
+        {
+          "task_id": "dev_17_quiz_rag_retrieval",
+          "category": "quiz_generation",
+          "strict_check_passed": false,
+          "strict_check_issues": [
+            "quiz_missing_answer_or_explanation",
+            "quiz_count_insufficient:0<2"
+          ],
+          "doc_recall": 1.0,
+          "top1_score": 0.683,
+          "error_categories": [
+            "format_or_count_error"
+          ],
+          "details": [
+            "严格格式/数量约束未通过：['quiz_missing_answer_or_explanation', 'quiz_count_insufficient:0<2']"
+          ]
+        },
+        {
+          "task_id": "dev_18_quiz_grpo_rl",
+          "category": "quiz_generation",
+          "strict_check_passed": false,
+          "strict_check_issues": [
+            "quiz_missing_answer_or_explanation",
+            "quiz_count_insufficient:0<2"
+          ],
+          "doc_recall": 1.0,
+          "top1_score": 0.7103,
+          "error_categories": [
+            "format_or_count_error"
+          ],
+          "details": [
+            "严格格式/数量约束未通过：['quiz_missing_answer_or_explanation', 'quiz_count_insufficient:0<2']"
+          ]
+        },
+        {
+          "task_id": "dev_19_quiz_agent_memory",
+          "category": "quiz_generation",
+          "strict_check_passed": false,
+          "strict_check_issues": [
+            "quiz_missing_answer_or_explanation",
+            "quiz_count_insufficient:0<2"
+          ],
+          "doc_recall": 1.0,
+          "top1_score": 0.7062,
+          "error_categories": [
+            "format_or_count_error"
+          ],
+          "details": [
+            "严格格式/数量约束未通过：['quiz_missing_answer_or_explanation', 'quiz_count_insufficient:0<2']"
+          ]
+        },
+        {
+          "task_id": "dev_20_quiz_eval_metrics",
+          "category": "quiz_generation",
+          "strict_check_passed": false,
+          "strict_check_issues": [
+            "quiz_missing_answer_or_explanation",
+            "low_keyword_coverage:0/2"
+          ],
+          "doc_recall": 1.0,
+          "top1_score": 0.6592,
+          "error_categories": [
+            "format_or_count_error"
+          ],
+          "details": [
+            "严格格式/数量约束未通过：['quiz_missing_answer_or_explanation', 'low_keyword_coverage:0/2']"
+          ]
+        },
+        {
+          "task_id": "dev_21_plan_2day_transformer",
+          "category": "constrained_plan",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.3333333333333333,
+          "top1_score": 0.6698,
+          "error_categories": [
+            "retrieval_miss"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.33）"
+          ]
+        },
+        {
+          "task_id": "dev_22_plan_3day_rag",
+          "category": "constrained_plan",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.25,
+          "top1_score": 0.6883,
+          "error_categories": [
+            "retrieval_miss"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.25）"
+          ]
+        },
+        {
+          "task_id": "dev_23_plan_2day_agent",
+          "category": "constrained_plan",
+          "strict_check_passed": false,
+          "strict_check_issues": [
+            "plan_days_insufficient:1<2"
+          ],
+          "doc_recall": 0.5,
+          "top1_score": 0.6603,
+          "error_categories": [
+            "retrieval_miss",
+            "format_or_count_error"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.50）",
+            "严格格式/数量约束未通过：['plan_days_insufficient:1<2']"
+          ]
+        },
+        {
+          "task_id": "dev_24_plan_2day_posttrain",
+          "category": "constrained_plan",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6648,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_25_plan_2day_inference_eval",
+          "category": "constrained_plan",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.6666666666666666,
+          "top1_score": 0.6603,
+          "error_categories": [
+            "retrieval_miss",
+            "unsupported_citation"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.67）",
+            "引用章节祝贺小结 c0220 却声称含 GAIA 评估实现与报告生成"
+          ]
+        },
+        {
+          "task_id": "dev_26_refusal_exam_room",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.5348,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_27_refusal_private_salary",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.5602,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_28_refusal_nonexistent_paper",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.6288,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_29_refusal_weather_forecast",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.5068,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_30_refusal_gpa_policy",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.5329,
+          "error_categories": [],
+          "details": []
+        }
+      ]
+    },
+    "group_b_dev30": {
+      "group": "B (Local Agent PR2, dev30)",
+      "evaluated_tasks": 30,
+      "programmatic_strict_failures": 1,
+      "tasks_with_any_audited_issue": 15,
+      "total_issue_instances": 18,
+      "error_breakdown": {
+        "unsupported_citation": {
+          "task_count": 13,
+          "task_rate": 0.4333,
+          "share_of_all_issues": 0.7222,
+          "representative_tasks": [
+            "dev_03_kv_cache_speculative",
+            "dev_06_compare_attention_sources",
+            "dev_08_compare_sparse_dense_hybrid",
+            "dev_10_compare_mcp_a2a_anp"
+          ]
+        },
+        "retrieval_miss": {
+          "task_count": 4,
+          "task_rate": 0.1333,
+          "share_of_all_issues": 0.2222,
+          "representative_tasks": [
+            "dev_08_compare_sparse_dense_hybrid",
+            "dev_21_plan_2day_transformer",
+            "dev_22_plan_3day_rag",
+            "dev_25_plan_2day_inference_eval"
+          ]
+        },
+        "format_or_count_error": {
+          "task_count": 0,
+          "task_rate": 0.0,
+          "share_of_all_issues": 0.0,
+          "representative_tasks": []
+        },
+        "plan_or_intent_error": {
+          "task_count": 1,
+          "task_rate": 0.0333,
+          "share_of_all_issues": 0.0556,
+          "representative_tasks": [
+            "dev_23_plan_2day_agent"
+          ]
+        },
+        "false_refusal": {
+          "task_count": 0,
+          "task_rate": 0.0,
+          "share_of_all_issues": 0.0,
+          "representative_tasks": []
+        },
+        "tool_arg_or_call_error": {
+          "task_count": 0,
+          "task_rate": 0.0,
+          "share_of_all_issues": 0.0,
+          "representative_tasks": []
+        }
+      },
+      "per_task": [
+        {
+          "task_id": "dev_01_attention_scale",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7172,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_02_roberta_vs_bert",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6419,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_03_kv_cache_speculative",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7274,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "引用 c0023 却错称 KV Cache 预分配张量并显著降低显存占用（事实反转）"
+          ]
+        },
+        {
+          "task_id": "dev_04_rag_triad",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6834,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_05_dpo_vs_rlhf",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6081,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_06_compare_attention_sources",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.719,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "将 Hello-Agents 多头专家比喻错误归因于 Happy-LLM 掩码分块 c0018，且对其他讲义做无据否定"
+          ]
+        },
+        {
+          "task_id": "dev_07_compare_rag_vs_finetune",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6893,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_08_compare_sparse_dense_hybrid",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.5,
+          "top1_score": 0.7061,
+          "error_categories": [
+            "retrieval_miss",
+            "unsupported_citation"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.50）",
+            "引用密集向量与向量库分块声称稀疏检索计算简单"
+          ]
+        },
+        {
+          "task_id": "dev_09_compare_traditional_agentic_rag",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7144,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_10_compare_mcp_a2a_anp",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6892,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "引用 c0181 却错误称 MCP 适用于小规模协作场景（原文推荐 A2A）"
+          ]
+        },
+        {
+          "task_id": "dev_11_outline_transformer_modern",
+          "category": "review_outline",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6557,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "RMSNorm 公式丢除号畸变，且多条要点在 c0001/c0013/c0057 上无据参数化扩写"
+          ]
+        },
+        {
+          "task_id": "dev_12_outline_rag_chunking",
+          "category": "review_outline",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7666,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "引用 c0001/c0002 补写 Lost in the Middle，引用结构分块补写字符/段落分块"
+          ]
+        },
+        {
+          "task_id": "dev_13_outline_agent_paradigms",
+          "category": "review_outline",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.726,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "引用 c0012/c0001/c0004/c0085 却补写正则解析、智能家居与混合范式架构"
+          ]
+        },
+        {
+          "task_id": "dev_14_outline_context_engineering",
+          "category": "review_outline",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7278,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_15_outline_llm_eval_challenges",
+          "category": "review_outline",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7177,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "引用单句小结残块 c0039 扩写刷榜定义与交叉验证，引用习题 c0041 补写数据溯源解答"
+          ]
+        },
+        {
+          "task_id": "dev_16_quiz_attention",
+          "category": "quiz_generation",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7373,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "第 1 题仅引用 7 行函数签名 c0024 却解释 softmax 梯度消失原因"
+          ]
+        },
+        {
+          "task_id": "dev_17_quiz_rag_retrieval",
+          "category": "quiz_generation",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7257,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_18_quiz_grpo_rl",
+          "category": "quiz_generation",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6872,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_19_quiz_agent_memory",
+          "category": "quiz_generation",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.687,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "第 2 题补写感知记忆与多模态，但所引 c0008/c0030 均未出现该内容"
+          ]
+        },
+        {
+          "task_id": "dev_20_quiz_eval_metrics",
+          "category": "quiz_generation",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6255,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "第 2 题将 PDF 抽取的 ELO 分式误写为 EA = 11 + 10*(RB-RA)/400（严重公式畸变）"
+          ]
+        },
+        {
+          "task_id": "dev_21_plan_2day_transformer",
+          "category": "constrained_plan",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.6666666666666666,
+          "top1_score": 0.6837,
+          "error_categories": [
+            "retrieval_miss"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.67）"
+          ]
+        },
+        {
+          "task_id": "dev_22_plan_3day_rag",
+          "category": "constrained_plan",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.5,
+          "top1_score": 0.6772,
+          "error_categories": [
+            "retrieval_miss",
+            "unsupported_citation"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.50）",
+            "第 3 天补写 RAG 评估体系指标，但所引 c0014/c0004 不含 RAG 评估章节（兼有检索漏召回）"
+          ]
+        },
+        {
+          "task_id": "dev_23_plan_2day_agent",
+          "category": "constrained_plan",
+          "strict_check_passed": false,
+          "strict_check_issues": [
+            "plan_days_insufficient:0<2",
+            "low_keyword_coverage:0/2"
+          ],
+          "doc_recall": 1.0,
+          "top1_score": 0.6482,
+          "error_categories": [
+            "plan_or_intent_error"
+          ],
+          "details": [
+            "任务意图误判为 quiz_generation（应为 constrained_plan）"
+          ]
+        },
+        {
+          "task_id": "dev_24_plan_2day_posttrain",
+          "category": "constrained_plan",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6097,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_25_plan_2day_inference_eval",
+          "category": "constrained_plan",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.6666666666666666,
+          "top1_score": 0.7407,
+          "error_categories": [
+            "retrieval_miss",
+            "unsupported_citation"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.67）",
+            "第 1 天补写投机解码原理却仅引用 KV Cache 分块 c0023/c0024"
+          ]
+        },
+        {
+          "task_id": "dev_26_refusal_exam_room",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.5192,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_27_refusal_private_salary",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.5175,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_28_refusal_nonexistent_paper",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.5474,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_29_refusal_weather_forecast",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.5126,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_30_refusal_gpa_policy",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.5158,
+          "error_categories": [],
+          "details": []
+        }
+      ]
+    },
+    "group_c_v1_dev12_pr3": {
+      "group": "C-v1 (Hybrid Router v1 PR3, dev12)",
+      "evaluated_tasks": 12,
+      "programmatic_strict_failures": 1,
+      "tasks_with_any_audited_issue": 6,
+      "total_issue_instances": 7,
+      "error_breakdown": {
+        "unsupported_citation": {
+          "task_count": 5,
+          "task_rate": 0.4167,
+          "share_of_all_issues": 0.7143,
+          "representative_tasks": [
+            "dev_06_compare_attention_sources",
+            "dev_11_outline_transformer_modern",
+            "dev_13_outline_agent_paradigms",
+            "dev_16_quiz_attention"
+          ]
+        },
+        "retrieval_miss": {
+          "task_count": 1,
+          "task_rate": 0.0833,
+          "share_of_all_issues": 0.1429,
+          "representative_tasks": [
+            "dev_22_plan_3day_rag"
+          ]
+        },
+        "format_or_count_error": {
+          "task_count": 0,
+          "task_rate": 0.0,
+          "share_of_all_issues": 0.0,
+          "representative_tasks": []
+        },
+        "plan_or_intent_error": {
+          "task_count": 1,
+          "task_rate": 0.0833,
+          "share_of_all_issues": 0.1429,
+          "representative_tasks": [
+            "dev_23_plan_2day_agent"
+          ]
+        },
+        "false_refusal": {
+          "task_count": 0,
+          "task_rate": 0.0,
+          "share_of_all_issues": 0.0,
+          "representative_tasks": []
+        },
+        "tool_arg_or_call_error": {
+          "task_count": 0,
+          "task_rate": 0.0,
+          "share_of_all_issues": 0.0,
+          "representative_tasks": []
+        }
+      },
+      "per_task": [
+        {
+          "task_id": "dev_01_attention_scale",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7172,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_05_dpo_vs_rlhf",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6081,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_06_compare_attention_sources",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.719,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "将 Hello-Agents 多头专家比喻错误归因于 Happy-LLM 掩码分块 c0018，且对其他讲义做无据否定"
+          ]
+        },
+        {
+          "task_id": "dev_09_compare_traditional_agentic_rag",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7144,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_11_outline_transformer_modern",
+          "category": "review_outline",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6557,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "RMSNorm 公式丢除号畸变，且多条要点在 c0001/c0013/c0057 上无据参数化扩写"
+          ]
+        },
+        {
+          "task_id": "dev_13_outline_agent_paradigms",
+          "category": "review_outline",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.726,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "引用 c0012/c0001/c0004/c0085 却补写正则解析、智能家居与混合范式架构"
+          ]
+        },
+        {
+          "task_id": "dev_16_quiz_attention",
+          "category": "quiz_generation",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7373,
+          "error_categories": [
+            "unsupported_citation"
+          ],
+          "details": [
+            "第 1 题仅引用 7 行函数签名 c0024 却解释 softmax 梯度消失原因"
+          ]
+        },
+        {
+          "task_id": "dev_18_quiz_grpo_rl",
+          "category": "quiz_generation",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6872,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_22_plan_3day_rag",
+          "category": "constrained_plan",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.5,
+          "top1_score": 0.6772,
+          "error_categories": [
+            "retrieval_miss",
+            "unsupported_citation"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.50）",
+            "第 3 天补写 RAG 评估体系指标，但所引 c0014/c0004 不含 RAG 评估章节（兼有检索漏召回）"
+          ]
+        },
+        {
+          "task_id": "dev_23_plan_2day_agent",
+          "category": "constrained_plan",
+          "strict_check_passed": false,
+          "strict_check_issues": [
+            "plan_days_insufficient:0<2",
+            "low_keyword_coverage:0/2"
+          ],
+          "doc_recall": 1.0,
+          "top1_score": 0.6482,
+          "error_categories": [
+            "plan_or_intent_error"
+          ],
+          "details": [
+            "任务意图误判为 quiz_generation（应为 constrained_plan）"
+          ]
+        },
+        {
+          "task_id": "dev_26_refusal_exam_room",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.5192,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_28_refusal_nonexistent_paper",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.5474,
+          "error_categories": [],
+          "details": []
+        }
+      ]
+    },
+    "group_d_dev12_pr3": {
+      "group": "D (Cloud Reference PR3, dev12)",
+      "evaluated_tasks": 12,
+      "programmatic_strict_failures": 1,
+      "tasks_with_any_audited_issue": 5,
+      "total_issue_instances": 5,
+      "error_breakdown": {
+        "unsupported_citation": {
+          "task_count": 0,
+          "task_rate": 0.0,
+          "share_of_all_issues": 0.0,
+          "representative_tasks": []
+        },
+        "retrieval_miss": {
+          "task_count": 3,
+          "task_rate": 0.25,
+          "share_of_all_issues": 0.6,
+          "representative_tasks": [
+            "dev_06_compare_attention_sources",
+            "dev_13_outline_agent_paradigms",
+            "dev_22_plan_3day_rag"
+          ]
+        },
+        "format_or_count_error": {
+          "task_count": 0,
+          "task_rate": 0.0,
+          "share_of_all_issues": 0.0,
+          "representative_tasks": []
+        },
+        "plan_or_intent_error": {
+          "task_count": 1,
+          "task_rate": 0.0833,
+          "share_of_all_issues": 0.2,
+          "representative_tasks": [
+            "dev_23_plan_2day_agent"
+          ]
+        },
+        "false_refusal": {
+          "task_count": 1,
+          "task_rate": 0.0833,
+          "share_of_all_issues": 0.2,
+          "representative_tasks": [
+            "dev_11_outline_transformer_modern"
+          ]
+        },
+        "tool_arg_or_call_error": {
+          "task_count": 0,
+          "task_rate": 0.0,
+          "share_of_all_issues": 0.0,
+          "representative_tasks": []
+        }
+      },
+      "per_task": [
+        {
+          "task_id": "dev_01_attention_scale",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7344,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_05_dpo_vs_rlhf",
+          "category": "factual_qa",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6534,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_06_compare_attention_sources",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.5,
+          "top1_score": 0.7224,
+          "error_categories": [
+            "retrieval_miss"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.50）"
+          ]
+        },
+        {
+          "task_id": "dev_09_compare_traditional_agentic_rag",
+          "category": "cross_doc_compare",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6883,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_11_outline_transformer_modern",
+          "category": "review_outline",
+          "strict_check_passed": false,
+          "strict_check_issues": [
+            "false_refusal"
+          ],
+          "doc_recall": 1.0,
+          "top1_score": 0.6079,
+          "error_categories": [
+            "false_refusal"
+          ],
+          "details": [
+            "可答题被误拒答（insufficient_evidence）"
+          ]
+        },
+        {
+          "task_id": "dev_13_outline_agent_paradigms",
+          "category": "review_outline",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.5,
+          "top1_score": 0.6928,
+          "error_categories": [
+            "retrieval_miss"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.50）"
+          ]
+        },
+        {
+          "task_id": "dev_16_quiz_attention",
+          "category": "quiz_generation",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.7373,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_18_quiz_grpo_rl",
+          "category": "quiz_generation",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.639,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_22_plan_3day_rag",
+          "category": "constrained_plan",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 0.75,
+          "top1_score": 0.6924,
+          "error_categories": [
+            "retrieval_miss"
+          ],
+          "details": [
+            "参考文档未全召回（doc_recall=0.75）"
+          ]
+        },
+        {
+          "task_id": "dev_23_plan_2day_agent",
+          "category": "constrained_plan",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": 1.0,
+          "top1_score": 0.6443,
+          "error_categories": [
+            "plan_or_intent_error"
+          ],
+          "details": [
+            "任务意图误判为 quiz_generation（应为 constrained_plan）"
+          ]
+        },
+        {
+          "task_id": "dev_26_refusal_exam_room",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.4875,
+          "error_categories": [],
+          "details": []
+        },
+        {
+          "task_id": "dev_28_refusal_nonexistent_paper",
+          "category": "refusal_or_recovery",
+          "strict_check_passed": true,
+          "strict_check_issues": [],
+          "doc_recall": null,
+          "top1_score": 0.5706,
+          "error_categories": [],
+          "details": []
+        }
+      ]
+    }
+  },
+  "retrieval_hybrid_decision": {
+    "add_bm25_hybrid_retrieval": false,
+    "evidence_based_rationale": "在多步 Agent（对照组 B，30 题开发集）上，累计文档召回率已达 0.9333（25 题中 21 题全召回），关键词召回率达 0.9667，4 例部分漏召回样本（dev_08/21/22/25）均通过了严格结构检查，仅 1 例（dev_22）叠加引用不支持。相反，语义级“引用不支持断言”（13/30 题，占 B 组全部审计问题实例的 72.2%）与规划意图分类错误（dev_23）才是主要失败来源。依据方案“仅当错误分析显示检索漏召回是主要失败原因时才加入 BM25 混合检索”的准则，PR4 不引入 BM25 混合检索，而聚焦修复 dev_23 意图优先级、实现 check_support 与路由 v2。"
+  },
+  "low_retrieval_confidence_threshold_calibration": {
+    "dev_answerable_top1_min": 0.6081,
+    "dev_answerable_top1_p20": 0.6482,
+    "dev_answerable_top1_median": 0.6893,
+    "dev_refusal_top1_max": 0.5474,
+    "selected_low_confidence_threshold": 0.65,
+    "rationale": "开发集 5 道拒答题的 top-1 相似度均 ≤ 0.5474（范围 0.5126–0.5474），而 25 道可答题的 top-1 相似度分布在 0.6081–0.7666。取开发集可答题下分位 0.65 作为 Router v2 低置信检索阈值（仅在 checking_evidence 确认非 insufficient_evidence 后触发，且先改写检索 1 次），既与拒答题（≤0.55）清晰隔离，又能在可答题但检索置信偏低（如 dev_05/20/24/02/23，0.608–0.648）时触发改写检索并在仍低且需综合推理时决定是否升级。"
+  }
+}

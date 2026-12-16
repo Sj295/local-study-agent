@@ -1,4 +1,4 @@
-"""Restricted tool definitions (allowlist scaffolding for PR1 probes and PR2 Agent)."""
+"""Restricted tool definitions (allowlist for PR1–PR4 Agent, including PR4 check_support)."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ TOOL_ALLOWLIST: tuple[str, ...] = (
     "search_documents",
     "read_chunks",
     "validate_result",
+    "check_support",
     "export_markdown",
 )
 
@@ -74,6 +75,26 @@ def get_tool_schemas() -> list[dict[str, Any]]:
                         "expected_count": {"type": "integer", "minimum": 1},
                     },
                     "required": ["cited_chunk_ids"],
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "check_support",
+                "description": "校验生成结果中的关键断言是否被其引用分块原文实质支持（返回 supported/unsupported/uncertain）。",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "claim": {"type": "string", "description": "待核验的中文断言文本"},
+                        "chunk_ids": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "minItems": 1,
+                            "description": "该断言引用的分块 chunk_id 列表",
+                        },
+                    },
+                    "required": ["claim", "chunk_ids"],
                 },
             },
         },

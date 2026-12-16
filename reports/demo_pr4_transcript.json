@@ -1,0 +1,282 @@
+{
+  "mock_mode": false,
+  "cloud_model": "deepseek-v4.1-flash-1017",
+  "price_date": "2026-12-08",
+  "experiment_budget": {
+    "max_experiment_budget_cny": 50.0,
+    "spent_cny": 0.028216,
+    "reserved_cny": 0,
+    "remaining_cny": 49.971784,
+    "calls_used": 3,
+    "max_total_calls": null,
+    "price_date": "2026-12-08",
+    "entries_count": 3
+  },
+  "scenarios": [
+    {
+      "scenario_id": "demo_pr4_01_dev23_intent_fix",
+      "title": "dev_23 意图优先级修复：含“自测题方向”的 2 天学习计划正确识别为 constrained_plan 并本地通过 check_support",
+      "mock_mode": false,
+      "task_type": "constrained_plan",
+      "router_version": "v2",
+      "status": "completed",
+      "completion_source": "cloud_escalated",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "escalating",
+        "validating_result",
+        "checking_support",
+        "exporting",
+        "completed"
+      ],
+      "support_check_passed": true,
+      "support_check_calls": 2,
+      "support_check_latency_ms": 17100.61,
+      "low_retrieval_triggered": true,
+      "local_model_calls": 4,
+      "cloud_calls": 1,
+      "cost_cny": 0.00964,
+      "price_date": "2026-12-08",
+      "cloud_uploaded_chunks": [
+        "hello_ch03_llm_basics__c0000",
+        "hello_ch03_llm_basics__c0122",
+        "hello_ch04_agent_paradigms__c0024",
+        "hello_ch03_llm_basics__c0117",
+        "rag_ch01_intro__c0026",
+        "rag_ch01_intro__c0014"
+      ],
+      "cloud_uploaded_chars": 3498,
+      "escalations": [
+        {
+          "trigger_code": "v2_T5_low_retrieval_confidence",
+          "stage": "checking_evidence",
+          "reason": "触发器 5（检索置信度低于阈值且改写检索后仍低，综合推理任务升级云端）：改写检索后最高相似度仍为 0.636 < 0.65（综合任务 constrained_plan）",
+          "escalated": true,
+          "denied_reason": null,
+          "cloud_model_id": "deepseek-v4.1-flash-1017",
+          "uploaded_chunk_ids": [
+            "hello_ch03_llm_basics__c0000",
+            "hello_ch03_llm_basics__c0122",
+            "hello_ch04_agent_paradigms__c0024",
+            "hello_ch03_llm_basics__c0117",
+            "rag_ch01_intro__c0026",
+            "rag_ch01_intro__c0014"
+          ],
+          "uploaded_doc_ids": [
+            "hello_ch03_llm_basics",
+            "hello_ch04_agent_paradigms",
+            "rag_ch01_intro"
+          ],
+          "uploaded_chars": 3498,
+          "cost_cny": 0.00964,
+          "cost_unknown": false,
+          "succeeded": true,
+          "error": null
+        }
+      ],
+      "exported": "task_2dd212c0a6f5.md",
+      "latency_ms": 60672.39
+    },
+    {
+      "scenario_id": "demo_pr4_02_v2_t4_unsupported_to_cloud",
+      "title": "check_support 检出不支持断言（修复后仍不支持）→ 路由 v2 T4 升级云端 → 云端输出再过 validate_result 与 check_support",
+      "mock_mode": false,
+      "task_type": "quiz_generation",
+      "router_version": "v2",
+      "status": "completed",
+      "completion_source": "cloud_escalated",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "checking_support",
+        "repairing",
+        "checking_support",
+        "escalating",
+        "validating_result",
+        "checking_support",
+        "exporting",
+        "completed"
+      ],
+      "support_check_passed": true,
+      "support_check_calls": 6,
+      "support_check_latency_ms": 13542.82,
+      "low_retrieval_triggered": false,
+      "local_model_calls": 10,
+      "cloud_calls": 1,
+      "cost_cny": 0.008734,
+      "price_date": "2026-12-08",
+      "cloud_uploaded_chunks": [
+        "happy_ch02_transformer__c0012",
+        "happy_ch02_transformer__c0015",
+        "happy_ch02_transformer__c0062",
+        "hello_ch03_llm_basics__c0055",
+        "hello_ch03_llm_basics__c0034",
+        "hello_ch03_llm_basics__c0028"
+      ],
+      "cloud_uploaded_chars": 3917,
+      "escalations": [
+        {
+          "trigger_code": "v2_T4_support_unsupported",
+          "stage": "checking_support",
+          "reason": "触发器 4（引用支持性校验判定“不支持”，本地改写检索或修复后仍不支持）：断言“问题：在注意力机制中，Q、K、V 的作用是什么？请结合实际应用场景进行说明。 答案：Q 表示查询”[unsupported]：注入本地支持性失败：断言含引用分块未提及的外部扩写。（引用 ['happy_ch02_transformer__c0015']）；断言“问题：自注意力机制如何帮助模型理解句子中的词之间的关系？请结合一个具体例子说明。 答案：自注意力”[unsupported]：注入本地支持性失败：断言含引用分块未提及的外部扩写。（引用 ['hello_ch03_llm_basics__c0034']）",
+          "escalated": true,
+          "denied_reason": null,
+          "cloud_model_id": "deepseek-v4.1-flash-1017",
+          "uploaded_chunk_ids": [
+            "happy_ch02_transformer__c0012",
+            "happy_ch02_transformer__c0015",
+            "happy_ch02_transformer__c0062",
+            "hello_ch03_llm_basics__c0055",
+            "hello_ch03_llm_basics__c0034",
+            "hello_ch03_llm_basics__c0028"
+          ],
+          "uploaded_doc_ids": [
+            "happy_ch02_transformer",
+            "hello_ch03_llm_basics"
+          ],
+          "uploaded_chars": 3917,
+          "cost_cny": 0.008734,
+          "cost_unknown": false,
+          "succeeded": true,
+          "error": null
+        }
+      ],
+      "exported": "task_af904385132e.md",
+      "latency_ms": 107724.05
+    },
+    {
+      "scenario_id": "demo_pr4_03_v2_t5_low_retrieval_to_cloud",
+      "title": "综合任务检索置信度低且改写检索后仍低于阈值 → 路由 v2 T5 升级云端完成综合生成与校验",
+      "mock_mode": false,
+      "task_type": "constrained_plan",
+      "router_version": "v2",
+      "status": "completed",
+      "completion_source": "cloud_escalated",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "escalating",
+        "validating_result",
+        "checking_support",
+        "exporting",
+        "completed"
+      ],
+      "support_check_passed": true,
+      "support_check_calls": 2,
+      "support_check_latency_ms": 13831.81,
+      "low_retrieval_triggered": true,
+      "local_model_calls": 4,
+      "cloud_calls": 1,
+      "cost_cny": 0.009842,
+      "price_date": "2026-12-08",
+      "cloud_uploaded_chunks": [
+        "happy_ch02_transformer__c0004",
+        "happy_ch02_transformer__c0012",
+        "happy_ch02_transformer__c0062",
+        "hello_ch03_llm_basics__c0055",
+        "happy_ch02_transformer__c0015",
+        "hello_ch03_llm_basics__c0034"
+      ],
+      "cloud_uploaded_chars": 3413,
+      "escalations": [
+        {
+          "trigger_code": "v2_T5_low_retrieval_confidence",
+          "stage": "checking_evidence",
+          "reason": "触发器 5（检索置信度低于阈值且改写检索后仍低，综合推理任务升级云端）：改写检索后最高相似度仍为 0.707 < 0.85（综合任务 constrained_plan）",
+          "escalated": true,
+          "denied_reason": null,
+          "cloud_model_id": "deepseek-v4.1-flash-1017",
+          "uploaded_chunk_ids": [
+            "happy_ch02_transformer__c0004",
+            "happy_ch02_transformer__c0012",
+            "happy_ch02_transformer__c0062",
+            "hello_ch03_llm_basics__c0055",
+            "happy_ch02_transformer__c0015",
+            "hello_ch03_llm_basics__c0034"
+          ],
+          "uploaded_doc_ids": [
+            "happy_ch02_transformer",
+            "hello_ch03_llm_basics"
+          ],
+          "uploaded_chars": 3413,
+          "cost_cny": 0.009842,
+          "cost_unknown": false,
+          "succeeded": true,
+          "error": null
+        }
+      ],
+      "exported": "task_af0c5a77b49f.md",
+      "latency_ms": 51605.46
+    },
+    {
+      "scenario_id": "demo_pr4_04_zero_budget_blocks_v2_t4",
+      "title": "预算为 ¥0.00 时拦截路由 v2 T4 升级（0 次网络请求，如实保留 support_check.passed=False）",
+      "mock_mode": false,
+      "task_type": "factual_qa",
+      "router_version": "v2",
+      "status": "completed",
+      "completion_source": "local_only",
+      "state_trace": [
+        "received",
+        "planning",
+        "validating_plan",
+        "executing_tools",
+        "checking_evidence",
+        "executing_tools",
+        "generating",
+        "validating_result",
+        "checking_support",
+        "repairing",
+        "checking_support",
+        "exporting",
+        "completed"
+      ],
+      "support_check_passed": false,
+      "support_check_calls": 2,
+      "support_check_latency_ms": 0.11,
+      "low_retrieval_triggered": false,
+      "local_model_calls": 6,
+      "cloud_calls": 0,
+      "cost_cny": 0.0,
+      "price_date": "2026-12-08",
+      "cloud_uploaded_chunks": [],
+      "cloud_uploaded_chars": 0,
+      "escalations": [
+        {
+          "trigger_code": "v2_T4_support_unsupported",
+          "stage": "checking_support",
+          "reason": "断言“在 Transformer 缩放点积注意力中，除以根号 d_k 的目的是为了对点积结果进行缩放，”[unsupported]：注入本地支持性失败：断言含引用分块未提及的外部扩写。（引用 ['course_study_guide_llm_core__c0001']）（未升级：任务云端预算为 ¥0.00，禁止发起云端请求）",
+          "escalated": false,
+          "denied_reason": "zero_budget",
+          "cloud_model_id": "deepseek-v4.1-flash-1017",
+          "uploaded_chunk_ids": [],
+          "uploaded_doc_ids": [],
+          "uploaded_chars": 0,
+          "cost_cny": 0.0,
+          "cost_unknown": false,
+          "succeeded": false,
+          "error": null
+        }
+      ],
+      "exported": "task_0d91359e9efd.md",
+      "latency_ms": 49391.1
+    }
+  ]
+}
