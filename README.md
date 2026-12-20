@@ -2,10 +2,10 @@
 
 面向课程资料的本地优先学习助手（Local-First Study Materials Assistant）——基于本地小模型、可追溯检索增强生成（RAG）、受限工具调用、引用支持性校验与预算约束云端协同的课程研究项目。
 
-> **当前版本：`v0.4`（PR4 阶段）**
-> 在 PR1 普通 RAG（对照组 A）、PR2 纯本地多步 Agent（对照组 B）与 PR3 不可绕过预算账本 + 路由 v1（对照组 C/D）基础上，PR4 基于 30 题开发集全量错误审计完成了 `dev_23` 意图优先级修复、实现基于本地结构化 NLI 的引用支持性校验工具 **`check_support`**（附 100 条真实开发集人工标注评估）、实现**路由 v2**（新增 `v2_T4_support_unsupported` 与 `v2_T5_low_retrieval_confidence` 双触发器，支持 `v1`/`v2` 配置切换），并正式冻结 PR5 实验配置与配置哈希（`configs/frozen_pr5.yaml` + `configs/frozen_experiment_manifest.json`）。**默认配置保持完全离线（`cloud_model.enabled=false`），无需任何 API 密钥即可运行导入、本地任务、导出、UI、配置哈希验签与全部 67 项离线单元测试。**
+> **当前版本：`v0.5`（PR5 阶段）**
+> 在 PR1–PR4 已交付的普通 RAG（A）、纯本地多步 Agent（B）、不可绕过预算账本 + 路由 v1（C-v1 / D）、本地引用支持性校验器 `check_support` + 路由 v2（C-v2）及冻结实验配置基础上，PR5 严格使用 PR4 冻结配置（SHA-256 `292b182f...`，全程零调参、零改 Prompt）在 60 题冻结测试集（SHA-256 `9b7ce738...`）上完成了 **A/B/C-v1/C-v2/D 五组主实验、三项消融（去修复 60 题 / 预算 0-1-2 20 题 / 路由 v1 vs v2 60 题）、20 题第 2 遍重复稳定性测试、300 份输出严格人工盲评与 6 例代表性失败案例分析**（全部 13 组实机实验累计云端调用 262 次、总费用仅 `¥1.607514`）。主方案 **C-v2** 相对纯本地 B / 路由 v1 将人工盲评端到端成功率提升 `+10.0 pp`（`45.0% → 55.0%`）、人工引用支持率提升 `+18.1 pp`（`58.5% → 76.6%`），以云端参照 D 仅 `16.4%` 的 API 费用（`¥0.1585` vs `¥0.9642`）获得其 `86.8%` 的端到端成功率。**默认配置保持完全离线（`cloud_model.enabled=false`），无需任何 API 密钥即可运行核心离线流程、PR5 原始日志重算与图表生成、配置哈希验签及全部 70 项离线单元测试。**
 
-## 核心特性（v0.4）
+## 核心特性（v0.5）
 
 - **离线优先与固定权重**：本地通过 Ollama 运行固定 digest 量化模型（主模型 `qwen3:8b` Q4_K_M，快速基线 `qwen3:4b` Q4_K_M）与本地 `BAAI/bge-small-zh-v1.5` 嵌入；云端默认关闭，仅在用户显式启用 `hybrid` / `cloud` 且预算允许时调用单一固定模型 `deepseek-v4.1-flash-1017`（`enable_thinking=false`）。
 - **多格式可追溯资料库**：支持文本型 PDF（逐页记录页码）、Markdown（保留标题层级与段落位置）、TXT 导入；内置 SHA-256 去重、空文档校验、扫描件/乱码 PDF 明确拒收、嵌入分词器防静默截断检查；原始资料只读访问绝不被修改。
@@ -64,7 +64,10 @@ uv run python scripts/demo_pr4.py --mock
 # 启动三页面本地界面（默认完全本地；侧边栏可显式切换 hybrid v1/v2 与 cloud）
 uv run streamlit run app.py
 
-# 运行全部 67 项离线单元测试（含 check_support、路由 v2、预算账本、冻结测试集与冻结配置哈希锁）
+# 离线由 PR5 公开原始日志确定性重算全部主实验/消融/重复性汇总表与 4 张中文图表（零模型调用、零密钥）
+uv run python scripts/eval_pr5.py --recompute --charts
+
+# 运行全部 70 项离线单元测试（含 PR5 冻结评测/盲评无泄露、check_support、路由 v2、预算账本与哈希锁）
 uv run pytest
 ```
 
@@ -93,6 +96,12 @@ uv run python scripts/eval.py --config configs/eval.yaml --group router-v2-verif
 uv run python scripts/eval.py --config configs/eval.yaml --group pr4-all
 uv run python scripts/eval.py --config configs/eval.yaml --group pr4-compare-only
 
+# 复现 PR5 60 题冻结测试集主实验、三项消融、20 题重复测试与事后支持性校准（支持逐题断点续跑）
+uv run python scripts/eval_pr5.py --run main-all
+uv run python scripts/eval_pr5.py --run ablations-all
+uv run python scripts/eval_pr5.py --run repeats-all
+uv run python scripts/eval_pr5.py --posthoc-support
+
 # 复现 PR1–PR3 离线/云端评估（Group A / B / 故障恢复 / 路由 v1 升级 / A-B-C-D 对比）
 uv run python scripts/eval.py --config configs/eval.yaml --group b
 uv run python scripts/eval.py --config configs/eval.yaml --group fault
@@ -104,7 +113,7 @@ uv run python scripts/eval.py --config configs/eval.yaml --group abcd-compare
 ```text
 local-study-agent/
   app.py                    # Streamlit 三页面本地界面（local/hybrid v1-v2/cloud、check_support 展示与费用日志）
-  configs/                  # default / fast_4b / eval / frozen_pr5.yaml / frozen_experiment_manifest.json
+  configs/                  # default / fast_4b / eval / eval_pr5 / frozen_pr5.yaml / frozen_experiment_manifest.json
   src/local_study_agent/
     budget.py               # 不可绕过预算账本（BudgetLedger / ExperimentBudgetLedger）
     freeze.py               # PR5 正式实验配置、Prompt 与数据集哈希冻结/验签模块
@@ -114,15 +123,15 @@ local-study-agent/
     agent/                  # 普通 RAG、check_support（support_checker.py）、路由 v1/v2（router.py）与状态机
     tools/                  # 五类受限工具白名单、参数校验、故障注入与安全导出（executor.py）
     storage/                # SQLite 文档/分块/任务/步骤/事件持久化
-    evaluation/             # 20 题探测、Group A/B/C/D、PR4 校验器/路由 v2 与 30 题 B/C-v1/C-v2 对比
+    evaluation/             # 20 题探测、PR1–PR4 开发集评测、PR5 60 题冻结主实验/消融/盲评/图表生成
   data/
     sample/                 # 6 份跨格式公开样例（PDF/MD/TXT）
     corpus/                 # 30 份开放许可中文大模型课程语料
     manifests/              # 来源、许可、commit 与 SHA-256 清单
   benchmarks/               # 20 题探测、30 题开发集、100 条支持性人工标注集、60 题冻结测试集（SHA-256 锁定）
-  scripts/                  # doctor / ingest / ask / demo_pr2..4 / freeze_config / probe_20 / eval / fetch_corpus
-  tests/                    # 67 项 pytest 离线自动化测试
-  reports/                  # 阶段报告（PR1–PR4）、100 条人工审阅表、错误分析与实测日志、UI 实机截图
+  scripts/                  # doctor / ingest / ask / demo_pr2..4 / freeze_config / probe_20 / eval / eval_pr5 / fetch_corpus
+  tests/                    # 70 项 pytest 离线自动化测试
+  reports/                  # 阶段报告（PR1–PR5）、PR5 全量原始日志（pr5/）、4 张结果图表（charts/）、300 份盲评审阅表与 UI 截图
   docs/                     # 架构与路由说明、数据许可说明与复现指南
 ```
 
@@ -137,3 +146,5 @@ local-study-agent/
 - [PR3 阶段报告](reports/PR3_STAGE_REPORT.md)
 - [PR4 阶段报告](reports/PR4_STAGE_REPORT.md)
 - [PR4 100 条“断言—引用”人工核验审阅表](reports/PR4_SUPPORT_ANNOTATION_REVIEW.md)
+- [PR5 阶段报告（60 题冻结主实验、三项消融、盲评与失败分析）](reports/PR5_STAGE_REPORT.md)
+- [PR5 300 份输出人工盲评明细与复核表](reports/PR5_BLIND_GRADING_REVIEW.md)

@@ -1,0 +1,67 @@
+# LocalStudyAgent PR5 Official Frozen Test-Set Evaluation & Ablation Plan
+# Strictly references PR4 frozen configuration (configs/frozen_pr5.yaml) without modifying any frozen parameters.
+
+frozen_config_path: "configs/frozen_pr5.yaml"
+frozen_manifest_path: "configs/frozen_experiment_manifest.json"
+output_dir: "reports/pr5"
+charts_dir: "reports/charts"
+
+# Pre-fixed stratified 20-task test subset declared BEFORE running any model on benchmarks/test_tasks_60.json.
+# Coverage: 3 factual_qa, 3 cross_doc_compare, 3 review_outline, 3 quiz_generation, 4 constrained_plan,
+#           4 refusal_or_recovery (2 insufficient-evidence refusals + 2 fault-injection recoveries).
+stratified_20_ids:
+  - "test_01_bpe_subword"
+  - "test_04_flash_attention"
+  - "test_08_on_policy_distillation"
+  - "test_11_compare_mha_mqa_gqa"
+  - "test_16_compare_rerank_methods"
+  - "test_19_compare_grpo_vs_search_r1"
+  - "test_22_outline_llm_train_pipeline"
+  - "test_27_outline_compression_rerank"
+  - "test_29_outline_agent_architecture"
+  - "test_31_quiz_transformer_components"
+  - "test_35_quiz_chunking_strategies"
+  - "test_39_quiz_mcp_protocols"
+  - "test_41_plan_3day_nlp_to_llm"
+  - "test_44_plan_3day_rag_retrieval_opt"
+  - "test_46_plan_2day_rl_posttrain"
+  - "test_49_plan_2day_context_memory"
+  - "test_51_refusal_course_ta_contact"
+  - "test_53_refusal_fictional_model"
+  - "test_56_recovery_search_timeout_rope"
+  - "test_59_recovery_read_io_kv_cache"
+
+outputs:
+  # Main 60-task frozen test experiments (A / B / C-v1 / C-v2 / D; Ablation 3 = C-v1 vs C-v2 on all 60 tasks)
+  group_a: "reports/pr5/main_60_group_a.json"
+  group_b: "reports/pr5/main_60_group_b.json"
+  group_c_v1: "reports/pr5/main_60_group_c_v1.json"
+  group_c_v2: "reports/pr5/main_60_group_c_v2.json"
+  group_d: "reports/pr5/main_60_group_d.json"
+
+  # Ablation 1: Group B without bounded repair/retry on full 60 tasks
+  ablation_b_no_repair: "reports/pr5/ablation1_60_b_no_repair.json"
+
+  # Ablation 2: Group C-v2 cloud call cap sweep (0 / 1 / 2) on pre-fixed stratified 20-task subset
+  # (cap=2 is sliced directly from main_60_group_c_v2.json; pure-local B reference sliced from main_60_group_b.json)
+  ablation_cv2_cap0: "reports/pr5/ablation2_20_cv2_cap0.json"
+  ablation_cv2_cap1: "reports/pr5/ablation2_20_cv2_cap1.json"
+
+  # Repeatability / variance check (Run 2) on pre-fixed stratified 20-task subset across all 5 main groups
+  repeat_group_a: "reports/pr5/repeat_20_group_a.json"
+  repeat_group_b: "reports/pr5/repeat_20_group_b.json"
+  repeat_group_c_v1: "reports/pr5/repeat_20_group_c_v1.json"
+  repeat_group_c_v2: "reports/pr5/repeat_20_group_c_v2.json"
+  repeat_group_d: "reports/pr5/repeat_20_group_d.json"
+
+  # Blind grading & unified recomputable summary
+  blind_pack: "reports/pr5/blind_eval_pack.json"
+  blind_key: "runs/pr5_blind_key_secret.json"
+  blind_grades: "reports/pr5/blind_eval_grades.json"
+  blind_unblinded: "reports/pr5/blind_eval_unblinded.json"
+  blind_review_md: "reports/PR5_BLIND_GRADING_REVIEW.md"
+  summary: "reports/pr5/pr5_full_summary.json"
+
+blind_grading:
+  shuffle_seed: 20261216
+  main_groups: ["group_a", "group_b", "group_c_v1", "group_c_v2", "group_d"]

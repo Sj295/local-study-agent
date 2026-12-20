@@ -1,6 +1,6 @@
-# 复现指南与资源开销说明（PR4 / v0.4）
+# 复现指南与资源开销说明（PR5 / v0.5）
 
-本文档提供在干净环境中复现 LocalStudyAgent `v0.4` 全部离线与云端协同流程（环境自检、冻结配置哈希验签、样例导入、对照组 A/B/C-v1/C-v2/D、100 条 `check_support` 校验器评测、5 例路由 v2 验证、30 题开发集 B/C-v1/C-v2 对比与 Streamlit 界面）的精确步骤。
+本文档提供在干净环境中复现 LocalStudyAgent `v0.5` 全部离线与云端协同流程（环境自检、冻结配置哈希验签、样例导入、PR1–PR4 开发集评测、**PR5 60 题冻结测试集主实验 / 三项消融 / 20 题重复测试 / 盲评解盲与离线图表重算**及 Streamlit 界面）的精确步骤。
 
 ## 1. 硬件与软件基线
 
@@ -55,10 +55,13 @@ uv run python scripts/demo_pr4.py --mock
 # 7. 运行 100 条“断言—引用”对 check_support 校验器评测（纯本地 Ollama，¥0.00，约 8.5 分钟）
 uv run python scripts/eval.py --config configs/eval.yaml --group support-eval
 
-# 8. 运行全部 67 项离线自动化测试（约 1.6 秒）
+# 8. 离线由 PR5 公开原始 JSON 日志重算 60 题主实验/三项消融/20 题重复性汇总与 4 张中文图表（零模型调用）
+uv run python scripts/eval_pr5.py --recompute --charts
+
+# 9. 运行全部 70 项离线自动化测试
 uv run pytest
 
-# 9. 启动本地 Streamlit 界面（默认完全本地模式）
+# 10. 启动本地 Streamlit 界面（默认完全本地模式）
 uv run streamlit run app.py
 ```
 
@@ -96,6 +99,13 @@ uv run python scripts/eval.py --config configs/eval.yaml --group pr4-all
 # 6. 仅基于已保存 JSON 日志确定性重算 PR4 三组对比表与 PR3 四组对比表
 uv run python scripts/eval.py --config configs/eval.yaml --group pr4-compare-only
 uv run python scripts/eval.py --config configs/eval.yaml --group abcd-compare
+
+# 7. PR5 60 题冻结测试集全量实机复现（严格校验 PR4 冻结哈希，支持逐题断点续跑，累计云端费用约 ¥1.61）
+uv run python scripts/eval_pr5.py --run main-all          # A/B/C-v1/C-v2/D 各 60 题（约 4 小时）
+uv run python scripts/eval_pr5.py --run ablations-all     # 消融一 60 题 + 消融二 cap=0/1 各 20 题（约 2 小时）
+uv run python scripts/eval_pr5.py --run repeats-all       # 预固定 20 题第 2 遍重复稳定性测试（约 1.4 小时）
+uv run python scripts/eval_pr5.py --posthoc-support       # 五组统一事后 check_support 校准（纯本地，¥0.00）
+uv run python scripts/eval_pr5.py --recompute --charts    # 离线重算全部指标与 4 张中文图表
 ```
 
 ## 5. 常见问题排查
