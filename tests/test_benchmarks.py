@@ -136,3 +136,22 @@ def test_frozen_pr5_experiment_manifest_matches_live_config_and_prompts() -> Non
     assert len(live["frozen_config_sha256"]) == 64
     assert len(live["prompt_templates_sha256"]) == 64
     assert "check_support" in live["tool_allowlist"]
+
+
+def test_frozen_pr5_manifest_is_independent_of_api_key_and_env_overrides(monkeypatch) -> None:
+    from local_study_agent.freeze import verify_frozen_manifest
+
+    monkeypatch.delenv("CLOUD_API_KEY", raising=False)
+    monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
+    monkeypatch.setenv("CLOUD_API_ENABLED", "true")
+    monkeypatch.setenv("OLLAMA_HOST", "http://127.0.0.1:19999")
+    monkeypatch.setenv("CLOUD_MODEL_ID", "override-test-model")
+
+    ok_no_key, mismatches_no_key, live_no_key = verify_frozen_manifest(PROJECT_ROOT)
+    assert ok_no_key, f"Clean-env (no key) verification failed: {mismatches_no_key}"
+
+    monkeypatch.setenv("CLOUD_API_KEY", "dummy-key-for-portability-test")
+    ok_with_key, mismatches_with_key, live_with_key = verify_frozen_manifest(PROJECT_ROOT)
+    assert ok_with_key, f"Env-with-key verification failed: {mismatches_with_key}"
+    assert live_no_key["portable_config_sha256"] == live_with_key["portable_config_sha256"]
+    assert live_no_key["frozen_config_sha256"] == live_with_key["frozen_config_sha256"]

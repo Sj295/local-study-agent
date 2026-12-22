@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -10,7 +11,7 @@ from typing import Any
 import yaml
 
 from local_study_agent.agent.state_machine import get_agent_prompt_templates
-from local_study_agent.config import load_config
+from local_study_agent.config import load_static_config
 from local_study_agent.tools.registry import TOOL_ALLOWLIST
 
 DEFAULT_FROZEN_YAML_REL = "configs/frozen_pr5.yaml"
@@ -31,8 +32,9 @@ def _sha256_canonical_json(obj: Any) -> str:
 
 
 def _portable_default_config_dict(project_root: Path) -> dict[str, Any]:
-    cfg = load_config("configs/default.yaml", project_root=project_root)
-    data = cfg.safe_dict()
+    """Load checked-in configs/default.yaml without .env, shell env vars, or api_key_configured."""
+    cfg = load_static_config("configs/default.yaml", project_root=project_root)
+    data = cfg.model_dump()
     data.pop("project_root", None)
     return data
 
@@ -86,13 +88,20 @@ def compute_frozen_experiment_snapshot(
         "file_hashes": file_hashes,
         "dataset_hashes": dataset_hashes,
     }
-    frozen_config_sha256 = _sha256_canonical_json(core_payload)
+    portable_config_sha256 = _sha256_canonical_json(core_payload)
+
+    # Legacy PR4 manifest compatibility: v0.4 serialized safe_dict() with api_key_configured=True.
+    legacy_payload = copy.deepcopy(core_payload)
+    legacy_payload["runtime_defaults"]["cloud_model"]["api_key_configured"] = True
+    legacy_pr4_config_sha256 = _sha256_canonical_json(legacy_payload)
 
     return {
         "freeze_version": core_payload["freeze_version"],
         "frozen_at_stage": str(frozen_spec.get("frozen_at_stage", "PR4")),
         "frozen_date": str(frozen_spec.get("frozen_date", "")),
-        "frozen_config_sha256": frozen_config_sha256,
+        "frozen_config_sha256": portable_config_sha256,
+        "portable_config_sha256": portable_config_sha256,
+        "legacy_pr4_config_sha256": legacy_pr4_config_sha256,
         "prompt_templates_sha256": prompts_bundle_sha256,
         "prompt_template_hashes": prompt_hashes,
         "tool_allowlist": tool_allowlist,
@@ -153,10 +162,17 @@ def verify_frozen_manifest(
     recorded = json.loads(manifest_path.read_text(encoding="utf-8"))
     mismatches: list[str] = []
 
-    if recorded.get("frozen_config_sha256") != live["frozen_config_sha256"]:
+    recorded_hash = recorded.get("frozen_config_sha256")
+    valid_hashes = {live["portable_config_sha256"]}
+    if "portable_config_sha256" not in recorded:
+        valid_hashes.add(live["legacy_pr4_config_sha256"])
+    if recorded_hash not in valid_hashes:
         mismatches.append(
-            f"frozen_config_sha256 mismatch: recorded={recorded.get('frozen_config_sha256')} != live={live['frozen_config_sha256']}"
+            f"frozen_config_sha256 mismatch: recorded={recorded_hash} != live={live['portable_config_sha256']}"
         )
+    elif recorded_hash == live["legacy_pr4_config_sha256"]:
+        # Preserve exact recorded PR4/PR5 manifest hash for checkpoint continuity.
+        live["frozen_config_sha256"] = recorded_hash
     if recorded.get("prompt_templates_sha256") != live["prompt_templates_sha256"]:
         mismatches.append(
             f"prompt_templates_sha256 mismatch: recorded={recorded.get('prompt_templates_sha256')} != live={live['prompt_templates_sha256']}"
@@ -168,8 +184,8 @@ def verify_frozen_manifest(
         if recorded.get("dataset_hashes", {}).get(k) != live_h:
             mismatches.append(f"dataset hash mismatch for {k}")
 
-    # Cross-check frozen_pr5.yaml consistency with configs/default.yaml runtime parameters
-    cfg = load_config("configs/default.yaml", project_root=root)
+    # Cross-check frozen_pr5.yaml consistency with static configs/default.yaml runtime parameters
+    cfg = load_static_config("configs/default.yaml", project_root=root)
     kp = live["key_parameters"]
     if kp["local_model"] != cfg.local_model.model_name or kp["local_model_digest"] != cfg.local_model.expected_digest:
         mismatches.append("frozen_pr5.yaml local_model/digest differs from configs/default.yaml")

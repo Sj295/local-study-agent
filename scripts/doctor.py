@@ -125,7 +125,7 @@ def main() -> None:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return
 
-    print("=== LocalStudyAgent Doctor (PR4 / v0.4) ===")
+    print("=== LocalStudyAgent Doctor (PR6 / v1.0) ===")
     print(f"Python     : {report['python_version']} ({report['platform']})")
     print(f"Hardware   : {cpu_brand or report['machine']} | RAM: {mem_gib} GiB")
     print(f"Profile    : {cfg.profile} | Offline-first (default cloud_enabled={cfg.cloud_model.enabled})")

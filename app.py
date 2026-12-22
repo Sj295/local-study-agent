@@ -1,4 +1,4 @@
-"""Streamlit UI for LocalStudyAgent (PR4 / v0.4: Library, Local/Hybrid/Cloud Workbench with check_support & Router v1/v2, Logs)."""
+"""Streamlit UI for LocalStudyAgent (PR6 / v1.0: Library, Local/Hybrid/Cloud Workbench with check_support & Router v1/v2, Logs)."""
 
 from __future__ import annotations
 
@@ -719,9 +719,10 @@ def render_logs_page(cfg: AppConfig, store: SQLiteStore, exp_ledger: ExperimentB
             hide_index=True,
         )
 
-    st.subheader("已保存的离线与云端评测报告（PR1 – PR4）")
+    st.subheader("已保存的离线与云端评测报告（PR1 – PR5）")
     reports_dir = PROJECT_ROOT / "reports"
     for fname in (
+        "pr5/pr5_full_summary.json",
         "eval_dev_pr4_v1_v2_comparison.json",
         "pr4_router_v2_verification.json",
         "pr4_support_checker_eval.json",
@@ -766,11 +767,11 @@ def render_logs_page(cfg: AppConfig, store: SQLiteStore, exp_ledger: ExperimentB
 
 
 def main() -> None:
-    st.set_page_config(page_title="LocalStudyAgent (PR4 / v0.4)", layout="wide")
+    st.set_page_config(page_title="LocalStudyAgent (v1.0)", layout="wide")
 
     with st.sidebar:
         st.title("LocalStudyAgent")
-        st.caption("面向课程资料的本地优先学习助手 · v0.4 (PR4)")
+        st.caption("面向课程资料的本地优先学习助手 · v1.0 (PR6)")
 
         profile = st.selectbox(
             "本地模型配置（支持热切换）",

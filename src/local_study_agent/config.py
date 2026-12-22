@@ -204,6 +204,23 @@ def _load_yaml_with_inheritance(config_path: Path, project_root: Path) -> dict[s
     return raw
 
 
+def load_static_config(
+    config_path: str | Path,
+    *,
+    project_root: Path | None = None,
+) -> AppConfig:
+    """Load YAML config strictly from disk without .env or shell environment overrides."""
+    root = (project_root or Path.cwd()).resolve()
+    chosen_path = Path(config_path)
+    if not chosen_path.is_absolute():
+        chosen_path = (root / chosen_path).resolve()
+    raw: dict[str, Any] = {}
+    if chosen_path.exists():
+        raw = _load_yaml_with_inheritance(chosen_path, root)
+    raw["project_root"] = str(root)
+    return AppConfig.model_validate(raw)
+
+
 def load_config(
     config_path: str | Path | None = None,
     *,

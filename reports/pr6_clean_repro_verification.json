@@ -1,0 +1,295 @@
+{
+  "verified_at": "2026-12-20T11:47:51.473270+00:00",
+  "scope": "本机全新隔离目录与全新虚拟环境独立复现（零 .env、零 CLOUD_API_KEY、全新 BGE 缓存、未跨机他人复现）",
+  "hardware_os": "Apple M1 Pro (16 GiB 统一内存), macOS 26.2 (arm64)",
+  "python_version": "3.12.14",
+  "uv_sync_frozen": {
+    "returncode": 0,
+    "packages_installed": 78,
+    "install_ms": 485
+  },
+  "repro_bug_discovered_and_fixed": {
+    "symptom": "在无 .env 干净环境中运行 scripts/freeze_config.py --verify 与 pytest 时，frozen_config_sha256 报不匹配（3de8d636... != 292b182f...），导致 3 项测试失败。",
+    "root_cause": "freeze.py::_portable_default_config_dict() 调用了 load_config() 与 safe_dict()，将运行期环境状态 cloud_model.api_key_configured（有密钥 True / 无密钥 False）及潜在 shell 环境变量混入了冻结配置哈希。",
+    "fix": "新增 config.load_static_config() 仅从磁盘读取受控 configs/default.yaml（忽略 .env 与 shell 环境变量），并在 freeze.py 中移除 api_key_configured 后计算 portable_config_sha256，同时向后兼容 PR4/PR5 已记录的冻结清单且未修改任何核心模型/Prompt/检索/路由/实验配置；在 tests/test_benchmarks.py 新增跨有无密钥与环境变量干扰的回归单测（总单测 70 -> 71 项）。"
+  },
+  "all_steps_passed": true,
+  "sample_files_sha256_unchanged": true,
+  "sample_file_count": 6,
+  "clean_db_audit": {
+    "documents": 6,
+    "chunks": 464,
+    "tasks_recorded": 6,
+    "events_recorded": 69,
+    "total_cloud_cost_cny": 0.0,
+    "exported_markdown_files": 11
+  },
+  "steps": [
+    {
+      "step": "freeze_verify",
+      "cmd": ".venv/bin/python scripts/freeze_config.py --verify",
+      "returncode": 0,
+      "seconds": 2.79,
+      "stdout_tail": [
+        "Frozen PR5 Config Verification: OK",
+        "Freeze Version         : v0.4-pr5-frozen",
+        "Frozen Config SHA-256  : 292b182f19715a4a5d267e645f4633170043a81ce8963c5345ffff4309f42049",
+        "Prompt Bundle SHA-256  : e5c4c79de1c0b2578ea5d7dee0fbea77ddffa9aa049b694bdc9649314ef36900"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "demo_pr3_mock",
+      "cmd": ".venv/bin/python scripts/demo_pr3.py --mock",
+      "returncode": 0,
+      "seconds": 2.97,
+      "stdout_tail": [
+        "  Escalation: v1_T3_validation_failed | escalated=False | denied=zero_budget | ok=False",
+        "  Failure: 本地修复后仍失败且未升级云端（zero_budget）：存在无法解析的无效引用 ID：['fabricated_local__c9999']，只能从已检索分块 ID 列表中选取。；缺少有效来源引用（cited_chunk_ids 为空），请至少标注一个已检索 chunk_id。（未升级：任务云端预算为 ¥0.00，禁止发起云端请求）",
+        "",
+        "=== demo_04_cloud_timeout_conservative_cost: 云端超时后保守费用入账并明确终止（不无限重试） ===",
+        "Status=failed | Source=none | LocalCalls=4 | CloudCalls=1 | Cost=¥0.017948 | UploadedChunks=5",
+        "States: received -> planning -> validating_plan -> executing_tools -> checking_evidence -> executing_tools -> generating -> repairing -> escalating -> failed",
+        "  Escalation: v1_T1_structured_output_invalid | escalated=True | denied=None | ok=False",
+        "  Failure: 云端升级调用失败（timeout）：云端 API 请求超时（>60s，按保守预留费用入账）：Simulated cloud read timeout",
+        "",
+        "Saved PR3 demo transcript to /private/tmp/lsa_pr6_clean_repro/reports/demo_pr3_transcript.json"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "demo_pr4_mock",
+      "cmd": ".venv/bin/python scripts/demo_pr4.py --mock",
+      "returncode": 0,
+      "seconds": 0.88,
+      "stdout_tail": [
+        "  Escalation: v2_T5_low_retrieval_confidence | escalated=True | denied=None | ok=True",
+        "  Exported: task_b3f85305afd5.md (2704 bytes)",
+        "",
+        "=== demo_pr4_04_zero_budget_blocks_v2_t4: 预算为 ¥0.00 时拦截路由 v2 T4 升级（0 次网络请求，如实保留 support_check.passed=False） ===",
+        "Type=factual_qa | Status=completed | Source=local_only | Router=v2 | SupportPass=False (calls=2) | LowRet=False | LocalCalls=7 | CloudCalls=0 | Cost=¥0.000000",
+        "States: received -> planning -> validating_plan -> executing_tools -> checking_evidence -> executing_tools -> generating -> validating_result -> checking_support -> repairing -> executing_tools -> repairing -> checking_support -> exporting -> completed",
+        "  Escalation: v2_T4_support_unsupported | escalated=False | denied=zero_budget | ok=False",
+        "  Exported: task_e869938a1138.md (2428 bytes)",
+        "",
+        "Saved PR4 demo transcript to /private/tmp/lsa_pr6_clean_repro/reports/demo_pr4_transcript.json"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "eval_pr5_recompute_charts",
+      "cmd": ".venv/bin/python scripts/eval_pr5.py --recompute --charts",
+      "returncode": 0,
+      "seconds": 2.58,
+      "stdout_tail": [
+        "[PR5 Summary] Recomputed summary -> reports/pr5/pr5_full_summary.json (total PR5 cloud calls=262, cost=¥1.607514)",
+        "[PR5 Chart] Generated /private/tmp/lsa_pr6_clean_repro/reports/charts/pr5_main_success_and_citation.png",
+        "[PR5 Chart] Generated /private/tmp/lsa_pr6_clean_repro/reports/charts/pr5_category_heatmap.png",
+        "[PR5 Chart] Generated /private/tmp/lsa_pr6_clean_repro/reports/charts/pr5_cost_latency_pareto.png",
+        "[PR5 Chart] Generated /private/tmp/lsa_pr6_clean_repro/reports/charts/pr5_ablations_and_triggers.png"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "pytest",
+      "cmd": ".venv/bin/pytest -q",
+      "returncode": 0,
+      "seconds": 12.72,
+      "stdout_tail": [
+        ".......................................................................  [100%]"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "doctor_offline",
+      "cmd": ".venv/bin/python scripts/doctor.py",
+      "returncode": 0,
+      "seconds": 0.33,
+      "stdout_tail": [
+        "=== LocalStudyAgent Doctor (PR6 / v1.0) ===",
+        "Python     : 3.12.14 (macOS-26.2-arm64-arm-64bit)",
+        "Hardware   : Apple M1 Pro | RAM: 16.0 GiB",
+        "Profile    : default | Offline-first (default cloud_enabled=False)",
+        "Agent Cap  : max_steps=8, max_retries=1, max_model_calls=12, export_dir=runs/exports",
+        "SupportChk : enabled=False | mode=single | max_claims=3 | router_v2_low_ret=0.65",
+        "Frozen PR5 : verified=True | version=v0.4-pr5-frozen | sha256=292b182f19715a4a...",
+        "Ollama URL : http://127.0.0.1:11435 | reachable=True",
+        "Main Model : qwen3:8b | installed=True | digest_match=True",
+        "Digest     : 500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "Cloud API  : dashscope-openai-compatible | model=deepseek-v4.1-flash-1017 | key_configured=False | router=v1",
+        "Cloud Caps : max_calls/task=2 (cloud_mode=10), task_budget=¥0.50, exp_budget=¥50.00, price_date=2026-12-08",
+        "Embedding  : bge (BAAI/bge-small-zh-v1.5, max_tokens=512)",
+        "Library DB : 0 docs, 0 chunks, 0 indexed vectors",
+        "Data files : sample=6, corpus=30"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "ingest_sample_first",
+      "cmd": ".venv/bin/python scripts/ingest.py --input data/sample",
+      "returncode": 0,
+      "seconds": 111.43,
+      "stdout_tail": [
+        "[IMPORTED] course_study_guide_llm_core (5 chunks) - 课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT）",
+        "[IMPORTED] happy_ch02_transformer (99 chunks) - Happy-LLM 第二章 Transformer架构",
+        "[IMPORTED] hello_ch03_llm_basics (135 chunks) - Hello-Agents 第三章 大语言模型基础",
+        "[IMPORTED] hello_ch04_agent_paradigms (130 chunks) - Hello-Agents 第四章 智能体经典范式构建",
+        "[IMPORTED] llm_fund_ch04_transformer (65 chunks) - 《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+        "[IMPORTED] rag_ch01_intro (30 chunks) - All-in-RAG 第一章 RAG简介",
+        "",
+        "Library totals: 6 docs, 464 chunks, 464 vectors."
+      ],
+      "stderr_tail": [
+        "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
+        "",
+        "Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]",
+        "Loading weights: 100%|██████████| 71/71 [00:00<00:00, 12419.02it/s]"
+      ]
+    },
+    {
+      "step": "ingest_sample_dedup",
+      "cmd": ".venv/bin/python scripts/ingest.py --input data/sample",
+      "returncode": 0,
+      "seconds": 0.26,
+      "stdout_tail": [
+        "[SKIPPED ] course_study_guide_llm_core (duplicate hash) - 课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT）",
+        "[SKIPPED ] happy_ch02_transformer (duplicate hash) - Happy-LLM 第二章 Transformer架构",
+        "[SKIPPED ] hello_ch03_llm_basics (duplicate hash) - Hello-Agents 第三章 大语言模型基础",
+        "[SKIPPED ] hello_ch04_agent_paradigms (duplicate hash) - Hello-Agents 第四章 智能体经典范式构建",
+        "[SKIPPED ] llm_fund_ch04_transformer (duplicate hash) - 《大语言模型基础》第4章 现代 Transformer 架构（PDF）",
+        "[SKIPPED ] rag_ch01_intro (duplicate hash) - All-in-RAG 第一章 RAG简介",
+        "",
+        "Library totals: 6 docs, 464 chunks, 464 vectors."
+      ],
+      "stderr_tail": []
+    },
+    {
+      "step": "ask_agent_local",
+      "cmd": ".venv/bin/python scripts/ask.py --query 缩放点积注意力为什么要除以根号 d_k？",
+      "returncode": 0,
+      "seconds": 59.39,
+      "stdout_tail": [
+        "  [2] search_documents (succeeded): 检索“点积注意力 缩放原因”命中 5 条分块（覆盖 3 份文档，最高相似度 0.711）",
+        "  [3] search_documents (succeeded): 检索“Transformer 注意力机制 缩放”命中 5 条分块（覆盖 4 份文档，最高相似度 0.680）",
+        "  [4] read_chunks (succeeded): 读取 8/8 个完整分块",
+        "  [5] validate_result (succeeded): 校验通过：有效引用 1 条（覆盖 1 份文档），无效引用 0 条",
+        "  [6] export_markdown (succeeded): 已导出 Markdown 至 task_820a7110ce97.md（2274 字节）",
+        "",
+        "--- 执行结果 ---",
+        "缩放点积注意力要除以根号 d_k 是为了缓解 softmax 梯度消失问题，通过放缩 QK^T 的结果，使不同值之间的差异更小，从而提高梯度的稳定性 [chunk_id:happy_ch02_transformer__c0011]。",
+        "",
+        "--- 可定位引用证据 ---",
+        "[1] happy_ch02_transformer__c0011 | Happy-LLM 第二章 Transformer架构 | 第二章 Transformer 架构 > 2.1 注意力机制 > 2.1.2 深入理解注意力机制 (段落35) | score=0.598",
+        "    原文片段：们就可以得到注意力机制计算的基本公式：  $$ attention(Q,K,V) = softmax(qK^T)v $$  不过，此时的值还是一个标量，同时，我们此次只查询了一个 Query。我们可以将值转化为维度为 $d_v$ 的向量，同时一次性查询多个 Query，同样将多个 Query 对应的词向量堆叠在一起形成矩阵 Q，得到公式：  $$ atten...",
+        "",
+        "--- 已导出 Markdown ---",
+        "/private/tmp/lsa_pr6_clean_repro/runs/exports/task_820a7110ce97.md (2274 bytes)"
+      ],
+      "stderr_tail": [
+        "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
+        "",
+        "Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]",
+        "Loading weights: 100%|██████████| 71/71 [00:00<00:00, 7423.73it/s]"
+      ]
+    },
+    {
+      "step": "ask_rag_local",
+      "cmd": ".venv/bin/python scripts/ask.py --mode rag --query 缩放点积注意力为什么要除以根号 d_k？",
+      "returncode": 0,
+      "seconds": 26.13,
+      "stdout_tail": [
+        "=== Group A Plain RAG (qwen3:8b) ===",
+        "Task ID : task_92b72f7eb600",
+        "Latency : 25122 ms | Insufficient=False | Truncated=False",
+        "",
+        "--- 回答 ---",
+        "缩放点积注意力要除以根号 d_k 是为了缓解 softmax 函数在梯度计算中的不稳定性问题。当 Q 和 K 的维度 d_k 较大时，点积结果可能变得非常大，导致 softmax 的梯度消失，因此通过除以根号 d_k 进行缩放，可以保持梯度的稳定性。[chunk_id=course_study_guide_llm_core__c0001]",
+        "",
+        "--- 可定位引用证据 ---",
+        "[1] course_study_guide_llm_core__c0001 | 课程自编导引：注意力机制、RAG、PEFT与Agent要点（TXT） | 一、注意力机制与 Transformer 核心要点 (段落2) | score=0.564",
+        "    原文片段：一、注意力机制与 Transformer 核心要点 1. 自注意力（Self-Attention）通过查询向量 Q、键向量 K 与值向量 V 的点积计算序列内任意两位置的相关权重，并除以根号 d_k 进行缩放以缓解 softmax 梯度消失问题。 2. 多头注意力（Multi-Head Attention）将输入映射到多个子空间并行计算注意力，最后拼接并做线性投影，从而在不同表示子空间捕获句法、语义和长距离依赖特征。 3. 位置编码（P..."
+      ],
+      "stderr_tail": [
+        "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
+        "",
+        "Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]",
+        "Loading weights: 100%|██████████| 71/71 [00:00<00:00, 6992.31it/s]"
+      ]
+    },
+    {
+      "step": "demo_pr2_local",
+      "cmd": ".venv/bin/python scripts/demo_pr2.py",
+      "returncode": 0,
+      "seconds": 275.82,
+      "stdout_tail": [
+        "",
+        "========================================================================",
+        "演示 4：可重复错误恢复（search_documents 首次瞬时超时自动重试恢复）",
+        "========================================================================",
+        "Task ID : task_4fd5848737b4 | Status: completed | Type: factual_qa",
+        "States  : received -> planning -> validating_plan -> executing_tools -> repairing -> executing_tools -> checking_evidence -> executing_tools -> generating -> validating_result -> exporting -> completed",
+        "Metrics : latency=50586ms | model_calls=3 | tools=7/7 | retries=1 | repairs=0 | citations=2 | invalid=0",
+        "  Step 1 [search_documents] (succeeded): [瞬时故障重试 1 次后恢复] 检索“RAG 基本流程”命中 5 条分块（覆盖 2 份文档，最高相似度 0.705）",
+        "  Step 2 [search_documents] (succeeded): 检索“RAG 适用场景”命中 5 条分块（覆盖 1 份文档，最高相似度 0.614）",
+        "  Step 3 [search_documents] (succeeded): 检索“RAG 参考资料”命中 5 条分块（覆盖 2 份文档，最高相似度 0.665）",
+        "  Step 4 [read_chunks] (succeeded): 读取 8/8 个完整分块",
+        "  Step 5 [validate_result] (succeeded): 校验通过：有效引用 2 条（覆盖 2 份文档），无效引用 0 条",
+        "  Step 6 [export_markdown] (succeeded): 已导出 Markdown 至 task_4fd5848737b4.md（3377 字节）",
+        "Export  : /private/tmp/lsa_pr6_clean_repro/runs/exports/task_4fd5848737b4.md (3377 bytes)",
+        "Preview : RAG 的基本流程包括文档加载与清洗、文本分块、向量化与索引构建、查询检索、证据注入提示词并生成带引用回答 [course_study_guide_llm_core__c0002]。其适用场景包括需要提升准确性与可信度、保障时效性、降低综合成本以及实现灵活扩展的领域，如法律、医疗等严肃场景 [rag_ch01_intro__c0014]。..."
+      ],
+      "stderr_tail": [
+        "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
+        "",
+        "Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]",
+        "Loading weights: 100%|██████████| 71/71 [00:00<00:00, 7524.46it/s]"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "task_3079b847c47c.md",
+      "size_bytes": 8029
+    },
+    {
+      "name": "task_39ce3c184ad8.md",
+      "size_bytes": 3164
+    },
+    {
+      "name": "task_4fd5848737b4.md",
+      "size_bytes": 3377
+    },
+    {
+      "name": "task_65152ff0e720.md",
+      "size_bytes": 4736
+    },
+    {
+      "name": "task_820a7110ce97.md",
+      "size_bytes": 2274
+    },
+    {
+      "name": "task_b3f85305afd5.md",
+      "size_bytes": 2704
+    },
+    {
+      "name": "task_c5a4ac172c45.md",
+      "size_bytes": 1947
+    },
+    {
+      "name": "task_d8f3b6c53b27.md",
+      "size_bytes": 3191
+    },
+    {
+      "name": "task_e869938a1138.md",
+      "size_bytes": 2428
+    },
+    {
+      "name": "task_ec8ce48ef57e.md",
+      "size_bytes": 2475
+    },
+    {
+      "name": "task_f6efad9bd149.md",
+      "size_bytes": 6426
+    }
+  ]
+}
